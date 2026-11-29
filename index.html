@@ -401,8 +401,8 @@
             </div>
 
             <!-- Sound Toggle -->
-            <button id="btn-sound" onclick="toggleSound()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2 rounded-lg text-slate-200 transition" title="تشغ�Š�„/�ƒت�… ا�„ص�ˆت">
-                �Ÿ”Š
+            <button id="btn-sound" onclick="toggleSound()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2 rounded-lg text-slate-200 transition" title="تشغيل/كتم الصوت">
+                🔊
             </button>
 
             <div class="lang-switch" aria-label="Language">
@@ -412,13 +412,13 @@
 
             <!-- Cheat Sheet Toggle -->
             <button onclick="toggleModal('modal-guide')" class="bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/50 text-amber-300 px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold flex items-center gap-1.5 transition">
-                <span>�Ÿ“œ</span>
-                <span>د�„�Š�„ ا�„�‚�ˆا�†�Š�†</span>
+                <span>📜</span>
+                <span data-i18n="guide">دليل القوانين</span>
             </button>
 
             <!-- Restart Button -->
             <button onclick="startLocalNewGame()" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold shadow transition">
-                �„عبة جد�Šدة
+                <span data-i18n="newGame">لعبة جديدة</span>
             </button>
         </div>
     </header>
@@ -475,12 +475,12 @@
                 <div class="flex flex-col sm:flex-row items-center gap-5 w-full lg:w-auto justify-center">
                     <!-- Player Profile & Coins -->
                     <div class="flex flex-col items-center sm:items-start text-center sm:text-right min-w-[130px]">
-                        <div class="seat-avatar mb-2" aria-label="ص�ˆرة ا�„�„اعب">�Ÿ‘�</div>
+                        <div class="seat-avatar mb-2" aria-label="صورة اللاعب">👤</div>
                         <div class="flex items-center gap-2">
-                            <span class="text-2xl">�Ÿ‘‘</span>
+                            <span class="text-2xl">👑</span>
                             <h3 id="human-player-name" class="text-lg font-black text-white" data-i18n="you">أنت (القائد)</h3>
                         </div>
-                        <div id="human-status-badge" class="text-xs text-emerald-400 font-semibold mt-0.5">ف�Š ا�„�„عبة</div>
+                        <div id="human-status-badge" class="text-xs text-emerald-400 font-semibold mt-0.5">في اللعبة</div>
                         <div id="human-influence" class="mt-1"></div>
                         
                         <div class="mt-3 bg-slate-950 border border-amber-500/40 px-3 py-2 rounded-xl flex flex-col items-center gap-1 shadow-inner">
@@ -499,7 +499,7 @@
                 <div class="flex-1 w-full">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold text-slate-400" data-i18n="chooseMove">⚡ اختر حركتك في دورك:</span>
-                        <span id="mandatory-coup-warning" class="hidden text-xs font-bold text-red-400 animate-bounce">�š�️ �„د�Š�ƒ 10+ ع�…�„ات! ا�„ا�†�‚�„اب إجبار�Š!</span>
+                        <span id="mandatory-coup-warning" class="hidden text-xs font-bold text-red-400 animate-bounce">⚠️ لديك 10+ عملات! الانقلاب إجباري!</span>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -507,7 +507,7 @@
                         <button id="act-income" onclick="initiateAction('income')" class="btn-action bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
                                 <span class="font-bold text-sm text-white" data-i18n="income">دخل</span>
-                                <span class="text-xs font-bold text-amber-400">+1 �Ÿ�™</span>
+                                <span class="text-xs font-bold text-amber-400">+1 🪙</span>
                             </div>
                             <span class="text-[11px] text-slate-400 mt-1" data-i18n="incomeHint">آمن — لا يمكن صدّه أو تحديه</span>
                         </button>
@@ -515,7 +515,7 @@
                         <button id="act-foreign_aid" onclick="initiateAction('foreign_aid')" class="btn-action bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
                                 <span class="font-bold text-sm text-white" data-i18n="foreignAid">مساعدة خارجية</span>
-                                <span class="text-xs font-bold text-amber-400">+2 �Ÿ�™</span>
+                                <span class="text-xs font-bold text-amber-400">+2 🪙</span>
                             </div>
                             <span class="text-[11px] text-slate-400 mt-1" data-i18n="foreignAidHint">يمكن للدوق صدّها</span>
                         </button>
@@ -523,7 +523,7 @@
                         <button id="act-coup" onclick="initiateAction('coup')" class="btn-action bg-gradient-to-br from-red-900 to-red-950 hover:from-red-800 hover:to-red-900 border border-red-500 p-2.5 rounded-xl text-right flex flex-col justify-between col-span-2 sm:col-span-2">
                             <div class="flex items-center justify-between w-full">
                                 <span class="font-black text-sm text-red-200" data-i18n="coup">انقلاب (COUP)</span>
-                                <span class="text-xs font-bold text-red-300">-7 �Ÿ�™</span>
+                                <span class="text-xs font-bold text-red-300">-7 🪙</span>
                             </div>
                             <span class="text-[11px] text-red-300/80 mt-1" data-i18n="coupHint">إسقاط نفوذ خصم فوراً — لا يمكن صدّه أو تحديه</span>
                         </button>
@@ -532,7 +532,7 @@
                         <button id="act-tax" onclick="initiateAction('tax')" class="btn-action bg-purple-950/70 hover:bg-purple-900/70 border border-purple-500/60 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
                                 <span class="font-bold text-sm text-purple-200" data-i18n="tax">ضريبة (الدوق)</span>
-                                <span class="text-xs font-bold text-amber-400">+3 �Ÿ�™</span>
+                                <span class="text-xs font-bold text-amber-400">+3 🪙</span>
                             </div>
                             <span class="text-[11px] text-purple-300/70 mt-1" data-i18n="taxHint">ادّعِ أنك الدوق</span>
                         </button>
@@ -540,7 +540,7 @@
                         <button id="act-assassinate" onclick="initiateAction('assassinate')" class="btn-action bg-zinc-900 hover:bg-zinc-800 border border-red-500/50 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
                                 <span class="font-bold text-sm text-red-300" data-i18n="assassinate">اغتيال (القاتل)</span>
-                                <span class="text-xs font-bold text-red-400">-3 �Ÿ�™</span>
+                                <span class="text-xs font-bold text-red-400">-3 🪙</span>
                             </div>
                             <span class="text-[11px] text-zinc-400 mt-1" data-i18n="assassinateHint">تصدّه الكونتيسة</span>
                         </button>
@@ -548,7 +548,7 @@
                         <button id="act-steal" onclick="initiateAction('steal')" class="btn-action bg-sky-950/70 hover:bg-sky-900/70 border border-sky-500/60 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
                                 <span class="font-bold text-sm text-sky-200" data-i18n="steal">سرقة (القبطان)</span>
-                                <span class="text-xs font-bold text-amber-400">+2 �Ÿ�™</span>
+                                <span class="text-xs font-bold text-amber-400">+2 🪙</span>
                             </div>
                             <span class="text-[11px] text-sky-300/70 mt-1" data-i18n="stealHint">يصدّها القبطان أو السفير</span>
                         </button>
@@ -556,7 +556,7 @@
                         <button id="act-exchange" onclick="initiateAction('exchange')" class="btn-action bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/60 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
                                 <span class="font-bold text-sm text-emerald-200" data-i18n="exchange">تبادل (السفير)</span>
-                                <span class="text-xs font-bold text-emerald-400">�Ÿƒ� �Ÿ”„</span>
+                                <span class="text-xs font-bold text-emerald-400">🃏 🔄</span>
                             </div>
                             <span class="text-[11px] text-emerald-300/70 mt-1" data-i18n="exchangeHint">اسحب بطاقتين وبدّل أوراقك</span>
                         </button>
@@ -569,13 +569,13 @@
     <!-- MODAL 1: Target Selection -->
     <div id="modal-target" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border-2 border-red-500/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-            <h3 id="target-modal-title" class="text-xl font-black text-white mb-2">اختر ا�„�‡دف</h3>
-            <p id="target-modal-desc" class="text-sm text-slate-300 mb-4">حدد ا�„�„اعب ا�„ذ�Š تر�Šد ت�†ف�Šذ ا�„حر�ƒة ضد�‡:</p>
+            <h3 id="target-modal-title" class="text-xl font-black text-white mb-2">اختر الهدف</h3>
+            <p id="target-modal-desc" class="text-sm text-slate-300 mb-4">حدد اللاعب الذي تريد تنفيذ الحركة ضده:</p>
             <div id="target-list" class="space-y-2.5 mb-5">
                 <!-- Targets injected here -->
             </div>
             <button onclick="closeTargetModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 rounded-xl font-bold transition">
-                إ�„غاء
+                إلغاء
             </button>
         </div>
     </div>
@@ -583,9 +583,9 @@
     <!-- MODAL 2: Lose Influence -->
     <div id="modal-lose-influence" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border-2 border-red-600 rounded-2xl max-w-lg w-full p-6 text-center shadow-2xl">
-            <div class="text-4xl mb-2">�Ÿ’€</div>
-            <h3 class="text-xl font-black text-red-400 mb-1">�„�‚د خسرت �†ف�ˆذا�‹!</h3>
-            <p id="lose-influence-reason" class="text-sm text-slate-300 mb-5">اختر إحد�‰ بطا�‚ات�ƒ ا�„سر�Šة �„�ƒشف�‡ا �ˆا�„تضح�Šة ب�‡ا:</p>
+            <div class="text-4xl mb-2">💀</div>
+            <h3 class="text-xl font-black text-red-400 mb-1">لقد خسرت نفوذاً!</h3>
+            <p id="lose-influence-reason" class="text-sm text-slate-300 mb-5">اختر إحدى بطاقاتك السرية لكشفها والتضحية بها:</p>
             <div id="lose-influence-cards" class="flex justify-center gap-4 mb-2">
                 <!-- Player's active cards injected here -->
             </div>
@@ -595,13 +595,13 @@
     <!-- MODAL 3: Ambassador Exchange -->
     <div id="modal-exchange" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border-2 border-emerald-500 rounded-2xl max-w-2xl w-full p-6 text-center shadow-2xl">
-            <div class="text-3xl mb-1">�Ÿ“œ ا�„سف�Šر - تباد�„ ا�„ب�„اط</div>
-            <p id="exchange-instruction" class="text-sm text-slate-300 mb-5">اختر ا�„بطا�‚ات ا�„ت�Š تر�Šد ا�„احتفاظ ب�‡ا:</p>
+            <div class="text-3xl mb-1">📜 السفير - تبادل البلاط</div>
+            <p id="exchange-instruction" class="text-sm text-slate-300 mb-5">اختر البطاقات التي تريد الاحتفاظ بها:</p>
             <div id="exchange-cards-pool" class="flex flex-wrap justify-center gap-3 mb-6">
                 <!-- Pool cards injected here -->
             </div>
             <button id="btn-confirm-exchange" onclick="confirmExchange()" disabled class="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white px-8 py-3 rounded-xl font-black text-base shadow-lg transition">
-                تأ�ƒ�Šد ا�„اخت�Šار
+                تأكيد الاختيار
             </button>
         </div>
     </div>
@@ -609,9 +609,9 @@
     <!-- MODAL 4: Game Over -->
     <div id="modal-gameover" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-md w-full p-8 text-center shadow-2xl">
-            <div id="gameover-icon" class="text-6xl mb-3">�Ÿ�†</div>
-            <h2 id="gameover-title" class="text-2xl font-black text-white mb-2">ا�†ت�‡ت ا�„�„عبة!</h2>
-            <p id="gameover-desc" class="text-slate-300 mb-6">�„�‚د س�Šطرت ع�„�‰ ا�„ب�„اط �ˆأصبحت ا�„حا�ƒ�… ا�„�…ط�„�‚.</p>
+            <div id="gameover-icon" class="text-6xl mb-3">🏆</div>
+            <h2 id="gameover-title" class="text-2xl font-black text-white mb-2">انتهت اللعبة!</h2>
+            <p id="gameover-desc" class="text-slate-300 mb-6">لقد سيطرت على البلاط وأصبحت الحاكم المطلق.</p>
             <button onclick="startLocalNewGame()" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white py-3.5 rounded-xl font-black text-lg shadow-lg transition">
                 ا�„عب �…جددا�‹ �Ÿ”„
             </button>
@@ -628,7 +628,7 @@
             <p class="text-sm text-slate-300 mb-6" data-i18n="welcomePrompt">اكتب اسمك للدخول إلى البلاط والبدء في اللعب.</p>
             <form onsubmit="submitPlayerName(event)">
                 <label for="player-name-input" class="block text-right text-xs font-bold text-slate-400 mb-2" data-i18n="playerName">اسم اللاعب</label>
-                <input id="player-name-input" type="text" maxlength="20" autocomplete="name" placeholder="�…ث�„ا�‹: ع�„�Š"
+                <input id="player-name-input" type="text" maxlength="20" autocomplete="name" placeholder="مثلاً: علي"
                     class="w-full bg-slate-950 border border-slate-600 focus:border-red-500 focus:ring-2 focus:ring-red-500/30 outline-none rounded-xl px-4 py-3 text-center text-lg font-bold text-white placeholder:text-slate-600 transition">
                 <div class="grid grid-cols-2 gap-2 mt-4">
                     <button type="submit" class="col-span-2 bg-red-700 hover:bg-red-600 text-white py-3 rounded-xl font-black transition" data-i18n="enterGame">
@@ -734,7 +734,7 @@
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
-            document.getElementById('btn-sound').textContent = soundEnabled ? '�Ÿ”Š' : '�Ÿ”‡';
+            document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
         }
 
         function playTone(freq, type, duration, vol = 0.1) {
@@ -1133,7 +1133,9 @@
             const meta = ACTION_META[actionType];
 
             if (human.coins >= 10 && actionType !== 'coup') {
-                addLog('�š�️ �„د�Š�ƒ 10+ ع�…�„ات! ا�„ا�†�‚�„اب إجبار�Š.', 'text-red-400');
+                addLog(currentLanguage === 'ar'
+                    ? '⚠️ لديك 10+ عملات! الانقلاب إجباري.'
+                    : '⚠️ You have 10+ coins! You must launch a Coup.', 'text-red-400');
                 return;
             }
 
@@ -1149,10 +1151,12 @@
 
         function openTargetModal(actionType) {
             const meta = ACTION_META[actionType];
-            document.getElementById('target-modal-title').textContent = `اختر �‡دف حر�ƒة: ${meta.name}`;
+            document.getElementById('target-modal-title').textContent = currentLanguage === 'ar'
+                ? `اختر هدف حركة: ${getMetaName(meta)}`
+                : `Choose target for: ${getMetaName(meta)}`;
             document.getElementById('target-modal-desc').textContent = actionType === 'steal' 
-                ? 'اختر �„اعبا�‹ �„سر�‚ة �…ا �Šص�„ إ�„�‰ ع�…�„ت�Š�† �…�†�‡:' 
-                : 'اختر �„اعبا�‹ �„إس�‚اط إحد�‰ بطا�‚ات �†ف�ˆذ�‡:';
+                ? (currentLanguage === 'ar' ? 'اختر لاعباً لسرقة ما يصل إلى عملتين منه:' : 'Choose a player to steal up to two coins from:')
+                : (currentLanguage === 'ar' ? 'اختر لاعباً لإسقاط إحدى بطاقات نفوذه:' : 'Choose a player to remove one influence card from:');
 
             const list = document.getElementById('target-list');
             list.innerHTML = '';
@@ -1167,11 +1171,11 @@
                         <span class="text-2xl">${p.avatar}</span>
                         <div class="text-right">
                             <div class="font-bold text-white">${p.name}</div>
-                            <div class="text-xs text-slate-400">ا�„�†ف�ˆذ ا�„�…تب�‚�Š: ${activeCardsCount} بطا�‚ة</div>
+                            <div class="text-xs text-slate-400">${currentLanguage === 'ar' ? 'النفوذ المتبقي:' : 'Influence remaining:'} ${activeCardsCount}</div>
                         </div>
                     </div>
                     <div class="bg-slate-950 px-3 py-1 rounded-lg border border-amber-500/30 text-amber-400 font-bold text-sm">
-                        ${p.coins} �Ÿ�™
+                        ${p.coins} 🪙
                     </div>
                 `;
                 btn.onclick = () => {
@@ -1309,7 +1313,7 @@
             if (meta.challengeable) {
                 const btnChallenge = document.createElement('button');
                 btnChallenge.className = 'bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl font-black text-sm shadow-lg transition';
-                btnChallenge.innerHTML = `�Ÿ”� تحد�‘�Š! (�ƒشف ا�„�ƒذب)`;
+                btnChallenge.innerHTML = currentLanguage === 'ar' ? '🔍 تحدّي! (كشف الكذب)' : '🔍 Challenge!';
                 btnChallenge.onclick = () => {
                     hideReactionControls();
                     handleChallenge(0, act.actorId, act.claimedChar, 'ACTION');
@@ -1324,7 +1328,9 @@
                 meta.blockableBy.forEach(charKey => {
                     const btnBlock = document.createElement('button');
                     btnBlock.className = 'bg-amber-600 hover:bg-amber-500 text-slate-950 px-5 py-2.5 rounded-xl font-black text-sm shadow-lg transition';
-                    btnBlock.innerHTML = `�Ÿ›�️ صد ب�€ (${CHARACTERS[charKey].name})`;
+                    btnBlock.innerHTML = currentLanguage === 'ar'
+                        ? `🛡️ صدّ ب${charKey === 'duke' ? 'الدوق' : charKey === 'captain' ? 'القبطان' : charKey === 'ambassador' ? 'السفير' : 'الكونتيسة'}`
+                        : `🛡️ Block as ${characterName(charKey)}`;
                     btnBlock.onclick = () => {
                         hideReactionControls();
                         declareBlock(0, charKey);
@@ -1336,7 +1342,7 @@
             // 3. Pass / Allow button
             const btnPass = document.createElement('button');
             btnPass.className = 'bg-slate-700 hover:bg-slate-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition';
-            btnPass.innerHTML = `�œ… س�…اح (ت�…ر�Šر)`;
+            btnPass.innerHTML = currentLanguage === 'ar' ? '✅ سماح (تمرير)' : '✅ Allow (pass)';
             btnPass.onclick = () => {
                 hideReactionControls();
                 // Human passed, now check if bots want to challenge or block (e.g., Foreign Aid or another bot)
@@ -1364,15 +1370,21 @@
 
             blocker.speech = `أصد�‘ ا�„حر�ƒة بصفت�Š ${CHARACTERS[claimedChar].name}!`;
             SFX.block();
-            addLog(`�Ÿ›�️ <strong>${blocker.name}</strong> �Šصد�‘ ا�„حر�ƒة �…د�‘ع�Šا�‹ بطا�‚ة <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-amber-300');
+            addLog(currentLanguage === 'ar'
+                ? `🛡️ <strong>${blocker.name}</strong> صدّ الحركة مدّعيًا بطاقة <strong>${characterName(claimedChar)}</strong>!`
+                : `🛡️ <strong>${blocker.name}</strong> blocked the action claiming <strong>${characterName(claimedChar)}</strong>!`, 'text-amber-300');
             renderAll();
 
             state.phase = 'REACTION_BLOCK';
-            const title = `${blocker.name} �Šصد ا�„حر�ƒة ب�€ (${CHARACTERS[claimedChar].name})!`;
+            const title = currentLanguage === 'ar'
+                ? `${blocker.name} صدّ الحركة بـ (${characterName(claimedChar)})!`
+                : `${blocker.name} blocked with (${characterName(claimedChar)})!`;
             
             if (blockerId !== 0 && !state.players[0].eliminated) {
                 // Human can challenge the bot's block
-                updateStage(title, '�‡�„ تصد�‚ أ�†�‡ �Š�…�„�ƒ �‡ذ�‡ ا�„بطا�‚ة أ�… تتحد�‰ ا�„صد�Ÿ');
+                updateStage(title, currentLanguage === 'ar'
+                    ? 'هل تصدّق أنه يملك هذه البطاقة أم تتحدّى الصد؟'
+                    : 'Do you believe they hold this card or challenge the block?');
                 const container = document.getElementById('reaction-controls');
                 container.innerHTML = '';
                 container.classList.remove('hidden');
@@ -1380,7 +1392,7 @@
 
                 const btnChallenge = document.createElement('button');
                 btnChallenge.className = 'bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl font-black text-sm shadow-lg transition';
-                btnChallenge.innerHTML = `�Ÿ”� تحد�‘�Š ا�„صد!`;
+                btnChallenge.innerHTML = currentLanguage === 'ar' ? '🔍 تحدّي الصد!' : '🔍 Challenge the block';
                 btnChallenge.onclick = () => {
                     hideReactionControls();
                     handleChallenge(0, blockerId, claimedChar, 'BLOCK');
@@ -1388,7 +1400,7 @@
 
                 const btnPass = document.createElement('button');
                 btnPass.className = 'bg-slate-700 hover:bg-slate-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition';
-                btnPass.innerHTML = `�œ… �‚ب�ˆ�„ ا�„صد`;
+                btnPass.innerHTML = currentLanguage === 'ar' ? '✅ قبول الصد' : '✅ Accept block';
                 btnPass.onclick = () => {
                     hideReactionControls();
                     evaluateBotsReactionToBlock();
