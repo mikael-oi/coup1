@@ -830,7 +830,9 @@
                     else if (player.name === 'القائد' || player.name === 'Leader') player.name = arabic ? 'القائد' : 'Leader';
                 });
             }
-            renderAll();
+            if (typeof state !== 'undefined' && state.players && state.players.length) {
+                renderAll();
+            }
         }
 
         /* ==========================================
