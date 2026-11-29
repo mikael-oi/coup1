@@ -464,6 +464,32 @@
                 margin: -4px 0;
             }
         }
+
+        #bots-container {
+            position: absolute !important;
+            inset: 0;
+            display: block !important;
+        }
+
+        #bots-container .table-seat {
+            position: absolute !important;
+            width: 178px;
+            min-height: 118px;
+            margin: 0;
+            z-index: 5;
+            background: linear-gradient(180deg, rgba(10, 20, 48, 0.96), rgba(15, 12, 32, 0.94));
+            border: 2px solid rgba(56, 189, 248, 0.75);
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 16px rgba(37, 99, 235, 0.22);
+        }
+
+        #bots-container .table-seat[data-seat="0"] { top: 5%; left: 50%; transform: translateX(-50%) scale(.82); }
+        #bots-container .table-seat[data-seat="1"] { top: 19%; right: 9%; transform: scale(.78); }
+        #bots-container .table-seat[data-seat="2"] { top: 19%; left: 9%; transform: scale(.78); }
+        #bots-container .table-seat[data-seat="3"] { top: 43%; right: 1.5%; transform: scale(.76); }
+        #bots-container .table-seat[data-seat="4"] { top: 43%; left: 1.5%; transform: scale(.76); }
+        #bots-container .table-seat[data-seat="5"] { bottom: 5%; right: 16%; transform: scale(.76); }
+        #bots-container .table-seat[data-seat="6"] { bottom: 5%; left: 16%; transform: scale(.76); }
     </style>
 </head>
 <body class="bg-grid flex flex-col justify-between min-h-screen">
