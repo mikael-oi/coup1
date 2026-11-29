@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ø§Ù†Ù‚Ù„Ø§Ø¨ (COUP) - Ø¹Ø§Ù„Ù… Ø§Ù„Ù…Ù‚Ø§ÙˆÙ…Ø©</title>
+    <title>انقلاب (COUP) - عالم المقاومة</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <style>
@@ -143,6 +143,33 @@
         .btn-action:disabled {
             opacity: 0.4;
             cursor: not-allowed;
+        }
+
+        .lang-switch {
+            direction: ltr;
+            display: inline-flex;
+            gap: 2px;
+            padding: 3px;
+            border: 1px solid #475569;
+            border-radius: 999px;
+            background: #020617;
+        }
+
+        .lang-switch button {
+            min-width: 38px;
+            border: 0;
+            border-radius: 999px;
+            padding: 5px 8px;
+            color: #94a3b8;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .lang-switch button.active {
+            color: #0f172a;
+            background: #facc15;
         }
 
         .coin-display {
@@ -359,34 +386,39 @@
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <h1 class="text-xl md:text-2xl font-black tracking-wide text-white">Ø§Ù†Ù‚Ù„Ø§Ø¨ <span class="font-sci text-red-500 text-lg">COUP</span></h1>
-                    <span class="text-xs bg-red-950 text-red-300 border border-red-800 px-2 py-0.5 rounded-full hidden sm:inline-block">Ø¹Ø§Ù„Ù… Ø§Ù„Ù…Ù‚Ø§ÙˆÙ…Ø©</span>
+                    <h1 class="text-xl md:text-2xl font-black tracking-wide text-white"><span data-i18n="gameTitle">انقلاب</span> <span class="font-sci text-red-500 text-lg">COUP</span></h1>
+                    <span class="text-xs bg-red-950 text-red-300 border border-red-800 px-2 py-0.5 rounded-full hidden sm:inline-block" data-i18n="worldTitle">عالم المقاومة</span>
                 </div>
-                <p class="text-xs text-slate-400">Ù‡ÙˆÙŠØ§Øª Ø³Ø±ÙŠØ© â€¢ Ø§Ø³ØªÙ†ØªØ§Ø¬ â€¢ Ø®Ø¯Ø§Ø¹</p>
+                <p class="text-xs text-slate-400" data-i18n="subtitle">هويات سرية • استنتاج • خداع</p>
             </div>
         </div>
 
         <div class="flex items-center gap-2">
             <!-- Court Deck Indicator -->
-            <div class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-2 text-xs md:text-sm" title="Ø¹Ø¯Ø¯ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ù…ØªØ¨Ù‚ÙŠØ© ÙÙŠ Ø±Ø²Ù…Ø© Ø§Ù„Ø¨Ù„Ø§Ø·">
-                <span>ðŸƒ Ø§Ù„Ø¨Ù„Ø§Ø·:</span>
+            <div class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-2 text-xs md:text-sm">
+                <span>🃏 <span data-i18n="courtDeck">البلاط</span>:</span>
                 <span id="deck-count" class="font-bold text-amber-400">4</span>
             </div>
 
             <!-- Sound Toggle -->
-            <button id="btn-sound" onclick="toggleSound()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2 rounded-lg text-slate-200 transition" title="ØªØ´ØºÙŠÙ„/ÙƒØªÙ… Ø§Ù„ØµÙˆØª">
-                ðŸ”Š
+            <button id="btn-sound" onclick="toggleSound()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2 rounded-lg text-slate-200 transition" title="تشغ�Š�„/�ƒت�… ا�„ص�ˆت">
+                �Ÿ”Š
             </button>
+
+            <div class="lang-switch" aria-label="Language">
+                <button id="lang-ar" type="button" class="active" onclick="setLanguage('ar')">عربي</button>
+                <button id="lang-en" type="button" onclick="setLanguage('en')">EN</button>
+            </div>
 
             <!-- Cheat Sheet Toggle -->
             <button onclick="toggleModal('modal-guide')" class="bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/50 text-amber-300 px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold flex items-center gap-1.5 transition">
-                <span>ðŸ“œ</span>
-                <span>Ø¯Ù„ÙŠÙ„ Ø§Ù„Ù‚ÙˆØ§Ù†ÙŠÙ†</span>
+                <span>�Ÿ“œ</span>
+                <span>د�„�Š�„ ا�„�‚�ˆا�†�Š�†</span>
             </button>
 
             <!-- Restart Button -->
             <button onclick="startLocalNewGame()" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold shadow transition">
-                Ù„Ø¹Ø¨Ø© Ø¬Ø¯ÙŠØ¯Ø©
+                �„عبة جد�Šدة
             </button>
         </div>
     </header>
@@ -408,13 +440,13 @@
             <div class="lg:col-span-2 bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 md:p-6 flex flex-col justify-center items-center text-center relative shadow-2xl min-h-[190px]">
                 <div class="absolute top-3 right-4 text-xs text-slate-400 flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span id="turn-indicator">Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ø¶ÙŠØ±...</span>
+                    <span id="turn-indicator" data-i18n="preparing">جاري التحضير...</span>
                 </div>
 
                 <!-- Dynamic Center Display -->
                 <div id="stage-content" class="w-full flex flex-col items-center justify-center gap-3 my-2">
-                    <h2 id="stage-title" class="text-lg md:text-2xl font-bold text-white">Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙÙŠ Ù„Ø¹Ø¨Ø© Ø§Ù†Ù‚Ù„Ø§Ø¨!</h2>
-                    <p id="stage-desc" class="text-sm md:text-base text-slate-300 max-w-xl">Ø§Ø¬Ù…Ø¹ Ø§Ù„Ø¹Ù…Ù„Ø§ØªØŒ Ø§Ø®Ø¯Ø¹ Ø®ØµÙˆÙ…ÙƒØŒ ÙˆØ§Ù‚Ø¶Ù Ø¹Ù„Ù‰ Ù†ÙÙˆØ°Ù‡Ù… Ù„ØªÙƒÙˆÙ† Ø§Ù„Ù†Ø§Ø¬ÙŠ Ø§Ù„Ø£Ø®ÙŠØ±.</p>
+                    <h2 id="stage-title" class="text-lg md:text-2xl font-bold text-white" data-i18n="welcomeStage">مرحباً بك في لعبة انقلاب!</h2>
+                    <p id="stage-desc" class="text-sm md:text-base text-slate-300 max-w-xl" data-i18n="welcomeDesc">اجمع العملات، اخدع خصومك، واقضِ على نفوذهم لتكون الناجي الأخير.</p>
                 </div>
 
                 <!-- Reaction Buttons Container (Challenge / Block / Pass) -->
@@ -426,8 +458,8 @@
             <!-- Event Log -->
             <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 flex flex-col h-[190px] lg:h-auto max-h-[230px]">
                 <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2">
-                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">ðŸ“¡ Ø³Ø¬Ù„ Ø§Ù„Ø£Ø­Ø¯Ø§Ø«</span>
-                    <span class="text-[11px] text-slate-500">Ù…Ø¨Ø§Ø´Ø±</span>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="eventLog">📡 سجل الأحداث</span>
+                    <span class="text-[11px] text-slate-500" data-i18n="live">مباشر</span>
                 </div>
                 <div id="game-log" class="flex-1 overflow-y-auto space-y-1.5 text-xs md:text-sm pr-1">
                     <!-- Logs injected here -->
@@ -443,16 +475,16 @@
                 <div class="flex flex-col sm:flex-row items-center gap-5 w-full lg:w-auto justify-center">
                     <!-- Player Profile & Coins -->
                     <div class="flex flex-col items-center sm:items-start text-center sm:text-right min-w-[130px]">
-                        <div class="seat-avatar mb-2" aria-label="ØµÙˆØ±Ø© Ø§Ù„Ù„Ø§Ø¹Ø¨">ðŸ‘¤</div>
+                        <div class="seat-avatar mb-2" aria-label="ص�ˆرة ا�„�„اعب">�Ÿ‘�</div>
                         <div class="flex items-center gap-2">
-                            <span class="text-2xl">ðŸ‘‘</span>
-                            <h3 id="human-player-name" class="text-lg font-black text-white">Ø£Ù†Øª (Ø§Ù„Ù‚Ø§Ø¦Ø¯)</h3>
+                            <span class="text-2xl">�Ÿ‘‘</span>
+                            <h3 id="human-player-name" class="text-lg font-black text-white" data-i18n="you">أنت (القائد)</h3>
                         </div>
-                        <div id="human-status-badge" class="text-xs text-emerald-400 font-semibold mt-0.5">ÙÙŠ Ø§Ù„Ù„Ø¹Ø¨Ø©</div>
+                        <div id="human-status-badge" class="text-xs text-emerald-400 font-semibold mt-0.5">ف�Š ا�„�„عبة</div>
                         <div id="human-influence" class="mt-1"></div>
                         
                         <div class="mt-3 bg-slate-950 border border-amber-500/40 px-3 py-2 rounded-xl flex flex-col items-center gap-1 shadow-inner">
-                            <div class="text-[10px] text-slate-400">Ø§Ù„Ø±ØµÙŠØ¯</div>
+                            <div class="text-[10px] text-slate-400" data-i18n="balance">الرصيد</div>
                             <div id="human-coins" class="coin-display"></div>
                         </div>
                     </div>
@@ -466,67 +498,67 @@
                 <!-- Action Control Panel -->
                 <div class="flex-1 w-full">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-slate-400">âš¡ Ø§Ø®ØªØ± Ø­Ø±ÙƒØªÙƒ ÙÙŠ Ø¯ÙˆØ±Ùƒ:</span>
-                        <span id="mandatory-coup-warning" class="hidden text-xs font-bold text-red-400 animate-bounce">âš ï¸ Ù„Ø¯ÙŠÙƒ 10+ Ø¹Ù…Ù„Ø§Øª! Ø§Ù„Ø§Ù†Ù‚Ù„Ø§Ø¨ Ø¥Ø¬Ø¨Ø§Ø±ÙŠ!</span>
+                        <span class="text-xs font-bold text-slate-400">�š� اختر حر�ƒت�ƒ ف�Š د�ˆر�ƒ:</span>
+                        <span id="mandatory-coup-warning" class="hidden text-xs font-bold text-red-400 animate-bounce">�š�️ �„د�Š�ƒ 10+ ع�…�„ات! ا�„ا�†�‚�„اب إجبار�Š!</span>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                         <!-- General Actions -->
                         <button id="act-income" onclick="initiateAction('income')" class="btn-action bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
-                                <span class="font-bold text-sm text-white">Ø¯Ø®Ù„</span>
-                                <span class="text-xs font-bold text-amber-400">+1 ðŸª™</span>
+                                <span class="font-bold text-sm text-white" data-i18n="income">دخل</span>
+                                <span class="text-xs font-bold text-amber-400">+1 �Ÿ�™</span>
                             </div>
-                            <span class="text-[11px] text-slate-400 mt-1">Ø¢Ù…Ù† (Ù„Ø§ ÙŠÙØµØ¯ ÙˆÙ„Ø§ ÙŠÙØªØ­Ø¯Ù‰)</span>
+                            <span class="text-[11px] text-slate-400 mt-1" data-i18n="incomeHint">آمن — لا يمكن صدّه أو تحديه</span>
                         </button>
 
                         <button id="act-foreign_aid" onclick="initiateAction('foreign_aid')" class="btn-action bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
-                                <span class="font-bold text-sm text-white">Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ©</span>
-                                <span class="text-xs font-bold text-amber-400">+2 ðŸª™</span>
+                                <span class="font-bold text-sm text-white" data-i18n="foreignAid">مساعدة خارجية</span>
+                                <span class="text-xs font-bold text-amber-400">+2 �Ÿ�™</span>
                             </div>
-                            <span class="text-[11px] text-slate-400 mt-1">ÙŠØµØ¯Ù‡Ø§ Ø§Ù„Ø¯ÙˆÙ‚ ÙÙ‚Ø·</span>
+                            <span class="text-[11px] text-slate-400 mt-1" data-i18n="foreignAidHint">يمكن للدوق صدّها</span>
                         </button>
 
                         <button id="act-coup" onclick="initiateAction('coup')" class="btn-action bg-gradient-to-br from-red-900 to-red-950 hover:from-red-800 hover:to-red-900 border border-red-500 p-2.5 rounded-xl text-right flex flex-col justify-between col-span-2 sm:col-span-2">
                             <div class="flex items-center justify-between w-full">
-                                <span class="font-black text-sm text-red-200">ðŸ’¥ Ø§Ù†Ù‚Ù„Ø§Ø¨ (COUP)</span>
-                                <span class="text-xs font-bold text-red-300">-7 ðŸª™</span>
+                                <span class="font-black text-sm text-red-200" data-i18n="coup">انقلاب (COUP)</span>
+                                <span class="text-xs font-bold text-red-300">-7 �Ÿ�™</span>
                             </div>
-                            <span class="text-[11px] text-red-300/80 mt-1">Ø¥Ø³Ù‚Ø§Ø· Ø¨Ø·Ø§Ù‚Ø© Ø®ØµÙ… ÙÙˆØ±Ø§Ù‹ (Ù„Ø§ ÙŠÙØµØ¯ ÙˆÙ„Ø§ ÙŠÙØªØ­Ø¯Ù‰)</span>
+                            <span class="text-[11px] text-red-300/80 mt-1" data-i18n="coupHint">إسقاط نفوذ خصم فوراً — لا يمكن صدّه أو تحديه</span>
                         </button>
 
                         <!-- Character Actions -->
                         <button id="act-tax" onclick="initiateAction('tax')" class="btn-action bg-purple-950/70 hover:bg-purple-900/70 border border-purple-500/60 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
-                                <span class="font-bold text-sm text-purple-200">Ø¶Ø±ÙŠØ¨Ø© (Ø§Ù„Ø¯ÙˆÙ‚)</span>
-                                <span class="text-xs font-bold text-amber-400">+3 ðŸª™</span>
+                                <span class="font-bold text-sm text-purple-200" data-i18n="tax">ضريبة (الدوق)</span>
+                                <span class="text-xs font-bold text-amber-400">+3 �Ÿ�™</span>
                             </div>
-                            <span class="text-[11px] text-purple-300/70 mt-1">Ø§Ø¯Ù‘Ø¹Ù Ø£Ù†Ùƒ Ø§Ù„Ø¯ÙˆÙ‚</span>
+                            <span class="text-[11px] text-purple-300/70 mt-1" data-i18n="taxHint">ادّعِ أنك الدوق</span>
                         </button>
 
                         <button id="act-assassinate" onclick="initiateAction('assassinate')" class="btn-action bg-zinc-900 hover:bg-zinc-800 border border-red-500/50 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
-                                <span class="font-bold text-sm text-red-300">Ø§ØºØªÙŠØ§Ù„ (Ø§Ù„Ù‚Ø§ØªÙ„)</span>
-                                <span class="text-xs font-bold text-red-400">-3 ðŸª™</span>
+                                <span class="font-bold text-sm text-red-300" data-i18n="assassinate">اغتيال (القاتل)</span>
+                                <span class="text-xs font-bold text-red-400">-3 �Ÿ�™</span>
                             </div>
-                            <span class="text-[11px] text-zinc-400 mt-1">ØªØµØ¯Ù‡Ø§ Ø§Ù„ÙƒÙˆÙ†ØªÙŠØ³Ø©</span>
+                            <span class="text-[11px] text-zinc-400 mt-1" data-i18n="assassinateHint">تصدّه الكونتيسة</span>
                         </button>
 
                         <button id="act-steal" onclick="initiateAction('steal')" class="btn-action bg-sky-950/70 hover:bg-sky-900/70 border border-sky-500/60 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
-                                <span class="font-bold text-sm text-sky-200">Ø³Ø±Ù‚Ø© (Ø§Ù„Ù‚Ø¨Ø·Ø§Ù†)</span>
-                                <span class="text-xs font-bold text-amber-400">+2 ðŸª™</span>
+                                <span class="font-bold text-sm text-sky-200" data-i18n="steal">سرقة (القبطان)</span>
+                                <span class="text-xs font-bold text-amber-400">+2 �Ÿ�™</span>
                             </div>
-                            <span class="text-[11px] text-sky-300/70 mt-1">ÙŠØµØ¯Ù‡Ø§ Ø§Ù„Ù‚Ø¨Ø·Ø§Ù†/Ø§Ù„Ø³ÙÙŠØ±</span>
+                            <span class="text-[11px] text-sky-300/70 mt-1" data-i18n="stealHint">يصدّها القبطان أو السفير</span>
                         </button>
 
                         <button id="act-exchange" onclick="initiateAction('exchange')" class="btn-action bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/60 p-2.5 rounded-xl text-right flex flex-col justify-between">
                             <div class="flex items-center justify-between w-full">
-                                <span class="font-bold text-sm text-emerald-200">ØªØ¨Ø§Ø¯Ù„ (Ø§Ù„Ø³ÙÙŠØ±)</span>
-                                <span class="text-xs font-bold text-emerald-400">ðŸƒ ðŸ”„</span>
+                                <span class="font-bold text-sm text-emerald-200" data-i18n="exchange">تبادل (السفير)</span>
+                                <span class="text-xs font-bold text-emerald-400">�Ÿƒ� �Ÿ”„</span>
                             </div>
-                            <span class="text-[11px] text-emerald-300/70 mt-1">Ø§Ø³Ø­Ø¨ Ø¨Ø·Ø§Ù‚ØªÙŠÙ† ÙˆØ¨Ø¯Ù‘Ù„</span>
+                            <span class="text-[11px] text-emerald-300/70 mt-1" data-i18n="exchangeHint">اسحب بطاقتين وبدّل أوراقك</span>
                         </button>
                     </div>
                 </div>
@@ -537,13 +569,13 @@
     <!-- MODAL 1: Target Selection -->
     <div id="modal-target" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border-2 border-red-500/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-            <h3 id="target-modal-title" class="text-xl font-black text-white mb-2">Ø§Ø®ØªØ± Ø§Ù„Ù‡Ø¯Ù</h3>
-            <p id="target-modal-desc" class="text-sm text-slate-300 mb-4">Ø­Ø¯Ø¯ Ø§Ù„Ù„Ø§Ø¹Ø¨ Ø§Ù„Ø°ÙŠ ØªØ±ÙŠØ¯ ØªÙ†ÙÙŠØ° Ø§Ù„Ø­Ø±ÙƒØ© Ø¶Ø¯Ù‡:</p>
+            <h3 id="target-modal-title" class="text-xl font-black text-white mb-2">اختر ا�„�‡دف</h3>
+            <p id="target-modal-desc" class="text-sm text-slate-300 mb-4">حدد ا�„�„اعب ا�„ذ�Š تر�Šد ت�†ف�Šذ ا�„حر�ƒة ضد�‡:</p>
             <div id="target-list" class="space-y-2.5 mb-5">
                 <!-- Targets injected here -->
             </div>
             <button onclick="closeTargetModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 rounded-xl font-bold transition">
-                Ø¥Ù„ØºØ§Ø¡
+                إ�„غاء
             </button>
         </div>
     </div>
@@ -551,9 +583,9 @@
     <!-- MODAL 2: Lose Influence -->
     <div id="modal-lose-influence" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border-2 border-red-600 rounded-2xl max-w-lg w-full p-6 text-center shadow-2xl">
-            <div class="text-4xl mb-2">ðŸ’€</div>
-            <h3 class="text-xl font-black text-red-400 mb-1">Ù„Ù‚Ø¯ Ø®Ø³Ø±Øª Ù†ÙÙˆØ°Ø§Ù‹!</h3>
-            <p id="lose-influence-reason" class="text-sm text-slate-300 mb-5">Ø§Ø®ØªØ± Ø¥Ø­Ø¯Ù‰ Ø¨Ø·Ø§Ù‚Ø§ØªÙƒ Ø§Ù„Ø³Ø±ÙŠØ© Ù„ÙƒØ´ÙÙ‡Ø§ ÙˆØ§Ù„ØªØ¶Ø­ÙŠØ© Ø¨Ù‡Ø§:</p>
+            <div class="text-4xl mb-2">�Ÿ’€</div>
+            <h3 class="text-xl font-black text-red-400 mb-1">�„�‚د خسرت �†ف�ˆذا�‹!</h3>
+            <p id="lose-influence-reason" class="text-sm text-slate-300 mb-5">اختر إحد�‰ بطا�‚ات�ƒ ا�„سر�Šة �„�ƒشف�‡ا �ˆا�„تضح�Šة ب�‡ا:</p>
             <div id="lose-influence-cards" class="flex justify-center gap-4 mb-2">
                 <!-- Player's active cards injected here -->
             </div>
@@ -563,13 +595,13 @@
     <!-- MODAL 3: Ambassador Exchange -->
     <div id="modal-exchange" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border-2 border-emerald-500 rounded-2xl max-w-2xl w-full p-6 text-center shadow-2xl">
-            <div class="text-3xl mb-1">ðŸ“œ Ø§Ù„Ø³ÙÙŠØ± - ØªØ¨Ø§Ø¯Ù„ Ø§Ù„Ø¨Ù„Ø§Ø·</div>
-            <p id="exchange-instruction" class="text-sm text-slate-300 mb-5">Ø§Ø®ØªØ± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„ØªÙŠ ØªØ±ÙŠØ¯ Ø§Ù„Ø§Ø­ØªÙØ§Ø¸ Ø¨Ù‡Ø§:</p>
+            <div class="text-3xl mb-1">�Ÿ“œ ا�„سف�Šر - تباد�„ ا�„ب�„اط</div>
+            <p id="exchange-instruction" class="text-sm text-slate-300 mb-5">اختر ا�„بطا�‚ات ا�„ت�Š تر�Šد ا�„احتفاظ ب�‡ا:</p>
             <div id="exchange-cards-pool" class="flex flex-wrap justify-center gap-3 mb-6">
                 <!-- Pool cards injected here -->
             </div>
             <button id="btn-confirm-exchange" onclick="confirmExchange()" disabled class="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white px-8 py-3 rounded-xl font-black text-base shadow-lg transition">
-                ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø§Ø®ØªÙŠØ§Ø±
+                تأ�ƒ�Šد ا�„اخت�Šار
             </button>
         </div>
     </div>
@@ -577,11 +609,11 @@
     <!-- MODAL 4: Game Over -->
     <div id="modal-gameover" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-md w-full p-8 text-center shadow-2xl">
-            <div id="gameover-icon" class="text-6xl mb-3">ðŸ†</div>
-            <h2 id="gameover-title" class="text-2xl font-black text-white mb-2">Ø§Ù†ØªÙ‡Øª Ø§Ù„Ù„Ø¹Ø¨Ø©!</h2>
-            <p id="gameover-desc" class="text-slate-300 mb-6">Ù„Ù‚Ø¯ Ø³ÙŠØ·Ø±Øª Ø¹Ù„Ù‰ Ø§Ù„Ø¨Ù„Ø§Ø· ÙˆØ£ØµØ¨Ø­Øª Ø§Ù„Ø­Ø§ÙƒÙ… Ø§Ù„Ù…Ø·Ù„Ù‚.</p>
+            <div id="gameover-icon" class="text-6xl mb-3">�Ÿ�†</div>
+            <h2 id="gameover-title" class="text-2xl font-black text-white mb-2">ا�†ت�‡ت ا�„�„عبة!</h2>
+            <p id="gameover-desc" class="text-slate-300 mb-6">�„�‚د س�Šطرت ع�„�‰ ا�„ب�„اط �ˆأصبحت ا�„حا�ƒ�… ا�„�…ط�„�‚.</p>
             <button onclick="startLocalNewGame()" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white py-3.5 rounded-xl font-black text-lg shadow-lg transition">
-                Ø§Ù„Ø¹Ø¨ Ù…Ø¬Ø¯Ø¯Ø§Ù‹ ðŸ”„
+                ا�„عب �…جددا�‹ �Ÿ”„
             </button>
         </div>
     </div>
@@ -592,18 +624,18 @@
             <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-red-600 to-amber-600 flex items-center justify-center border border-red-300 shadow-lg">
                 <span class="font-sci font-black text-3xl text-white">C</span>
             </div>
-            <h2 class="text-2xl md:text-3xl font-black text-white mb-2">Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙÙŠ Ø§Ù†Ù‚Ù„Ø§Ø¨</h2>
-            <p class="text-sm text-slate-300 mb-6">Ø§ÙƒØªØ¨ Ø§Ø³Ù…Ùƒ Ù„Ù„Ø¯Ø®ÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ø¨Ù„Ø§Ø· ÙˆØ§Ù„Ø¨Ø¯Ø¡ ÙÙŠ Ø§Ù„Ù„Ø¹Ø¨.</p>
+            <h2 class="text-2xl md:text-3xl font-black text-white mb-2" data-i18n="welcomeTitle">مرحباً بك في انقلاب</h2>
+            <p class="text-sm text-slate-300 mb-6" data-i18n="welcomePrompt">اكتب اسمك للدخول إلى البلاط والبدء في اللعب.</p>
             <form onsubmit="submitPlayerName(event)">
-                <label for="player-name-input" class="block text-right text-xs font-bold text-slate-400 mb-2">Ø§Ø³Ù… Ø§Ù„Ù„Ø§Ø¹Ø¨</label>
-                <input id="player-name-input" type="text" maxlength="20" autocomplete="name" placeholder="Ù…Ø«Ù„Ø§Ù‹: Ø¹Ù„ÙŠ"
+                <label for="player-name-input" class="block text-right text-xs font-bold text-slate-400 mb-2" data-i18n="playerName">اسم اللاعب</label>
+                <input id="player-name-input" type="text" maxlength="20" autocomplete="name" placeholder="�…ث�„ا�‹: ع�„�Š"
                     class="w-full bg-slate-950 border border-slate-600 focus:border-red-500 focus:ring-2 focus:ring-red-500/30 outline-none rounded-xl px-4 py-3 text-center text-lg font-bold text-white placeholder:text-slate-600 transition">
                 <div class="grid grid-cols-2 gap-2 mt-4">
-                    <button type="submit" class="col-span-2 bg-red-700 hover:bg-red-600 text-white py-3 rounded-xl font-black transition">
-                        Ø¯Ø®ÙˆÙ„ ÙˆØ¨Ø¯Ø¡ Ø§Ù„Ù„Ø¹Ø¨Ø©
+                    <button type="submit" class="col-span-2 bg-red-700 hover:bg-red-600 text-white py-3 rounded-xl font-black transition" data-i18n="enterGame">
+                        دخول وبدء اللعبة
                     </button>
                 </div>
-                <p id="name-error" class="hidden text-xs text-red-400 mt-2 text-right">ÙŠØ±Ø¬Ù‰ ÙƒØªØ§Ø¨Ø© Ø§Ø³Ù…Ùƒ Ø£ÙˆÙ„Ø§Ù‹.</p>
+                <p id="name-error" class="hidden text-xs text-red-400 mt-2 text-right">�Šرج�‰ �ƒتابة اس�…�ƒ أ�ˆ�„ا�‹.</p>
             </form>
         </div>
     </div>
@@ -612,14 +644,14 @@
     <div id="modal-guide" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-600 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
-                <h3 class="text-xl font-black text-amber-400">ðŸ“œ Ø¯Ù„ÙŠÙ„ Ø§Ù„Ø´Ø®ØµÙŠØ§Øª ÙˆÙ‚ÙˆØ§Ù†ÙŠÙ† Ø§Ù†Ù‚Ù„Ø§Ø¨ (Coup)</h3>
+                <h3 class="text-xl font-black text-amber-400">�Ÿ“œ د�„�Š�„ ا�„شخص�Šات �ˆ�‚�ˆا�†�Š�† ا�†�‚�„اب (Coup)</h3>
                 <button onclick="toggleModal('modal-guide')" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
             </div>
 
             <div class="space-y-4 text-sm text-slate-200">
                 <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
-                    <h4 class="font-bold text-red-400 mb-1">ðŸŽ¯ ÙÙƒØ±Ø© Ø§Ù„Ù„Ø¹Ø¨Ø© ÙˆØ§Ù„Ù‡Ø¯Ù:</h4>
-                    <p class="text-slate-300 leading-relaxed">ÙŠØ¨Ø¯Ø£ ÙƒÙ„ Ù„Ø§Ø¹Ø¨ Ø¨Ù€ <strong>Ø¹Ù…Ù„ØªÙŠÙ†</strong> Ùˆ<strong>Ø¨Ø·Ø§Ù‚ØªÙŠ Ù†ÙÙˆØ° Ø³Ø±ÙŠØªÙŠÙ†</strong>. ÙŠÙ…ÙƒÙ†Ùƒ ØªÙ†ÙÙŠØ° Ø­Ø±ÙƒØ§Øª Ø§Ù„Ø´Ø®ØµÙŠØ§Øª Ø­ØªÙ‰ Ù„Ùˆ Ù„Ù… ØªÙƒÙ† ØªÙ…Ù„Ùƒ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© (<strong>Ø§Ù„Ø®Ø¯Ø§Ø¹</strong>)ØŒ Ù„ÙƒÙ† Ø¥Ø°Ø§ <strong>ØªØ­Ø¯Ù‘Ø§Ùƒ</strong> Ø£Ø­Ø¯ Ø§Ù„Ù„Ø§Ø¹Ø¨ÙŠÙ† ÙˆÙƒØ´Ù ÙƒØ°Ø¨Ùƒ Ø³ØªØ®Ø³Ø± Ø¨Ø·Ø§Ù‚Ø©! Ø£Ù…Ø§ Ø¥Ø°Ø§ ÙƒÙ†Øª ØµØ§Ø¯Ù‚Ø§Ù‹ ÙØ³ÙŠØ®Ø³Ø± Ø§Ù„Ù…ØªØ­Ø¯ÙŠ Ø¨Ø·Ø§Ù‚Ø©. Ø¢Ø®Ø± Ù„Ø§Ø¹Ø¨ ÙŠÙ…Ù„Ùƒ Ø¨Ø·Ø§Ù‚Ø© Ù†ÙÙˆØ° ÙŠÙÙˆØ².</p>
+                    <h4 class="font-bold text-red-400 mb-1">�ŸŽ� ف�ƒرة ا�„�„عبة �ˆا�„�‡دف:</h4>
+                    <p class="text-slate-300 leading-relaxed">�Šبدأ �ƒ�„ �„اعب ب�€ <strong>ع�…�„ت�Š�†</strong> �ˆ<strong>بطا�‚ت�Š �†ف�ˆذ سر�Šت�Š�†</strong>. �Š�…�ƒ�†�ƒ ت�†ف�Šذ حر�ƒات ا�„شخص�Šات حت�‰ �„�ˆ �„�… ت�ƒ�† ت�…�„�ƒ ا�„بطا�‚ة (<strong>ا�„خداع</strong>)�Œ �„�ƒ�† إذا <strong>تحد�‘ا�ƒ</strong> أحد ا�„�„اعب�Š�† �ˆ�ƒشف �ƒذب�ƒ ستخسر بطا�‚ة! أ�…ا إذا �ƒ�†ت صاد�‚ا�‹ فس�Šخسر ا�„�…تحد�Š بطا�‚ة. آخر �„اعب �Š�…�„�ƒ بطا�‚ة �†ف�ˆذ �Šف�ˆز.</p>
                 </div>
 
                 <!-- Reference Table -->
@@ -627,36 +659,36 @@
                     <table class="w-full text-right border-collapse">
                         <thead>
                             <tr class="bg-slate-800 text-amber-300 text-xs">
-                                <th class="p-2.5 rounded-tr-lg">Ø§Ù„Ø´Ø®ØµÙŠØ©</th>
-                                <th class="p-2.5">Ø§Ù„Ù‚Ø¯Ø±Ø© (Ø§Ù„Ø­Ø±ÙƒØ©)</th>
-                                <th class="p-2.5 rounded-tl-lg">Ø§Ù„ØµØ¯ (Ø§Ù„Ø¯ÙØ§Ø¹)</th>
+                                <th class="p-2.5 rounded-tr-lg">ا�„شخص�Šة</th>
+                                <th class="p-2.5">ا�„�‚درة (ا�„حر�ƒة)</th>
+                                <th class="p-2.5 rounded-tl-lg">ا�„صد (ا�„دفاع)</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-800 text-xs md:text-sm">
                             <tr class="bg-purple-950/30">
-                                <td class="p-2.5 font-bold text-purple-300">ðŸ‘‘ Ø§Ù„Ø¯ÙˆÙ‚ (Duke)</td>
-                                <td class="p-2.5"><strong>Ø¶Ø±ÙŠØ¨Ø©:</strong> Ø®Ø° 3 Ø¹Ù…Ù„Ø§Øª Ù…Ù† Ø§Ù„Ø®Ø²ÙŠÙ†Ø©.</td>
-                                <td class="p-2.5">ÙŠØµØ¯ <strong>Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯Ø© Ø§Ù„Ø®Ø§Ø±Ø¬ÙŠØ©</strong>.</td>
+                                <td class="p-2.5 font-bold text-purple-300">�Ÿ‘‘ ا�„د�ˆ�‚ (Duke)</td>
+                                <td class="p-2.5"><strong>ضر�Šبة:</strong> خذ 3 ع�…�„ات �…�† ا�„خز�Š�†ة.</td>
+                                <td class="p-2.5">�Šصد <strong>ا�„�…ساعدة ا�„خارج�Šة</strong>.</td>
                             </tr>
                             <tr class="bg-zinc-900/60">
-                                <td class="p-2.5 font-bold text-red-400">ðŸ—¡ï¸ Ø§Ù„Ù‚Ø§ØªÙ„ (Assassin)</td>
-                                <td class="p-2.5"><strong>Ø§ØºØªÙŠØ§Ù„:</strong> Ø§Ø¯ÙØ¹ 3 Ø¹Ù…Ù„Ø§Øª Ù„Ø¥Ø³Ù‚Ø§Ø· Ø¨Ø·Ø§Ù‚Ø© Ø®ØµÙ….</td>
-                                <td class="p-2.5 text-slate-500">Ù„Ø§ ÙŠÙˆØ¬Ø¯</td>
+                                <td class="p-2.5 font-bold text-red-400">�Ÿ—�️ ا�„�‚ات�„ (Assassin)</td>
+                                <td class="p-2.5"><strong>اغت�Šا�„:</strong> ادفع 3 ع�…�„ات �„إس�‚اط بطا�‚ة خص�….</td>
+                                <td class="p-2.5 text-slate-500">�„ا �Š�ˆجد</td>
                             </tr>
                             <tr class="bg-sky-950/30">
-                                <td class="p-2.5 font-bold text-sky-300">âš“ Ø§Ù„Ù‚Ø¨Ø·Ø§Ù† (Captain)</td>
-                                <td class="p-2.5"><strong>Ø³Ø±Ù‚Ø©:</strong> Ø§Ø³Ø±Ù‚ Ø¹Ù…Ù„ØªÙŠÙ† Ù…Ù† Ù„Ø§Ø¹Ø¨ Ø¢Ø®Ø±.</td>
-                                <td class="p-2.5">ÙŠØµØ¯ <strong>Ø§Ù„Ø³Ø±Ù‚Ø©</strong>.</td>
+                                <td class="p-2.5 font-bold text-sky-300">�š“ ا�„�‚بطا�† (Captain)</td>
+                                <td class="p-2.5"><strong>سر�‚ة:</strong> اسر�‚ ع�…�„ت�Š�† �…�† �„اعب آخر.</td>
+                                <td class="p-2.5">�Šصد <strong>ا�„سر�‚ة</strong>.</td>
                             </tr>
                             <tr class="bg-emerald-950/30">
-                                <td class="p-2.5 font-bold text-emerald-300">ðŸ“œ Ø§Ù„Ø³ÙÙŠØ± (Ambassador)</td>
-                                <td class="p-2.5"><strong>ØªØ¨Ø§Ø¯Ù„:</strong> Ø§Ø³Ø­Ø¨ Ø¨Ø·Ø§Ù‚ØªÙŠÙ† Ù…Ù† Ø§Ù„Ø¨Ù„Ø§Ø· ÙˆØ¨Ø¯Ù‘Ù„ Ø£ÙˆØ±Ø§Ù‚Ùƒ.</td>
-                                <td class="p-2.5">ÙŠØµØ¯ <strong>Ø§Ù„Ø³Ø±Ù‚Ø©</strong>.</td>
+                                <td class="p-2.5 font-bold text-emerald-300">�Ÿ“œ ا�„سف�Šر (Ambassador)</td>
+                                <td class="p-2.5"><strong>تباد�„:</strong> اسحب بطا�‚ت�Š�† �…�† ا�„ب�„اط �ˆبد�‘�„ أ�ˆرا�‚�ƒ.</td>
+                                <td class="p-2.5">�Šصد <strong>ا�„سر�‚ة</strong>.</td>
                             </tr>
                             <tr class="bg-red-950/40">
-                                <td class="p-2.5 font-bold text-rose-300">ðŸŒ¹ Ø§Ù„ÙƒÙˆÙ†ØªÙŠØ³Ø© (Contessa)</td>
-                                <td class="p-2.5 text-slate-500">Ù„Ø§ ÙŠÙˆØ¬Ø¯</td>
-                                <td class="p-2.5">ØªØµØ¯ <strong>Ø§Ù„Ø§ØºØªÙŠØ§Ù„</strong>.</td>
+                                <td class="p-2.5 font-bold text-rose-300">�ŸŒ� ا�„�ƒ�ˆ�†ت�Šسة (Contessa)</td>
+                                <td class="p-2.5 text-slate-500">�„ا �Š�ˆجد</td>
+                                <td class="p-2.5">تصد <strong>ا�„اغت�Šا�„</strong>.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -664,22 +696,22 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                     <div class="bg-slate-800/70 p-3 rounded-xl">
-                        <span class="font-bold text-white block mb-1">ðŸª™ Ø§Ù„Ø¯Ø®Ù„ (Income):</span>
-                        Ø®Ø° Ø¹Ù…Ù„Ø© ÙˆØ§Ø­Ø¯Ø©. Ù„Ø§ ÙŠÙ…ÙƒÙ† Ù„Ø£Ø­Ø¯ ØµØ¯Ù‘Ù‡Ø§ Ø£Ùˆ ØªØ­Ø¯Ù‘ÙŠÙ‡Ø§.
+                        <span class="font-bold text-white block mb-1">�Ÿ�™ ا�„دخ�„ (Income):</span>
+                        خذ ع�…�„ة �ˆاحدة. �„ا �Š�…�ƒ�† �„أحد صد�‘�‡ا أ�ˆ تحد�‘�Š�‡ا.
                     </div>
                     <div class="bg-slate-800/70 p-3 rounded-xl">
-                        <span class="font-bold text-white block mb-1">ðŸ¤ Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ©:</span>
-                        Ø®Ø° Ø¹Ù…Ù„ØªÙŠÙ†. ÙŠÙ…ÙƒÙ† Ù„Ø£ÙŠ Ù„Ø§Ø¹Ø¨ ÙŠØ¯Ù‘Ø¹ÙŠ <strong>Ø§Ù„Ø¯ÙˆÙ‚</strong> ØµØ¯Ù‘Ù‡Ø§.
+                        <span class="font-bold text-white block mb-1">�Ÿ�� �…ساعدة خارج�Šة:</span>
+                        خذ ع�…�„ت�Š�†. �Š�…�ƒ�† �„أ�Š �„اعب �Šد�‘ع�Š <strong>ا�„د�ˆ�‚</strong> صد�‘�‡ا.
                     </div>
                     <div class="bg-red-950/50 border border-red-800/50 p-3 rounded-xl">
-                        <span class="font-bold text-red-300 block mb-1">ðŸ’¥ Ø§Ù„Ø§Ù†Ù‚Ù„Ø§Ø¨ (Coup):</span>
-                        Ø§Ø¯ÙØ¹ 7 Ø¹Ù…Ù„Ø§Øª Ù„Ø¥Ø³Ù‚Ø§Ø· Ø¨Ø·Ø§Ù‚Ø© Ø®ØµÙ…. Ø¥Ø¬Ø¨Ø§Ø±ÙŠ Ø¹Ù†Ø¯ Ø§Ù…ØªÙ„Ø§Ùƒ 10 Ø¹Ù…Ù„Ø§Øª Ø£Ùˆ Ø£ÙƒØ«Ø±.
+                        <span class="font-bold text-red-300 block mb-1">�Ÿ’� ا�„ا�†�‚�„اب (Coup):</span>
+                        ادفع 7 ع�…�„ات �„إس�‚اط بطا�‚ة خص�…. إجبار�Š ع�†د ا�…ت�„ا�ƒ 10 ع�…�„ات أ�ˆ أ�ƒثر.
                     </div>
                 </div>
             </div>
 
             <button onclick="toggleModal('modal-guide')" class="mt-6 w-full bg-amber-600 hover:bg-amber-500 text-slate-950 font-black py-2.5 rounded-xl transition">
-                ÙÙ‡Ù…ØªØŒ Ù„Ù†Ø¨Ø¯Ø£ Ø§Ù„Ù„Ø¹Ø¨!
+                ف�‡�…ت�Œ �„�†بدأ ا�„�„عب!
             </button>
         </div>
     </div>
@@ -702,7 +734,7 @@
 
         function toggleSound() {
             soundEnabled = !soundEnabled;
-            document.getElementById('btn-sound').textContent = soundEnabled ? 'ðŸ”Š' : 'ðŸ”‡';
+            document.getElementById('btn-sound').textContent = soundEnabled ? '�Ÿ”Š' : '�Ÿ”‡';
         }
 
         function playTone(freq, type, duration, vol = 0.1) {
@@ -733,18 +765,86 @@
             win: () => { [523, 659, 783, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.3, 0.1), i * 120)); }
         };
 
+        let currentLanguage = 'ar';
+        const I18N = {
+            ar: {
+                gameTitle: 'انقلاب', worldTitle: 'عالم المقاومة', subtitle: 'هويات سرية • استنتاج • خداع',
+                courtDeck: 'البلاط', preparing: 'جاري التحضير...', welcomeStage: 'مرحباً بك في لعبة انقلاب!',
+                welcomeDesc: 'اجمع العملات، اخدع خصومك، واقضِ على نفوذهم لتكون الناجي الأخير.',
+                eventLog: '📡 سجل الأحداث', live: 'مباشر', you: 'أنت (القائد)', balance: 'الرصيد',
+                income: 'دخل', incomeHint: 'آمن — لا يمكن صدّه أو تحديه',
+                foreignAid: 'مساعدة خارجية', foreignAidHint: 'يمكن للدوق صدّها',
+                coup: 'انقلاب (COUP)', coupHint: 'إسقاط نفوذ خصم فوراً — لا يمكن صدّه أو تحديه',
+                tax: 'ضريبة (الدوق)', taxHint: 'ادّعِ أنك الدوق',
+                assassinate: 'اغتيال (القاتل)', assassinateHint: 'تصدّه الكونتيسة',
+                steal: 'سرقة (القبطان)', stealHint: 'يصدّها القبطان أو السفير',
+                exchange: 'تبادل (السفير)', exchangeHint: 'اسحب بطاقتين وبدّل أوراقك',
+                welcomeTitle: 'مرحباً بك في انقلاب', welcomePrompt: 'اكتب اسمك للدخول إلى البلاط والبدء في اللعب.',
+                playerName: 'اسم اللاعب', enterGame: 'دخول وبدء اللعبة',
+                turn: 'الدور الحالي', inGame: 'في اللعبة', turnNow: 'دورك الآن!', eliminated: 'تم إقصاؤك',
+                chooseMove: 'اختر حركتك', newGame: 'لعبة جديدة', guide: 'دليل القوانين',
+                influenceRemaining: 'النفوذ المتبقي', thinking: 'يفكر الآن...', waiting: 'في الانتظار',
+                outOfGame: 'خارج اللعبة', discarded: 'مُقصى', coin: 'عملة', coins: 'عملات'
+            },
+            en: {
+                gameTitle: 'Coup', worldTitle: 'Resistance World', subtitle: 'Secret identities • Deduction • Deception',
+                courtDeck: 'Court', preparing: 'Preparing...', welcomeStage: 'Welcome to Coup!',
+                welcomeDesc: 'Collect coins, outwit your opponents, and remove their influence to become the last survivor.',
+                eventLog: '📡 Event Log', live: 'Live', you: 'You (The Leader)', balance: 'Balance',
+                income: 'Income', incomeHint: 'Safe — cannot be blocked or challenged',
+                foreignAid: 'Foreign Aid', foreignAidHint: 'May be blocked by the Duke',
+                coup: 'Coup', coupHint: 'Immediately remove an opponent’s influence — cannot be blocked or challenged',
+                tax: 'Tax (Duke)', taxHint: 'Claim to be the Duke',
+                assassinate: 'Assassinate', assassinateHint: 'May be blocked by the Contessa',
+                steal: 'Steal (Captain)', stealHint: 'May be blocked by the Captain or Ambassador',
+                exchange: 'Exchange (Ambassador)', exchangeHint: 'Draw two cards and exchange your influence',
+                welcomeTitle: 'Welcome to Coup', welcomePrompt: 'Enter your name to join the court and start playing.',
+                playerName: 'Player Name', enterGame: 'Enter and Start',
+                turn: 'Current turn', inGame: 'In the game', turnNow: 'Your turn!', eliminated: 'Eliminated',
+                chooseMove: 'Choose your move', newGame: 'New Game', guide: 'Rule Guide',
+                influenceRemaining: 'Influence remaining', thinking: 'Thinking...', waiting: 'Waiting',
+                outOfGame: 'Out of the game', discarded: 'Eliminated', coin: 'coin', coins: 'coins'
+            }
+        };
+
+        function t(key) {
+            return I18N[currentLanguage][key] || I18N.ar[key] || key;
+        }
+
+        function setLanguage(language) {
+            currentLanguage = language === 'en' ? 'en' : 'ar';
+            const arabic = currentLanguage === 'ar';
+            document.documentElement.lang = arabic ? 'ar' : 'en';
+            document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+            document.getElementById('lang-ar').classList.toggle('active', arabic);
+            document.getElementById('lang-en').classList.toggle('active', !arabic);
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                element.textContent = t(element.dataset.i18n);
+            });
+            if (typeof state !== 'undefined' && state.players) {
+                const botNames = arabic
+                    ? ['الجنرال فكتور','البارونة سيلين','المستشار أورين','الملك راكان','ليليان','الأسد سامر','نادية الظل']
+                    : ['General Victor','Baroness Celine','Counselor Oren','King Rakan','Lilian','Lion Samer','Nadia the Shadow'];
+                state.players.forEach((player, index) => {
+                    if (index > 0) player.name = botNames[index - 1];
+                    else if (player.name === 'القائد' || player.name === 'Leader') player.name = arabic ? 'القائد' : 'Leader';
+                });
+            }
+            renderAll();
+        }
+
         /* ==========================================
            2. GAME CONSTANTS & CHARACTER DEFINITIONS
            ========================================== */
         const CHARACTERS = {
             duke: {
                 id: 'duke',
-                name: 'Ø§Ù„Ø¯ÙˆÙ‚',
+                name: 'ا�„د�ˆ�‚',
                 en: 'DUKE',
                 theme: 'theme-duke',
                 badgeColor: 'text-purple-300',
-                actionText: 'Ø¶Ø±ÙŠØ¨Ø© (+3 Ø¹Ù…Ù„Ø§Øª)',
-                blockText: 'ÙŠØµØ¯ Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯Ø© Ø§Ù„Ø®Ø§Ø±Ø¬ÙŠØ©',
+                actionText: 'ضر�Šبة (+3 ع�…�„ات)',
+                blockText: '�Šصد ا�„�…ساعدة ا�„خارج�Šة',
                 svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
                         <defs>
                             <radialGradient id="duke-bg"><stop stop-color="#e9d5ff"/><stop offset="1" stop-color="#581c87"/></radialGradient>
@@ -762,12 +862,12 @@
             },
             assassin: {
                 id: 'assassin',
-                name: 'Ø§Ù„Ù‚Ø§ØªÙ„',
+                name: 'ا�„�‚ات�„',
                 en: 'ASSASSIN',
                 theme: 'theme-assassin',
                 badgeColor: 'text-red-400',
-                actionText: 'Ø§ØºØªÙŠØ§Ù„ (-3 Ø¹Ù…Ù„Ø§Øª)',
-                blockText: 'Ù„Ø§ ÙŠÙ…Ù„Ùƒ Ù‚Ø¯Ø±Ø© ØµØ¯',
+                actionText: 'اغت�Šا�„ (-3 ع�…�„ات)',
+                blockText: '�„ا �Š�…�„�ƒ �‚درة صد',
                 svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
                         <circle cx="48" cy="48" r="42" fill="#18181b" stroke="#71717a" stroke-width="2"/>
                         <path d="M27 70V42c0-15 9-24 21-24s21 9 21 24v28H27z" fill="#27272a"/>
@@ -782,12 +882,12 @@
             },
             captain: {
                 id: 'captain',
-                name: 'Ø§Ù„Ù‚Ø¨Ø·Ø§Ù†',
+                name: 'ا�„�‚بطا�†',
                 en: 'CAPTAIN',
                 theme: 'theme-captain',
                 badgeColor: 'text-sky-300',
-                actionText: 'Ø³Ø±Ù‚Ø© (+2 Ø¹Ù…Ù„Ø©)',
-                blockText: 'ÙŠØµØ¯ Ø§Ù„Ø³Ø±Ù‚Ø©',
+                actionText: 'سر�‚ة (+2 ع�…�„ة)',
+                blockText: '�Šصد ا�„سر�‚ة',
                 svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
                         <circle cx="48" cy="48" r="42" fill="#075985" stroke="#38bdf8" stroke-width="2"/>
                         <path d="M25 44c3-17 15-26 23-26s20 9 23 26l-9 4H34z" fill="#0ea5e9"/>
@@ -801,12 +901,12 @@
             },
             ambassador: {
                 id: 'ambassador',
-                name: 'Ø§Ù„Ø³ÙÙŠØ±',
+                name: 'ا�„سف�Šر',
                 en: 'AMBASSADOR',
                 theme: 'theme-ambassador',
                 badgeColor: 'text-emerald-300',
-                actionText: 'ØªØ¨Ø§Ø¯Ù„ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª',
-                blockText: 'ÙŠØµØ¯ Ø§Ù„Ø³Ø±Ù‚Ø©',
+                actionText: 'تباد�„ ا�„بطا�‚ات',
+                blockText: '�Šصد ا�„سر�‚ة',
                 svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
                         <circle cx="48" cy="48" r="42" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
                         <path d="M32 70V43c0-14 7-23 16-23s16 9 16 23v27z" fill="#047857"/>
@@ -820,12 +920,12 @@
             },
             contessa: {
                 id: 'contessa',
-                name: 'Ø§Ù„ÙƒÙˆÙ†ØªÙŠØ³Ø©',
+                name: 'ا�„�ƒ�ˆ�†ت�Šسة',
                 en: 'CONTESSA',
                 theme: 'theme-contessa',
                 badgeColor: 'text-rose-300',
-                actionText: 'Ø­Ù…Ø§ÙŠØ© Ù…Ù„ÙƒÙŠØ©',
-                blockText: 'ØªØµØ¯ Ø§Ù„Ø§ØºØªÙŠØ§Ù„',
+                actionText: 'ح�…ا�Šة �…�„�ƒ�Šة',
+                blockText: 'تصد ا�„اغت�Šا�„',
                 svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
                         <circle cx="48" cy="48" r="42" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2"/>
                         <path d="M29 70V44c0-15 8-25 19-25s19 10 19 25v26z" fill="#b91c1c"/>
@@ -840,13 +940,13 @@
         };
 
         const ACTION_META = {
-            income: { name: 'Ø¯Ø®Ù„', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: [] },
-            foreign_aid: { name: 'Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ©', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: ['duke'] },
-            coup: { name: 'Ø§Ù†Ù‚Ù„Ø§Ø¨', cost: 7, char: null, targetRequired: true, challengeable: false, blockableBy: [] },
-            tax: { name: 'Ø¶Ø±ÙŠØ¨Ø© (Ø§Ù„Ø¯ÙˆÙ‚)', cost: 0, char: 'duke', targetRequired: false, challengeable: true, blockableBy: [] },
-            assassinate: { name: 'Ø§ØºØªÙŠØ§Ù„ (Ø§Ù„Ù‚Ø§ØªÙ„)', cost: 3, char: 'assassin', targetRequired: true, challengeable: true, blockableBy: ['contessa'] },
-            steal: { name: 'Ø³Ø±Ù‚Ø© (Ø§Ù„Ù‚Ø¨Ø·Ø§Ù†)', cost: 0, char: 'captain', targetRequired: true, challengeable: true, blockableBy: ['captain', 'ambassador'] },
-            exchange: { name: 'ØªØ¨Ø§Ø¯Ù„ (Ø§Ù„Ø³ÙÙŠØ±)', cost: 0, char: 'ambassador', targetRequired: false, challengeable: true, blockableBy: [] }
+            income: { name: 'دخ�„', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: [] },
+            foreign_aid: { name: '�…ساعدة خارج�Šة', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: ['duke'] },
+            coup: { name: 'ا�†�‚�„اب', cost: 7, char: null, targetRequired: true, challengeable: false, blockableBy: [] },
+            tax: { name: 'ضر�Šبة (ا�„د�ˆ�‚)', cost: 0, char: 'duke', targetRequired: false, challengeable: true, blockableBy: [] },
+            assassinate: { name: 'اغت�Šا�„ (ا�„�‚ات�„)', cost: 3, char: 'assassin', targetRequired: true, challengeable: true, blockableBy: ['contessa'] },
+            steal: { name: 'سر�‚ة (ا�„�‚بطا�†)', cost: 0, char: 'captain', targetRequired: true, challengeable: true, blockableBy: ['captain', 'ambassador'] },
+            exchange: { name: 'تباد�„ (ا�„سف�Šر)', cost: 0, char: 'ambassador', targetRequired: false, challengeable: true, blockableBy: [] }
         };
 
         /* ==========================================
@@ -866,7 +966,7 @@
 
         let aiTimer = null;
         let gameId = 0;
-        let humanPlayerName = 'Ø§Ù„Ù‚Ø§Ø¦Ø¯';
+        let humanPlayerName = 'القائد';
         // setTimeout that is ignored if a new game was started in the meantime
         function later(fn, ms) {
             const id = gameId;
@@ -885,7 +985,7 @@
                 return;
             }
 
-            humanPlayerName = name.replace(/[<>]/g, '').slice(0, 20) || 'Ø§Ù„Ù‚Ø§Ø¦Ø¯';
+            humanPlayerName = name.replace(/[<>]/g, '').slice(0, 20) || (currentLanguage === 'ar' ? 'القائد' : 'Leader');
             error.classList.add('hidden');
             document.getElementById('modal-welcome').classList.add('hidden');
             document.getElementById('modal-welcome').classList.remove('flex');
@@ -921,13 +1021,13 @@
             state.deck = createDeck();
             state.players = [
                 { id: 0, name: humanPlayerName, isHuman: true, coins: 2, cards: [], eliminated: false, speech: '' },
-                { id: 1, name: 'Ø§Ù„Ø¬Ù†Ø±Ø§Ù„ ÙÙƒØªÙˆØ±', isHuman: false, avatar: 'ðŸ¦¾', personality: 'aggressive', coins: 2, cards: [], eliminated: false, speech: '' },
-                { id: 2, name: 'Ø§Ù„Ø¨Ø§Ø±ÙˆÙ†Ø© Ø³ÙŠÙ„ÙŠÙ†', isHuman: false, avatar: 'ðŸŽ­', personality: 'deceptive', coins: 2, cards: [], eliminated: false, speech: '' },
-                { id: 3, name: 'Ø§Ù„Ù…Ø³ØªØ´Ø§Ø± Ø£ÙˆØ±ÙŠÙ†', isHuman: false, avatar: 'ðŸ§ ', personality: 'cautious', coins: 2, cards: [], eliminated: false, speech: '' },
-                { id: 4, name: 'Ø§Ù„Ù…Ù„Ùƒ Ø±Ø§ÙƒØ§Ù†', isHuman: false, avatar: 'â™›', personality: 'aggressive', coins: 2, cards: [], eliminated: false, speech: '' },
-                { id: 5, name: 'Ù„ÙŠÙ„ÙŠØ§Ù†', isHuman: false, avatar: 'ðŸ¦Š', personality: 'deceptive', coins: 2, cards: [], eliminated: false, speech: '' },
-                { id: 6, name: 'Ø§Ù„Ø£Ø³Ø¯ Ø³Ø§Ù…Ø±', isHuman: false, avatar: 'ðŸ¦', personality: 'cautious', coins: 2, cards: [], eliminated: false, speech: '' },
-                { id: 7, name: 'Ù†Ø§Ø¯ÙŠØ© Ø§Ù„Ø¸Ù„', isHuman: false, avatar: 'ðŸŒ™', personality: 'deceptive', coins: 2, cards: [], eliminated: false, speech: '' }
+                { id: 1, name: currentLanguage === 'ar' ? 'الجنرال فكتور' : 'General Victor', isHuman: false, avatar: '🦾', personality: 'aggressive', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 2, name: currentLanguage === 'ar' ? 'البارونة سيلين' : 'Baroness Celine', isHuman: false, avatar: '🎭', personality: 'deceptive', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 3, name: currentLanguage === 'ar' ? 'المستشار أورين' : 'Counselor Oren', isHuman: false, avatar: '🧠', personality: 'cautious', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 4, name: currentLanguage === 'ar' ? 'الملك راكان' : 'King Rakan', isHuman: false, avatar: '♛', personality: 'aggressive', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 5, name: currentLanguage === 'ar' ? 'ليليان' : 'Lilian', isHuman: false, avatar: '🦊', personality: 'deceptive', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 6, name: currentLanguage === 'ar' ? 'الأسد سامر' : 'Lion Samer', isHuman: false, avatar: '🦁', personality: 'cautious', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 7, name: currentLanguage === 'ar' ? 'نادية الظل' : 'Nadia the Shadow', isHuman: false, avatar: '🌙', personality: 'deceptive', coins: 2, cards: [], eliminated: false, speech: '' }
             ];
 
             // Deal 2 cards to each player
@@ -944,7 +1044,7 @@
             state.pendingInfluenceLoss = null;
 
             document.getElementById('game-log').innerHTML = '';
-            addLog('ðŸŽ¬ Ø¨Ø¯Ø£Øª Ø¬ÙˆÙ„Ø© Ø¬Ø¯ÙŠØ¯Ø© ÙÙŠ Ø¨Ù„Ø§Ø· Ø§Ù„Ù…Ù‚Ø§ÙˆÙ…Ø©!', 'text-amber-400 font-bold');
+            addLog(currentLanguage === 'ar' ? '🎬 بدأت جولة جديدة في بلاط المقاومة!' : '🎬 A new round begins in the Court of Resistance!', 'text-amber-400 font-bold');
             
             renderAll();
             startTurn();
@@ -969,11 +1069,15 @@
 
             if (currentPlayer.isHuman) {
                 state.phase = 'PLAYER_TURN';
-                updateStage(`Ø¯ÙˆØ±Ùƒ Ø§Ù„Ø¢Ù† ÙŠØ§ Ù‚Ø§Ø¦Ø¯!`, currentPlayer.coins >= 10 ? 'Ù„Ø¯ÙŠÙƒ 10 Ø¹Ù…Ù„Ø§Øª Ø£Ùˆ Ø£ÙƒØ«Ø±: ÙŠØ¬Ø¨ Ø¹Ù„ÙŠÙƒ ØªÙ†ÙÙŠØ° Ø§Ù„Ø§Ù†Ù‚Ù„Ø§Ø¨ ÙÙˆØ±Ø§Ù‹!' : 'Ø§Ø®ØªØ± Ø­Ø±ÙƒØªÙƒ Ù…Ù† Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ… Ø¨Ø§Ù„Ø£Ø³ÙÙ„.');
+                updateStage(currentLanguage === 'ar' ? 'دورك الآن يا قائد!' : 'It is your turn!',
+                    currentPlayer.coins >= 10
+                        ? (currentLanguage === 'ar' ? 'لديك 10 عملات أو أكثر: يجب عليك تنفيذ الانقلاب فوراً!' : 'You have 10 or more coins: you must launch a Coup now!')
+                        : (currentLanguage === 'ar' ? 'اختر حركتك من لوحة التحكم بالأسفل.' : 'Choose your action from the control panel below.'));
                 renderAll();
             } else {
                 state.phase = 'BOT_THINKING';
-                updateStage(`Ø¯ÙˆØ± ${currentPlayer.name}...`, 'ÙŠÙÙƒØ± ÙÙŠ Ø®Ø·ÙˆØªÙ‡ Ø§Ù„Ù‚Ø§Ø¯Ù…Ø© Ø¯Ø§Ø®Ù„ Ø£Ø±ÙˆÙ‚Ø© Ø§Ù„Ø¨Ù„Ø§Ø·.');
+                updateStage(currentLanguage === 'ar' ? `دور ${currentPlayer.name}...` : `${currentPlayer.name}'s turn...`,
+                    currentLanguage === 'ar' ? 'يفكر في خطوته القادمة داخل أروقة البلاط.' : 'Considering the next move within the court.');
                 renderAll();
                 aiTimer = later(() => executeBotTurn(currentPlayer), 1300);
             }
@@ -993,14 +1097,22 @@
                 state.phase = 'GAME_OVER';
                 const winner = alive[0];
                 SFX.win();
-                addLog(`ðŸ† Ø§Ù†ØªÙ‡Øª Ø§Ù„Ù„Ø¹Ø¨Ø©! Ø§Ù„ÙØ§Ø¦Ø² Ù‡Ùˆ ${winner.name}!`, 'text-amber-400 font-black');
+                addLog(currentLanguage === 'ar'
+                    ? `🏆 انتهت اللعبة! الفائز هو ${winner.name}!`
+                    : `🏆 The game is over! ${winner.name} wins!`, 'text-amber-400 font-black');
                 
                 const modal = document.getElementById('modal-gameover');
-                document.getElementById('gameover-icon').textContent = winner.isHuman ? 'ðŸ‘‘' : 'ðŸ’€';
-                document.getElementById('gameover-title').textContent = winner.isHuman ? 'Ø§Ù†ØªØµØ§Ø± Ø³Ø§Ø­Ù‚!' : `ÙØ§Ø² ${winner.name}`;
-                document.getElementById('gameover-desc').textContent = winner.isHuman 
-                    ? 'Ø¨Ø°ÙƒØ§Ø¦Ùƒ ÙˆØ®Ø¯Ø§Ø¹Ùƒ Ø£ØµØ¨Ø­Øª Ø§Ù„Ø­Ø§ÙƒÙ… Ø§Ù„Ù…Ø·Ù„Ù‚ Ù„Ù„Ø¨Ù„Ø§Ø·!' 
-                    : 'Ù„Ù‚Ø¯ ØªÙ… Ø§Ù„Ù‚Ø¶Ø§Ø¡ Ø¹Ù„Ù‰ Ø¬Ù…ÙŠØ¹ Ø£ÙˆØ±Ø§Ù‚ Ù†ÙÙˆØ°Ùƒ. Ø­Ø§ÙˆÙ„ Ù…Ø¬Ø¯Ø¯Ø§Ù‹!';
+                document.getElementById('gameover-icon').textContent = winner.isHuman ? '👑' : '💀';
+                document.getElementById('gameover-title').textContent = winner.isHuman
+                    ? (currentLanguage === 'ar' ? 'انتصار ساحق!' : 'A decisive victory!')
+                    : (currentLanguage === 'ar' ? `فاز ${winner.name}` : `${winner.name} wins`);
+                document.getElementById('gameover-desc').textContent = winner.isHuman
+                    ? (currentLanguage === 'ar'
+                        ? 'بذكائك وخداعك أصبحت الحاكم المطلق للبلاط!'
+                        : 'With your wit and deception, you have become the absolute ruler of the court!')
+                    : (currentLanguage === 'ar'
+                        ? 'تم القضاء على نفوذك بالكامل. حاول مجدداً!'
+                        : 'All of your influence has been eliminated. Try again!');
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 renderAll();
@@ -1018,7 +1130,7 @@
             const meta = ACTION_META[actionType];
 
             if (human.coins >= 10 && actionType !== 'coup') {
-                addLog('âš ï¸ Ù„Ø¯ÙŠÙƒ 10+ Ø¹Ù…Ù„Ø§Øª! Ø§Ù„Ø§Ù†Ù‚Ù„Ø§Ø¨ Ø¥Ø¬Ø¨Ø§Ø±ÙŠ.', 'text-red-400');
+                addLog('�š�️ �„د�Š�ƒ 10+ ع�…�„ات! ا�„ا�†�‚�„اب إجبار�Š.', 'text-red-400');
                 return;
             }
 
@@ -1034,10 +1146,10 @@
 
         function openTargetModal(actionType) {
             const meta = ACTION_META[actionType];
-            document.getElementById('target-modal-title').textContent = `Ø§Ø®ØªØ± Ù‡Ø¯Ù Ø­Ø±ÙƒØ©: ${meta.name}`;
+            document.getElementById('target-modal-title').textContent = `اختر �‡دف حر�ƒة: ${meta.name}`;
             document.getElementById('target-modal-desc').textContent = actionType === 'steal' 
-                ? 'Ø§Ø®ØªØ± Ù„Ø§Ø¹Ø¨Ø§Ù‹ Ù„Ø³Ø±Ù‚Ø© Ù…Ø§ ÙŠØµÙ„ Ø¥Ù„Ù‰ Ø¹Ù…Ù„ØªÙŠÙ† Ù…Ù†Ù‡:' 
-                : 'Ø§Ø®ØªØ± Ù„Ø§Ø¹Ø¨Ø§Ù‹ Ù„Ø¥Ø³Ù‚Ø§Ø· Ø¥Ø­Ø¯Ù‰ Ø¨Ø·Ø§Ù‚Ø§Øª Ù†ÙÙˆØ°Ù‡:';
+                ? 'اختر �„اعبا�‹ �„سر�‚ة �…ا �Šص�„ إ�„�‰ ع�…�„ت�Š�† �…�†�‡:' 
+                : 'اختر �„اعبا�‹ �„إس�‚اط إحد�‰ بطا�‚ات �†ف�ˆذ�‡:';
 
             const list = document.getElementById('target-list');
             list.innerHTML = '';
@@ -1052,11 +1164,11 @@
                         <span class="text-2xl">${p.avatar}</span>
                         <div class="text-right">
                             <div class="font-bold text-white">${p.name}</div>
-                            <div class="text-xs text-slate-400">Ø§Ù„Ù†ÙÙˆØ° Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ: ${activeCardsCount} Ø¨Ø·Ø§Ù‚Ø©</div>
+                            <div class="text-xs text-slate-400">ا�„�†ف�ˆذ ا�„�…تب�‚�Š: ${activeCardsCount} بطا�‚ة</div>
                         </div>
                     </div>
                     <div class="bg-slate-950 px-3 py-1 rounded-lg border border-amber-500/30 text-amber-400 font-bold text-sm">
-                        ${p.coins} ðŸª™
+                        ${p.coins} �Ÿ�™
                     </div>
                 `;
                 btn.onclick = () => {
@@ -1100,11 +1212,11 @@
                 claimedChar: meta.char
             };
 
-            const targetText = target ? ` Ø¶Ø¯ <strong>${target.name}</strong>` : '';
-            const claimText = meta.char ? ` (ÙŠØ¯Ù‘Ø¹ÙŠ <strong>${CHARACTERS[meta.char].name}</strong>)` : '';
+            const targetText = target ? ` ضد <strong>${target.name}</strong>` : '';
+            const claimText = meta.char ? ` (�Šد�‘ع�Š <strong>${CHARACTERS[meta.char].name}</strong>)` : '';
             
             actor.speech = getActionSpeech(actionType, target);
-            addLog(`âš¡ <strong>${actor.name}</strong> ÙŠØ¹Ù„Ù†: <strong>${meta.name}</strong>${targetText}${claimText}`, 'text-sky-300');
+            addLog(`�š� <strong>${actor.name}</strong> �Šع�„�†: <strong>${meta.name}</strong>${targetText}${claimText}`, 'text-sky-300');
             
             if (actionType === 'coup') SFX.coup();
             renderAll();
@@ -1125,13 +1237,13 @@
             const target = act.targetId !== null ? state.players[act.targetId] : null;
             const meta = ACTION_META[act.type];
 
-            const title = `${actor.name} ÙŠÙ†ÙØ°: ${meta.name}${target ? ` Ø¹Ù„Ù‰ ${target.name}` : ''}`;
+            const title = `${actor.name} �Š�†فذ: ${meta.name}${target ? ` ع�„�‰ ${target.name}` : ''}`;
             let desc;
             if (meta.char) {
-                desc = `ÙŠØ¯Ù‘Ø¹ÙŠ Ø£Ù†Ù‡ ÙŠÙ…Ù„Ùƒ Ø¨Ø·Ø§Ù‚Ø© (${CHARACTERS[meta.char].name}). Ù‡Ù„ ØªØµØ¯Ù‚Ù‡ Ø£Ù… ØªØªØ­Ø¯Ø§Ù‡ØŸ`;
-                if (meta.blockableBy.length > 0) desc += ` ÙˆÙŠÙ…ÙƒÙ† Ø£ÙŠØ¶Ø§Ù‹ ØµØ¯Ù‘Ù‡Ø§ Ø¨ÙˆØ§Ø³Ø·Ø© (${meta.blockableBy.map(c => CHARACTERS[c].name).join(' Ø£Ùˆ ')}).`;
+                desc = `�Šد�‘ع�Š أ�†�‡ �Š�…�„�ƒ بطا�‚ة (${CHARACTERS[meta.char].name}). �‡�„ تصد�‚�‡ أ�… تتحدا�‡�Ÿ`;
+                if (meta.blockableBy.length > 0) desc += ` �ˆ�Š�…�ƒ�† أ�Šضا�‹ صد�‘�‡ا ب�ˆاسطة (${meta.blockableBy.map(c => CHARACTERS[c].name).join(' أ�ˆ ')}).`;
             } else {
-                desc = `Ù‡Ø°Ù‡ Ø§Ù„Ø­Ø±ÙƒØ© ÙŠÙ…ÙƒÙ† ØµØ¯Ù‘Ù‡Ø§ Ø¨ÙˆØ§Ø³Ø·Ø© (${meta.blockableBy.map(c => CHARACTERS[c].name).join(' Ø£Ùˆ ')}).`;
+                desc = `�‡ذ�‡ ا�„حر�ƒة �Š�…�ƒ�† صد�‘�‡ا ب�ˆاسطة (${meta.blockableBy.map(c => CHARACTERS[c].name).join(' أ�ˆ ')}).`;
             }
             
             updateStage(title, desc);
@@ -1141,7 +1253,7 @@
                 showHumanReactionButtonsForAction();
             } else {
                 // Actor IS human -> Bots decide whether to challenge or block
-                updateStage(title, 'Ø¨Ø§Ù†ØªØ¸Ø§Ø± Ø±Ø¯Ø© ÙØ¹Ù„ Ø§Ù„Ø®ØµÙˆÙ… (ØªØ­Ø¯ÙŠ Ø£Ùˆ ØµØ¯)...');
+                updateStage(title, 'با�†تظار ردة فع�„ ا�„خص�ˆ�… (تحد�Š أ�ˆ صد)...');
                 aiTimer = later(() => evaluateBotsReactionToAction(), 1400);
             }
             renderAll();
@@ -1160,7 +1272,7 @@
             if (meta.challengeable) {
                 const btnChallenge = document.createElement('button');
                 btnChallenge.className = 'bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl font-black text-sm shadow-lg transition';
-                btnChallenge.innerHTML = `ðŸ”¥ ØªØ­Ø¯Ù‘ÙŠ! (ÙƒØ´Ù Ø§Ù„ÙƒØ°Ø¨)`;
+                btnChallenge.innerHTML = `�Ÿ”� تحد�‘�Š! (�ƒشف ا�„�ƒذب)`;
                 btnChallenge.onclick = () => {
                     hideReactionControls();
                     handleChallenge(0, act.actorId, act.claimedChar, 'ACTION');
@@ -1175,7 +1287,7 @@
                 meta.blockableBy.forEach(charKey => {
                     const btnBlock = document.createElement('button');
                     btnBlock.className = 'bg-amber-600 hover:bg-amber-500 text-slate-950 px-5 py-2.5 rounded-xl font-black text-sm shadow-lg transition';
-                    btnBlock.innerHTML = `ðŸ›¡ï¸ ØµØ¯ Ø¨Ù€ (${CHARACTERS[charKey].name})`;
+                    btnBlock.innerHTML = `�Ÿ›�️ صد ب�€ (${CHARACTERS[charKey].name})`;
                     btnBlock.onclick = () => {
                         hideReactionControls();
                         declareBlock(0, charKey);
@@ -1187,7 +1299,7 @@
             // 3. Pass / Allow button
             const btnPass = document.createElement('button');
             btnPass.className = 'bg-slate-700 hover:bg-slate-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition';
-            btnPass.innerHTML = `âœ… Ø³Ù…Ø§Ø­ (ØªÙ…Ø±ÙŠØ±)`;
+            btnPass.innerHTML = `�œ… س�…اح (ت�…ر�Šر)`;
             btnPass.onclick = () => {
                 hideReactionControls();
                 // Human passed, now check if bots want to challenge or block (e.g., Foreign Aid or another bot)
@@ -1213,17 +1325,17 @@
                 claimedChar: claimedChar
             };
 
-            blocker.speech = `Ø£ØµØ¯Ù‘ Ø§Ù„Ø­Ø±ÙƒØ© Ø¨ØµÙØªÙŠ ${CHARACTERS[claimedChar].name}!`;
+            blocker.speech = `أصد�‘ ا�„حر�ƒة بصفت�Š ${CHARACTERS[claimedChar].name}!`;
             SFX.block();
-            addLog(`ðŸ›¡ï¸ <strong>${blocker.name}</strong> ÙŠØµØ¯Ù‘ Ø§Ù„Ø­Ø±ÙƒØ© Ù…Ø¯Ù‘Ø¹ÙŠØ§Ù‹ Ø¨Ø·Ø§Ù‚Ø© <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-amber-300');
+            addLog(`�Ÿ›�️ <strong>${blocker.name}</strong> �Šصد�‘ ا�„حر�ƒة �…د�‘ع�Šا�‹ بطا�‚ة <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-amber-300');
             renderAll();
 
             state.phase = 'REACTION_BLOCK';
-            const title = `${blocker.name} ÙŠØµØ¯ Ø§Ù„Ø­Ø±ÙƒØ© Ø¨Ù€ (${CHARACTERS[claimedChar].name})!`;
+            const title = `${blocker.name} �Šصد ا�„حر�ƒة ب�€ (${CHARACTERS[claimedChar].name})!`;
             
             if (blockerId !== 0 && !state.players[0].eliminated) {
                 // Human can challenge the bot's block
-                updateStage(title, 'Ù‡Ù„ ØªØµØ¯Ù‚ Ø£Ù†Ù‡ ÙŠÙ…Ù„Ùƒ Ù‡Ø°Ù‡ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© Ø£Ù… ØªØªØ­Ø¯Ù‰ Ø§Ù„ØµØ¯ØŸ');
+                updateStage(title, '�‡�„ تصد�‚ أ�†�‡ �Š�…�„�ƒ �‡ذ�‡ ا�„بطا�‚ة أ�… تتحد�‰ ا�„صد�Ÿ');
                 const container = document.getElementById('reaction-controls');
                 container.innerHTML = '';
                 container.classList.remove('hidden');
@@ -1231,7 +1343,7 @@
 
                 const btnChallenge = document.createElement('button');
                 btnChallenge.className = 'bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl font-black text-sm shadow-lg transition';
-                btnChallenge.innerHTML = `ðŸ”¥ ØªØ­Ø¯Ù‘ÙŠ Ø§Ù„ØµØ¯!`;
+                btnChallenge.innerHTML = `�Ÿ”� تحد�‘�Š ا�„صد!`;
                 btnChallenge.onclick = () => {
                     hideReactionControls();
                     handleChallenge(0, blockerId, claimedChar, 'BLOCK');
@@ -1239,7 +1351,7 @@
 
                 const btnPass = document.createElement('button');
                 btnPass.className = 'bg-slate-700 hover:bg-slate-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition';
-                btnPass.innerHTML = `âœ… Ù‚Ø¨ÙˆÙ„ Ø§Ù„ØµØ¯`;
+                btnPass.innerHTML = `�œ… �‚ب�ˆ�„ ا�„صد`;
                 btnPass.onclick = () => {
                     hideReactionControls();
                     evaluateBotsReactionToBlock();
@@ -1249,7 +1361,7 @@
                 container.appendChild(btnPass);
             } else {
                 // Human blocked -> Bots decide if they challenge the human's block
-                updateStage(title, 'Ø¨Ø§Ù†ØªØ¸Ø§Ø± Ø±Ø¯ Ø§Ù„Ø®ØµÙˆÙ… Ø¹Ù„Ù‰ Ø§Ù„ØµØ¯...');
+                updateStage(title, 'با�†تظار رد ا�„خص�ˆ�… ع�„�‰ ا�„صد...');
                 aiTimer = later(() => evaluateBotsReactionToBlock(), 1300);
             }
         }
@@ -1261,9 +1373,9 @@
             const challenger = state.players[challengerId];
             const claimant = state.players[claimantId];
 
-            challenger.speech = 'Ø£ØªØ­Ø¯Ø§Ùƒ! Ø§ÙƒØ´Ù Ø£ÙˆØ±Ø§Ù‚Ùƒ!';
+            challenger.speech = 'أتحدا�ƒ! ا�ƒشف أ�ˆرا�‚�ƒ!';
             SFX.challenge();
-            addLog(`ðŸ”¥ <strong>${challenger.name}</strong> ÙŠØªØ­Ø¯Ù‰ Ø§Ø¯Ø¹Ø§Ø¡ <strong>${claimant.name}</strong> (${CHARACTERS[claimedChar].name})!`, 'text-red-400 font-bold');
+            addLog(`�Ÿ”� <strong>${challenger.name}</strong> �Šتحد�‰ ادعاء <strong>${claimant.name}</strong> (${CHARACTERS[claimedChar].name})!`, 'text-red-400 font-bold');
             renderAll();
 
             // Check if claimant actually holds an unrevealed copy of claimedChar
@@ -1272,44 +1384,44 @@
             later(() => {
                 if (matchingCardIndex !== -1) {
                     // CLAIMANT WAS TRUTHFUL!
-                    claimant.speech = `Ù‡Ø§ Ù‡ÙŠ Ø¨Ø·Ø§Ù‚Ø© ${CHARACTERS[claimedChar].name}!`;
-                    addLog(`âœ… <strong>${claimant.name}</strong> ÙƒØ§Ù† ØµØ§Ø¯Ù‚Ø§Ù‹ ÙˆÙƒØ´Ù <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-emerald-400');
+                    claimant.speech = `�‡ا �‡�Š بطا�‚ة ${CHARACTERS[claimedChar].name}!`;
+                    addLog(`�œ… <strong>${claimant.name}</strong> �ƒا�† صاد�‚ا�‹ �ˆ�ƒشف <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-emerald-400');
 
                     // Claimant shuffles revealed card back into deck and draws a new one
                     state.deck.push(claimant.cards[matchingCardIndex].char);
                     state.deck = shuffle(state.deck);
                     claimant.cards[matchingCardIndex].char = state.deck.pop();
                     SFX.card();
-                    addLog(`ðŸ”„ Ù‚Ø§Ù… <strong>${claimant.name}</strong> Ø¨Ø®Ù„Ø· Ø¨Ø·Ø§Ù‚ØªÙ‡ ÙˆØ³Ø­Ø¨ Ø¨Ø¯ÙŠÙ„Ø© Ù…Ù† Ø§Ù„Ø¨Ù„Ø§Ø·.`, 'text-slate-400');
+                    addLog(`�Ÿ”„ �‚ا�… <strong>${claimant.name}</strong> بخ�„ط بطا�‚ت�‡ �ˆسحب بد�Š�„ة �…�† ا�„ب�„اط.`, 'text-slate-400');
                     renderAll();
 
                     // Challenger loses 1 influence, THEN the original action/block succeeds!
-                    promptLoseInfluence(challengerId, `Ø®Ø³Ø±Øª Ø§Ù„ØªØ­Ø¯ÙŠ Ø¶Ø¯ ${claimant.name}!`, () => {
+                    promptLoseInfluence(challengerId, `خسرت ا�„تحد�Š ضد ${claimant.name}!`, () => {
                         if (context === 'ACTION') {
                             resolvePendingAction();
                         } else if (context === 'BLOCK') {
-                            addLog(`ðŸ›¡ï¸ Ù†Ø¬Ø­ ØµØ¯ <strong>${claimant.name}</strong> ÙˆØªÙ… Ø¥Ø­Ø¨Ø§Ø· Ø§Ù„Ø­Ø±ÙƒØ©!`, 'text-amber-300');
+                            addLog(`�Ÿ›�️ �†جح صد <strong>${claimant.name}</strong> �ˆت�… إحباط ا�„حر�ƒة!`, 'text-amber-300');
                             nextTurn();
                         }
                     });
 
                 } else {
                     // CLAIMANT WAS BLUFFING (CAUGHT LYING)!
-                    claimant.speech = 'ØªØ¨Ù‘Ø§Ù‹... Ù„Ù‚Ø¯ ÙƒÙØ´ÙØª!';
-                    addLog(`âŒ <strong>${claimant.name}</strong> ÙƒØ§Ù† ÙŠØ®Ø¯Ø¹ ÙˆÙ„Ø§ ÙŠÙ…Ù„Ùƒ <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-red-400 font-bold');
+                    claimant.speech = 'تب�‘ا�‹... �„�‚د �ƒُشفت!';
+                    addLog(`�Œ <strong>${claimant.name}</strong> �ƒا�† �Šخدع �ˆ�„ا �Š�…�„�ƒ <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-red-400 font-bold');
                     renderAll();
 
                     // Claimant loses 1 influence, AND their action/block FAILS!
-                    promptLoseInfluence(claimantId, `ØªÙ… ÙƒØ´Ù Ø®Ø¯Ø§Ø¹Ùƒ! Ù„Ø§ ØªÙ…Ù„Ùƒ Ø¨Ø·Ø§Ù‚Ø© ${CHARACTERS[claimedChar].name}.`, () => {
+                    promptLoseInfluence(claimantId, `ت�… �ƒشف خداع�ƒ! �„ا ت�…�„�ƒ بطا�‚ة ${CHARACTERS[claimedChar].name}.`, () => {
                         if (context === 'ACTION') {
-                            addLog(`ðŸš« ÙØ´Ù„Øª Ø­Ø±ÙƒØ© <strong>${claimant.name}</strong>.`, 'text-slate-400');
+                            addLog(`�Ÿš� فش�„ت حر�ƒة <strong>${claimant.name}</strong>.`, 'text-slate-400');
                             if (state.pendingAction && state.pendingAction.type === 'assassinate') {
                                 claimant.coins += ACTION_META.assassinate.cost;
-                                addLog(`ðŸª™ Ø£ÙØ¹ÙŠØ¯Øª ${ACTION_META.assassinate.cost} Ø¹Ù…Ù„Ø§Øª Ø¥Ù„Ù‰ <strong>${claimant.name}</strong> Ù„Ø£Ù† Ø­Ø±ÙƒØªÙ‡ Ø£ÙØ¨Ø·Ù„Øª Ø¨Ø§Ù„ØªØ­Ø¯ÙŠ.`, 'text-slate-400');
+                                addLog(`�Ÿ�™ أُع�Šدت ${ACTION_META.assassinate.cost} ع�…�„ات إ�„�‰ <strong>${claimant.name}</strong> �„أ�† حر�ƒت�‡ أُبط�„ت با�„تحد�Š.`, 'text-slate-400');
                             }
                             nextTurn();
                         } else if (context === 'BLOCK') {
-                            addLog(`ðŸ’¥ ÙØ´Ù„ Ø§Ù„ØµØ¯! ØªØ³ØªÙ…Ø± Ø§Ù„Ø­Ø±ÙƒØ© Ø§Ù„Ø£ØµÙ„ÙŠØ©.`, 'text-sky-300');
+                            addLog(`�Ÿ’� فش�„ ا�„صد! تست�…ر ا�„حر�ƒة ا�„أص�„�Šة.`, 'text-sky-300');
                             resolvePendingAction();
                         }
                     });
@@ -1334,7 +1446,7 @@
                 case 'income':
                     actor.coins += 1;
                     SFX.coin();
-                    addLog(`ðŸª™ Ø­ØµÙ„ <strong>${actor.name}</strong> Ø¹Ù„Ù‰ Ø¹Ù…Ù„Ø© ÙˆØ§Ø­Ø¯Ø© (Ø§Ù„Ø¯Ø®Ù„).`, 'text-slate-200');
+                    addLog(`�Ÿ�™ حص�„ <strong>${actor.name}</strong> ع�„�‰ ع�…�„ة �ˆاحدة (ا�„دخ�„).`, 'text-slate-200');
                     renderAll();
                     later(nextTurn, 700);
                     break;
@@ -1342,7 +1454,7 @@
                 case 'foreign_aid':
                     actor.coins += 2;
                     SFX.coin();
-                    addLog(`ðŸª™ Ø­ØµÙ„ <strong>${actor.name}</strong> Ø¹Ù„Ù‰ Ø¹Ù…Ù„ØªÙŠÙ† (Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ©).`, 'text-slate-200');
+                    addLog(`�Ÿ�™ حص�„ <strong>${actor.name}</strong> ع�„�‰ ع�…�„ت�Š�† (�…ساعدة خارج�Šة).`, 'text-slate-200');
                     renderAll();
                     later(nextTurn, 700);
                     break;
@@ -1350,7 +1462,7 @@
                 case 'tax':
                     actor.coins += 3;
                     SFX.coin();
-                    addLog(`ðŸ‘‘ Ø­ØµÙ„ <strong>${actor.name}</strong> Ø¹Ù„Ù‰ 3 Ø¹Ù…Ù„Ø§Øª (Ø¶Ø±ÙŠØ¨Ø© Ø§Ù„Ø¯ÙˆÙ‚).`, 'text-purple-300');
+                    addLog(`�Ÿ‘‘ حص�„ <strong>${actor.name}</strong> ع�„�‰ 3 ع�…�„ات (ضر�Šبة ا�„د�ˆ�‚).`, 'text-purple-300');
                     renderAll();
                     later(nextTurn, 700);
                     break;
@@ -1361,7 +1473,7 @@
                         target.coins -= stolen;
                         actor.coins += stolen;
                         SFX.coin();
-                        addLog(`âš“ Ø³Ø±Ù‚ <strong>${actor.name}</strong> ${stolen} Ø¹Ù…Ù„Ø© Ù…Ù† <strong>${target.name}</strong>!`, 'text-sky-300');
+                        addLog(`�š“ سر�‚ <strong>${actor.name}</strong> ${stolen} ع�…�„ة �…�† <strong>${target.name}</strong>!`, 'text-sky-300');
                     }
                     renderAll();
                     later(nextTurn, 700);
@@ -1369,8 +1481,8 @@
 
                 case 'coup':
                     if (target && !target.eliminated) {
-                        addLog(`ðŸ’¥ Ù†ÙÙ‘Ø° <strong>${actor.name}</strong> Ø§Ù†Ù‚Ù„Ø§Ø¨Ø§Ù‹ Ø³Ø§Ø­Ù‚Ø§Ù‹ Ø¶Ø¯ <strong>${target.name}</strong>!`, 'text-red-400 font-bold');
-                        promptLoseInfluence(target.id, `Ù†ÙÙ‘Ø° ${actor.name} Ø§Ù†Ù‚Ù„Ø§Ø¨Ø§Ù‹ Ø¶Ø¯Ùƒ!`, () => nextTurn());
+                        addLog(`�Ÿ’� �†ف�‘ذ <strong>${actor.name}</strong> ا�†�‚�„ابا�‹ ساح�‚ا�‹ ضد <strong>${target.name}</strong>!`, 'text-red-400 font-bold');
+                        promptLoseInfluence(target.id, `�†ف�‘ذ ${actor.name} ا�†�‚�„ابا�‹ ضد�ƒ!`, () => nextTurn());
                     } else {
                         nextTurn();
                     }
@@ -1378,8 +1490,8 @@
 
                 case 'assassinate':
                     if (target && !target.eliminated) {
-                        addLog(`ðŸ—¡ï¸ Ù†Ø¬Ø­ Ø§ØºØªÙŠØ§Ù„ <strong>${actor.name}</strong> Ø¶Ø¯ <strong>${target.name}</strong>!`, 'text-red-400 font-bold');
-                        promptLoseInfluence(target.id, `ØªÙ… Ø§ØºØªÙŠØ§Ù„Ùƒ Ø¨ÙˆØ§Ø³Ø·Ø© ${actor.name}!`, () => nextTurn());
+                        addLog(`�Ÿ—�️ �†جح اغت�Šا�„ <strong>${actor.name}</strong> ضد <strong>${target.name}</strong>!`, 'text-red-400 font-bold');
+                        promptLoseInfluence(target.id, `ت�… اغت�Šا�„�ƒ ب�ˆاسطة ${actor.name}!`, () => nextTurn());
                     } else {
                         nextTurn();
                     }
@@ -1449,12 +1561,12 @@
             card.revealed = true;
             SFX.card();
 
-            addLog(`ðŸ’€ ÙƒØ´Ù <strong>${player.name}</strong> Ø¨Ø·Ø§Ù‚Ø© <strong>${CHARACTERS[card.char].name}</strong> ÙˆØ®Ø³Ø±Ù‡Ø§!`, 'text-red-400');
+            addLog(`�Ÿ’€ �ƒشف <strong>${player.name}</strong> بطا�‚ة <strong>${CHARACTERS[card.char].name}</strong> �ˆخسر�‡ا!`, 'text-red-400');
 
             const remaining = player.cards.filter(c => !c.revealed).length;
             if (remaining === 0) {
                 player.eliminated = true;
-                addLog(`â˜ ï¸ ØªÙ… Ø¥Ù‚ØµØ§Ø¡ <strong>${player.name}</strong> Ù…Ù† Ø§Ù„Ù„Ø¹Ø¨Ø© Ù†Ù‡Ø§Ø¦ÙŠØ§Ù‹!`, 'text-red-500 font-black');
+                addLog(`�˜�️ ت�… إ�‚صاء <strong>${player.name}</strong> �…�† ا�„�„عبة �†�‡ائ�Šا�‹!`, 'text-red-500 font-black');
             }
 
             renderAll();
@@ -1476,7 +1588,7 @@
             const pool = [...unrevealedIndices.map(i => actor.cards[i].char), ...drawn];
 
             SFX.card();
-            addLog(`ðŸ“œ Ø³Ø­Ø¨ <strong>${actor.name}</strong> Ø¨Ø·Ø§Ù‚ØªÙŠÙ† Ù…Ù† Ø§Ù„Ø¨Ù„Ø§Ø· Ù„Ù„ØªØ¨Ø§Ø¯Ù„.`, 'text-emerald-300');
+            addLog(`�Ÿ“œ سحب <strong>${actor.name}</strong> بطا�‚ت�Š�† �…�† ا�„ب�„اط �„�„تباد�„.`, 'text-emerald-300');
 
             if (actor.isHuman) {
                 state.phase = 'EXCHANGE';
@@ -1487,7 +1599,7 @@
                     selectedIndices: []
                 };
 
-                document.getElementById('exchange-instruction').textContent = `Ø§Ø®ØªØ± (${keepCount}) Ø¨Ø·Ø§Ù‚Ø© Ù„Ù„Ø§Ø­ØªÙØ§Ø¸ Ø¨Ù‡Ø§ØŒ ÙˆØ³ÙŠÙØ¹Ø§Ø¯ Ø§Ù„Ø¨Ø§Ù‚ÙŠ Ø¥Ù„Ù‰ Ø±Ø²Ù…Ø© Ø§Ù„Ø¨Ù„Ø§Ø·:`;
+                document.getElementById('exchange-instruction').textContent = `اختر (${keepCount}) بطا�‚ة �„�„احتفاظ ب�‡ا�Œ �ˆس�Šُعاد ا�„با�‚�Š إ�„�‰ رز�…ة ا�„ب�„اط:`;
                 renderExchangePool();
 
                 const modal = document.getElementById('modal-exchange');
@@ -1728,20 +1840,20 @@
             }
 
             // Block stands unchallenged!
-            addLog(`ðŸ›¡ï¸ Ù†Ø¬Ø­ Ø§Ù„ØµØ¯! ØªÙ… Ø¥ÙŠÙ‚Ø§Ù Ø§Ù„Ø­Ø±ÙƒØ©.`, 'text-amber-300');
+            addLog(`�Ÿ›�️ �†جح ا�„صد! ت�… إ�Š�‚اف ا�„حر�ƒة.`, 'text-amber-300');
             nextTurn();
         }
 
         function getActionSpeech(type, target) {
             const tName = target ? target.name : '';
             switch (type) {
-                case 'income': return 'Ø³Ø¢Ø®Ø° Ø¹Ù…Ù„Ø© Ø¨Ù‡Ø¯ÙˆØ¡.';
-                case 'foreign_aid': return 'Ø£Ø·Ù„Ø¨ Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ© (+2).';
-                case 'coup': return `Ø§Ù†ØªÙ‡Ù‰ Ø£Ù…Ø±Ùƒ ÙŠØ§ ${tName}! Ø§Ù†Ù‚Ù„Ø§Ø¨!`;
-                case 'tax': return 'Ø¨ØµÙØªÙŠ Ø§Ù„Ø¯ÙˆÙ‚ØŒ Ø£Ø¬Ù…Ø¹ Ø§Ù„Ø¶Ø±Ø§Ø¦Ø¨ (+3).';
-                case 'assassinate': return `Ø§Ù„Ù‚Ø§ØªÙ„ ÙÙŠ Ø·Ø±ÙŠÙ‚Ù‡ Ø¥Ù„ÙŠÙƒ ÙŠØ§ ${tName}...`;
-                case 'steal': return `Ø¹Ù…Ù„Ø§ØªÙƒ Ù„ÙŠ Ø§Ù„Ø¢Ù† ÙŠØ§ ${tName}!`;
-                case 'exchange': return 'Ø³Ø£Ø¹ÙŠØ¯ ØªØ±ØªÙŠØ¨ Ø£ÙˆØ±Ø§Ù‚ÙŠ Ø§Ù„Ø¯Ø¨Ù„ÙˆÙ…Ø§Ø³ÙŠØ©.';
+                case 'income': return currentLanguage === 'ar' ? 'سآخذ عملة بهدوء.' : 'I will calmly take one coin.';
+                case 'foreign_aid': return currentLanguage === 'ar' ? 'أطلب مساعدة خارجية (+2).' : 'I am requesting Foreign Aid (+2).';
+                case 'coup': return currentLanguage === 'ar' ? `انتهى أمرك يا ${tName}! انقلاب!` : `Your turn is over, ${tName}! Coup!`;
+                case 'tax': return currentLanguage === 'ar' ? 'بصفتي الدوق، أجمع الضرائب (+3).' : 'As the Duke, I collect taxes (+3).';
+                case 'assassinate': return currentLanguage === 'ar' ? `القاتل في طريقه إليك يا ${tName}...` : `The Assassin is coming for you, ${tName}...`;
+                case 'steal': return currentLanguage === 'ar' ? `عملاتك لي الآن يا ${tName}!` : `Those coins are mine now, ${tName}!`;
+                case 'exchange': return currentLanguage === 'ar' ? 'سأعيد ترتيب أوراقي الدبلوماسية.' : 'I am rearranging my diplomatic cards.';
                 default: return '';
             }
         }
@@ -1755,22 +1867,37 @@
                 div.className = 'coup-card card-back w-24 h-36 sm:w-28 sm:h-40 rounded-xl flex flex-col items-center justify-center p-2 text-center';
                 div.innerHTML = `
                     <div class="w-10 h-10 rounded-full border border-slate-600 flex items-center justify-center text-slate-500 font-sci font-bold text-sm">C</div>
-                    <span class="text-[10px] text-slate-500 mt-1.5 font-semibold">Ù‡ÙˆÙŠØ© Ø³Ø±ÙŠØ©</span>
+                    <span class="text-[10px] text-slate-500 mt-1.5 font-semibold">${currentLanguage === 'ar' ? 'هوية سرية' : 'Secret Identity'}</span>
                 `;
                 return div;
             }
 
             const info = CHARACTERS[charKey];
+            const cardNames = {
+                duke: ['الدوق', 'Duke'],
+                assassin: ['القاتل', 'Assassin'],
+                captain: ['القبطان', 'Captain'],
+                ambassador: ['السفير', 'Ambassador'],
+                contessa: ['الكونتيسة', 'Contessa']
+            };
+            const cardActions = {
+                duke: ['ضريبة (+3 عملات)', 'Tax (+3 coins)'],
+                assassin: ['اغتيال (-3 عملات)', 'Assassinate (-3 coins)'],
+                captain: ['سرقة (+2 عملات)', 'Steal (+2 coins)'],
+                ambassador: ['تبادل الأوراق', 'Exchange cards'],
+                contessa: ['تصدّ اغتيال', 'Blocks assassinate']
+            };
+            const languageIndex = currentLanguage === 'ar' ? 0 : 1;
             div.className = `coup-card ${info.theme} ${isRevealed ? 'card-revealed' : ''} w-28 h-40 sm:w-32 sm:h-44 rounded-xl p-2.5 flex flex-col justify-between text-center select-none`;
             div.innerHTML = `
                 <div class="flex items-center justify-between text-[10px] font-sci tracking-wider text-white/70">
                     <span>${info.en}</span>
-                    ${isRevealed ? '<span class="bg-red-600 text-white px-1.5 rounded font-sans font-bold">Ù…ÙƒØ´ÙˆÙØ©</span>' : '<span>â˜…</span>'}
+                    ${isRevealed ? `<span class="bg-red-600 text-white px-1.5 rounded font-sans font-bold">${currentLanguage === 'ar' ? 'مكشوفة' : 'Revealed'}</span>` : '<span>★</span>'}
                 </div>
                 <div class="my-1">${info.svg}</div>
                 <div>
-                    <div class="font-black text-sm sm:text-base text-white leading-tight">${info.name}</div>
-                    <div class="text-[10px] text-white/85 mt-0.5 leading-tight">${info.actionText}</div>
+                    <div class="font-black text-sm sm:text-base text-white leading-tight">${cardNames[charKey][languageIndex]}</div>
+                    <div class="text-[10px] text-white/85 mt-0.5 leading-tight">${cardActions[charKey][languageIndex]}</div>
                 </div>
             `;
             return div;
@@ -1779,7 +1906,7 @@
         function createCoinDisplay(count, compact = false) {
             const safeCount = Math.max(0, Number(count) || 0);
             const visibleCount = compact ? Math.min(safeCount, 4) : Math.min(safeCount, 6);
-            let html = '<span class="coin-display" aria-label="' + safeCount + ' Ø¹Ù…Ù„Ø©">';
+            let html = '<span class="coin-display" aria-label="' + safeCount + ' ع�…�„ة">';
             for (let i = 0; i < visibleCount; i++) {
                 html += '<span class="coin-chip" aria-hidden="true">C</span>';
             }
@@ -1794,9 +1921,9 @@
         function createInfluencePips(player) {
             const active = player.cards.filter(card => !card.revealed).length;
             const total = player.cards.length;
-            let html = '<span class="influence-pips" aria-label="' + active + ' Ù†ÙÙˆØ°">';
+            let html = '<span class="influence-pips" aria-label="' + active + ' ' + (currentLanguage === 'ar' ? 'نفوذ' : 'influence') + '">';
             for (let i = 0; i < active; i++) {
-                html += '<span class="influence-pip" title="Ø¨Ø·Ø§Ù‚Ø© Ù†ÙÙˆØ° Ù†Ø´Ø·Ø©"></span>';
+                html += '<span class="influence-pip" title="' + (currentLanguage === 'ar' ? 'بطاقة نفوذ نشطة' : 'Active influence card') + '"></span>';
             }
             html += '<span class="text-[10px] text-slate-300 font-bold">' + active + '/' + total + '</span>';
             html += '</span>';
@@ -1810,7 +1937,7 @@
             // Update Turn Indicator
             const activePlayer = state.players[state.turnIndex];
             if (activePlayer) {
-                document.getElementById('turn-indicator').textContent = `Ø§Ù„Ø¯ÙˆØ± Ø§Ù„Ø­Ø§Ù„ÙŠ: ${activePlayer.name}`;
+                document.getElementById('turn-indicator').textContent = `${t('turn')}: ${activePlayer.name}`;
             }
 
             // Render Bots
@@ -1826,12 +1953,12 @@
                 // Speech Bubble
                 const speechHtml = bot.speech && !bot.eliminated
                     ? `<div class="speech-bubble absolute -bottom-3 left-4 right-4 bg-slate-800 border border-amber-400/70 text-amber-200 text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl z-20 text-center">
-                        ðŸ’¬ "${bot.speech}"
+                        💬 "${bot.speech}"
                        </div>`
                     : '';
 
                 botDiv.innerHTML = `
-                    <div class="seat-avatar">${bot.avatar || 'ðŸ‘¤'}</div>
+                    <div class="seat-avatar">${bot.avatar || '👤'}</div>
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-2.5">
                             <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl">
@@ -1840,10 +1967,10 @@
                             <div>
                                 <div class="font-bold text-sm text-white flex items-center gap-1.5">
                                     <span>${bot.name}</span>
-                                    ${bot.eliminated ? '<span class="text-[10px] bg-red-900 text-red-200 px-1.5 py-0.5 rounded">Ù…ÙÙ‚ØµÙ‰</span>' : ''}
+                                    ${bot.eliminated ? `<span class="text-[10px] bg-red-900 text-red-200 px-1.5 py-0.5 rounded">${t('discarded')}</span>` : ''}
                                 </div>
                                 <div class="text-[11px] text-slate-400">
-                                    ${bot.eliminated ? 'Ø®Ø§Ø±Ø¬ Ø§Ù„Ù„Ø¹Ø¨Ø©' : (isTurn ? 'âš¡ ÙŠÙÙƒØ± Ø§Ù„Ø¢Ù†...' : 'ÙÙŠ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±')}
+                                    ${bot.eliminated ? t('outOfGame') : (isTurn ? `⚡ ${t('thinking')}` : t('waiting'))}
                                 </div>
                             </div>
                         </div>
@@ -1852,7 +1979,7 @@
                         </div>
                     </div>
                     <div class="flex items-center justify-between px-1 mb-1">
-                        <span class="text-[10px] text-slate-400">Ø§Ù„Ù†ÙÙˆØ° Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ</span>
+                        <span class="text-[10px] text-slate-400">${t('influenceRemaining')}</span>
                         ${createInfluencePips(bot)}
                     </div>
                     <div class="seat-cards flex justify-center gap-2.5 pb-1" id="bot-cards-${bot.id}"></div>
@@ -1882,7 +2009,9 @@
             document.getElementById('human-coins').innerHTML = createCoinDisplay(human.coins);
             document.getElementById('human-player-name').textContent = human.name;
             const statusBadge = document.getElementById('human-status-badge');
-            statusBadge.textContent = human.eliminated ? 'â˜ ï¸ ØªÙ… Ø¥Ù‚ØµØ§Ø¤Ùƒ' : (state.phase === 'PLAYER_TURN' ? 'âš¡ Ø¯ÙˆØ±Ùƒ Ø§Ù„Ø¢Ù†!' : 'ÙÙŠ Ø§Ù„Ù„Ø¹Ø¨Ø©');
+            statusBadge.textContent = human.eliminated
+                ? `☠️ ${t('eliminated')}`
+                : (state.phase === 'PLAYER_TURN' ? `⚡ ${t('turnNow')}` : t('inGame'));
             statusBadge.className = `text-xs font-bold mt-0.5 ${human.eliminated ? 'text-red-500' : 'text-emerald-400'}`;
             document.getElementById('human-influence').innerHTML = createInfluencePips(human);
 
@@ -1945,6 +2074,7 @@
             const welcome = document.getElementById('modal-welcome');
             welcome.classList.remove('hidden');
             welcome.classList.add('flex');
+            setLanguage('ar');
             document.getElementById('player-name-input').focus();
         };
     </script>
