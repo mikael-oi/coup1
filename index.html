@@ -498,7 +498,7 @@
                 <!-- Action Control Panel -->
                 <div class="flex-1 w-full">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-slate-400">�š� اختر حر�ƒت�ƒ ف�Š د�ˆر�ƒ:</span>
+                        <span class="text-xs font-bold text-slate-400" data-i18n="chooseMove">⚡ اختر حركتك في دورك:</span>
                         <span id="mandatory-coup-warning" class="hidden text-xs font-bold text-red-400 animate-bounce">�š�️ �„د�Š�ƒ 10+ ع�…�„ات! ا�„ا�†�‚�„اب إجبار�Š!</span>
                     </div>
 
@@ -816,6 +816,7 @@
             const arabic = currentLanguage === 'ar';
             document.documentElement.lang = arabic ? 'ar' : 'en';
             document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+            document.title = arabic ? 'انقلاب (COUP) - عالم المقاومة' : 'Coup (COUP) - Resistance World';
             document.getElementById('lang-ar').classList.toggle('active', arabic);
             document.getElementById('lang-en').classList.toggle('active', !arabic);
             document.querySelectorAll('[data-i18n]').forEach(element => {
@@ -942,13 +943,13 @@
         };
 
         const ACTION_META = {
-            income: { name: 'دخ�„', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: [] },
-            foreign_aid: { name: '�…ساعدة خارج�Šة', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: ['duke'] },
-            coup: { name: 'ا�†�‚�„اب', cost: 7, char: null, targetRequired: true, challengeable: false, blockableBy: [] },
-            tax: { name: 'ضر�Šبة (ا�„د�ˆ�‚)', cost: 0, char: 'duke', targetRequired: false, challengeable: true, blockableBy: [] },
-            assassinate: { name: 'اغت�Šا�„ (ا�„�‚ات�„)', cost: 3, char: 'assassin', targetRequired: true, challengeable: true, blockableBy: ['contessa'] },
-            steal: { name: 'سر�‚ة (ا�„�‚بطا�†)', cost: 0, char: 'captain', targetRequired: true, challengeable: true, blockableBy: ['captain', 'ambassador'] },
-            exchange: { name: 'تباد�„ (ا�„سف�Šر)', cost: 0, char: 'ambassador', targetRequired: false, challengeable: true, blockableBy: [] }
+            income: { name: 'دخل', nameEn: 'Income', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: [] },
+            foreign_aid: { name: 'مساعدة خارجية', nameEn: 'Foreign Aid', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: ['duke'] },
+            coup: { name: 'انقلاب', nameEn: 'Coup', cost: 7, char: null, targetRequired: true, challengeable: false, blockableBy: [] },
+            tax: { name: 'ضريبة (الدوق)', nameEn: 'Tax (Duke)', cost: 0, char: 'duke', targetRequired: false, challengeable: true, blockableBy: [] },
+            assassinate: { name: 'اغتيال (القاتل)', nameEn: 'Assassinate', cost: 3, char: 'assassin', targetRequired: true, challengeable: true, blockableBy: ['contessa'] },
+            steal: { name: 'سرقة (القبطان)', nameEn: 'Steal (Captain)', cost: 0, char: 'captain', targetRequired: true, challengeable: true, blockableBy: ['captain', 'ambassador'] },
+            exchange: { name: 'تبادل (السفير)', nameEn: 'Exchange (Ambassador)', cost: 0, char: 'ambassador', targetRequired: false, challengeable: true, blockableBy: [] }
         };
 
         /* ==========================================
@@ -1194,6 +1195,10 @@
         /* ==========================================
            7. ACTION DECLARATION & REACTION PIPELINE
            ========================================== */
+        function getMetaName(meta) {
+            return currentLanguage === 'ar' ? meta.name : meta.nameEn;
+        }
+
         function declareLocalAction(actorId, actionType, targetId) {
             const actor = state.players[actorId];
             const target = targetId !== null ? state.players[targetId] : null;
@@ -1214,11 +1219,22 @@
                 claimedChar: meta.char
             };
 
-            const targetText = target ? ` ضد <strong>${target.name}</strong>` : '';
-            const claimText = meta.char ? ` (�Šد�‘ع�Š <strong>${CHARACTERS[meta.char].name}</strong>)` : '';
+            const targetText = target
+                ? (currentLanguage === 'ar' ? ` ضد <strong>${target.name}</strong>` : ` against <strong>${target.name}</strong>`)
+                : '';
+            const claimName = meta.char
+                ? (currentLanguage === 'ar'
+                    ? ({duke:'الدوق', assassin:'القاتل', captain:'القبطان', ambassador:'السفير', contessa:'الكونتيسة'}[meta.char])
+                    : ({duke:'Duke', assassin:'Assassin', captain:'Captain', ambassador:'Ambassador', contessa:'Contessa'}[meta.char]))
+                : '';
+            const claimText = meta.char
+                ? (currentLanguage === 'ar' ? ` (يدّعي <strong>${claimName}</strong>)` : ` (claims <strong>${claimName}</strong>)`)
+                : '';
             
             actor.speech = getActionSpeech(actionType, target);
-            addLog(`�š� <strong>${actor.name}</strong> �Šع�„�†: <strong>${meta.name}</strong>${targetText}${claimText}`, 'text-sky-300');
+            addLog(currentLanguage === 'ar'
+                ? `⚡ <strong>${actor.name}</strong> أعلن: <strong>${getMetaName(meta)}</strong>${targetText}${claimText}`
+                : `⚡ <strong>${actor.name}</strong> declares: <strong>${getMetaName(meta)}</strong>${targetText}${claimText}`, 'text-sky-300');
             
             if (actionType === 'coup') SFX.coup();
             renderAll();
@@ -1232,6 +1248,13 @@
             }
         }
 
+        function characterName(charKey) {
+            const names = currentLanguage === 'ar'
+                ? {duke:'الدوق', assassin:'القاتل', captain:'القبطان', ambassador:'السفير', contessa:'الكونتيسة'}
+                : {duke:'Duke', assassin:'Assassin', captain:'Captain', ambassador:'Ambassador', contessa:'Contessa'};
+            return names[charKey];
+        }
+
         function enterActionReactionPhase() {
             state.phase = 'REACTION_ACTION';
             const act = state.pendingAction;
@@ -1239,13 +1262,23 @@
             const target = act.targetId !== null ? state.players[act.targetId] : null;
             const meta = ACTION_META[act.type];
 
-            const title = `${actor.name} �Š�†فذ: ${meta.name}${target ? ` ع�„�‰ ${target.name}` : ''}`;
+            const title = currentLanguage === 'ar'
+                ? `${actor.name} نفذ: ${getMetaName(meta)}${target ? ` على ${target.name}` : ''}`
+                : `${actor.name} used: ${getMetaName(meta)}${target ? ` on ${target.name}` : ''}`;
             let desc;
             if (meta.char) {
-                desc = `�Šد�‘ع�Š أ�†�‡ �Š�…�„�ƒ بطا�‚ة (${CHARACTERS[meta.char].name}). �‡�„ تصد�‚�‡ أ�… تتحدا�‡�Ÿ`;
-                if (meta.blockableBy.length > 0) desc += ` �ˆ�Š�…�ƒ�† أ�Šضا�‹ صد�‘�‡ا ب�ˆاسطة (${meta.blockableBy.map(c => CHARACTERS[c].name).join(' أ�ˆ ')}).`;
+                desc = currentLanguage === 'ar'
+                    ? `يدّعي أنه يمتلك بطاقة (${characterName(meta.char)}). هل تصدّقه أم تتحدى؟`
+                    : `Claims to hold the (${characterName(meta.char)}) card. Do you believe it or challenge it?`;
+                if (meta.blockableBy.length > 0) {
+                    desc += currentLanguage === 'ar'
+                        ? ` ويمكن صدّها بواسطة (${meta.blockableBy.map(characterName).join(' أو ')}).`
+                        : ` It may also be blocked by (${meta.blockableBy.map(characterName).join(' or ')}).`;
+                }
             } else {
-                desc = `�‡ذ�‡ ا�„حر�ƒة �Š�…�ƒ�† صد�‘�‡ا ب�ˆاسطة (${meta.blockableBy.map(c => CHARACTERS[c].name).join(' أ�ˆ ')}).`;
+                desc = currentLanguage === 'ar'
+                    ? `هذه الحركة يمكن صدّها بواسطة (${meta.blockableBy.map(characterName).join(' أو ')}).`
+                    : `This action may be blocked by (${meta.blockableBy.map(characterName).join(' or ')}).`;
             }
             
             updateStage(title, desc);
@@ -1255,7 +1288,9 @@
                 showHumanReactionButtonsForAction();
             } else {
                 // Actor IS human -> Bots decide whether to challenge or block
-                updateStage(title, 'با�†تظار ردة فع�„ ا�„خص�ˆ�… (تحد�Š أ�ˆ صد)...');
+                updateStage(title, currentLanguage === 'ar'
+                    ? 'بانتظار رد الخصم (تحدٍ أو صد)...'
+                    : 'Waiting for opponents to challenge or block...');
                 aiTimer = later(() => evaluateBotsReactionToAction(), 1400);
             }
             renderAll();
@@ -1908,7 +1943,7 @@
         function createCoinDisplay(count, compact = false) {
             const safeCount = Math.max(0, Number(count) || 0);
             const visibleCount = compact ? Math.min(safeCount, 4) : Math.min(safeCount, 6);
-            let html = '<span class="coin-display" aria-label="' + safeCount + ' ع�…�„ة">';
+            let html = '<span class="coin-display" aria-label="' + safeCount + ' ' + (currentLanguage === 'ar' ? (safeCount === 1 ? 'عملة' : 'عملات') : (safeCount === 1 ? 'coin' : 'coins')) + '">';
             for (let i = 0; i < visibleCount; i++) {
                 html += '<span class="coin-chip" aria-hidden="true">C</span>';
             }
