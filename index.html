@@ -744,11 +744,13 @@
                 <input id="player-name-input" type="text" maxlength="20" autocomplete="name" placeholder="مثلاً: علي"
                     class="w-full bg-slate-950 border border-slate-600 focus:border-red-500 focus:ring-2 focus:ring-red-500/30 outline-none rounded-xl px-4 py-3 text-center text-lg font-bold text-white placeholder:text-slate-600 transition">
                 <div class="grid grid-cols-2 gap-2 mt-4">
-                    <button type="submit" class="col-span-2 bg-red-700 hover:bg-red-600 text-white py-3 rounded-xl font-black transition" data-i18n="enterGame">
-                        دخول وبدء اللعبة
-                    </button>
+                    <button type="submit" name="roomAction" value="create" class="bg-red-700 hover:bg-red-600 text-white py-3 rounded-xl font-black transition" data-i18n="createRoom">إنشاء غرفة</button>
+                    <button type="submit" name="roomAction" value="join" class="bg-sky-700 hover:bg-sky-600 text-white py-3 rounded-xl font-black transition" data-i18n="joinRoom">انضمام لغرفة</button>
                 </div>
+                <input id="room-code-input" type="text" maxlength="6" dir="ltr" placeholder="CODE"
+                    class="mt-3 w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-3 text-center font-black tracking-widest text-white uppercase">
                 <p id="name-error" class="hidden text-xs text-red-400 mt-2 text-start" data-i18n="nameError">يرجى كتابة اسمك أولاً.</p>
+                <p id="room-error" class="hidden text-xs text-red-400 mt-2 text-start"></p>
             </form>
         </div>
     </div>
@@ -892,8 +894,9 @@
                 assassinate: 'اغتيال (القاتل)', assassinateHint: 'تصدّه الكونتيسة',
                 steal: 'سرقة (القبطان)', stealHint: 'يصدّها القبطان أو السفير',
                 exchange: 'تبادل (السفير)', exchangeHint: 'اسحب بطاقتين وبدّل أوراقك',
-                welcomeTitle: 'مرحباً بك في انقلاب', welcomePrompt: 'اكتب اسمك للدخول إلى البلاط والبدء في اللعب.',
+                welcomeTitle: 'مرحباً بك في انقلاب', welcomePrompt: 'اكتب اسمك وأنشئ غرفة أو انضم برمز.',
                 playerName: 'اسم اللاعب', enterGame: 'دخول وبدء اللعبة',
+                createRoom: 'إنشاء غرفة', joinRoom: 'انضمام لغرفة',
                 turn: 'الدور الحالي', inGame: 'في اللعبة', turnNow: 'دورك الآن!', eliminated: 'تم إقصاؤك',
                 chooseMove: 'اختر حركتك', newGame: 'لعبة جديدة', guide: 'دليل القوانين',
                 influenceRemaining: 'النفوذ المتبقي', thinking: 'يفكر الآن...', waiting: 'في الانتظار',
@@ -914,8 +917,9 @@
                 assassinate: 'Assassinate', assassinateHint: 'May be blocked by the Contessa',
                 steal: 'Steal (Captain)', stealHint: 'May be blocked by the Captain or Ambassador',
                 exchange: 'Exchange (Ambassador)', exchangeHint: 'Draw two cards and exchange your influence',
-                welcomeTitle: 'Welcome to Coup', welcomePrompt: 'Enter your name to join the court and start playing.',
+                welcomeTitle: 'Welcome to Coup', welcomePrompt: 'Enter your name, then create or join a room.',
                 playerName: 'Player Name', enterGame: 'Enter and Start',
+                createRoom: 'Create Room', joinRoom: 'Join Room',
                 turn: 'Current turn', inGame: 'In the game', turnNow: 'Your turn!', eliminated: 'Eliminated',
                 chooseMove: 'Choose your move', newGame: 'New Game', guide: 'Rule Guide',
                 influenceRemaining: 'Influence remaining', thinking: 'Thinking...', waiting: 'Waiting',
@@ -1094,6 +1098,125 @@
         let aiTimer = null;
         let gameId = 0;
         let humanPlayerName = 'القائد';
+        let networkRoomCode = null;
+        let networkPlayerId = null;
+        let networkPollTimer = null;
+
+        async function apiPost(path, body) {
+            const response = await fetch(path, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'تعذر الاتصال بالخادم');
+            return result;
+        }
+
+        async function syncNetworkState() {
+            if (!networkRoomCode || !networkPlayerId) return;
+            try {
+                const response = await fetch(`/api/state?room=${encodeURIComponent(networkRoomCode)}&player=${encodeURIComponent(networkPlayerId)}`, { cache: 'no-store' });
+                if (!response.ok) return;
+                const result = await response.json();
+                const room = result.room;
+                state.players = room.players.map((player, index) => ({
+                    id: index,
+                    serverId: player.id,
+                    name: player.name,
+                    isHuman: player.id === networkPlayerId,
+                    avatar: '👤',
+                    coins: player.coins,
+                    cards: player.cards,
+                    eliminated: player.eliminated,
+                    speech: ''
+                }));
+                state.turnIndex = room.turnIndex;
+                state.phase = room.phase === 'PLAYER_TURN'
+                    ? (room.turnPlayerId === networkPlayerId ? 'PLAYER_TURN' : 'BOT_THINKING')
+                    : room.phase;
+                state.deck = new Array(room.deckCount).fill('');
+
+                if (!room.started) {
+                    updateStage(
+                        currentLanguage === 'ar' ? `غرفة متعددة اللاعبين: ${room.code}` : `Multiplayer room: ${room.code}`,
+                        currentLanguage === 'ar' ? `عدد اللاعبين: ${room.players.length}/8` : `Players: ${room.players.length}/8`
+                    );
+                    const controls = document.getElementById('reaction-controls');
+                    controls.classList.remove('hidden');
+                    controls.classList.add('flex');
+                    const startButton = room.hostId === networkPlayerId
+                        ? `<button onclick="startNetworkGame()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl font-black">${currentLanguage === 'ar' ? 'بدء الجولة' : 'Start Game'}</button>`
+                        : `<span class="text-slate-300 font-bold">${currentLanguage === 'ar' ? 'بانتظار المضيف...' : 'Waiting for the host...'}</span>`;
+                    controls.innerHTML = `${startButton}<button onclick="copyRoomCode()" class="bg-sky-700 hover:bg-sky-600 text-white px-5 py-2.5 rounded-xl font-black">${currentLanguage === 'ar' ? 'نسخ رمز الغرفة' : 'Copy Room Code'}</button>`;
+                } else {
+                    document.getElementById('reaction-controls').classList.add('hidden');
+                    const turnName = room.players.find(player => player.id === room.turnPlayerId)?.name || '';
+                    updateStage(
+                        currentLanguage === 'ar' ? `الدور الحالي: ${turnName}` : `Current turn: ${turnName}`,
+                        room.phase === 'PLAYER_TURN'
+                            ? (room.turnPlayerId === networkPlayerId
+                                ? (currentLanguage === 'ar' ? 'دورك الآن — اختر حركتك.' : 'It is your turn — choose an action.')
+                                : (currentLanguage === 'ar' ? 'بانتظار دور اللاعب...' : 'Waiting for the player to act.'))
+                            : ''
+                    );
+                }
+                if (room.phase === 'LOSE_INFLUENCE' && room.pendingInfluence?.playerId === networkPlayerId) {
+                    showNetworkLoseInfluence();
+                }
+                renderAll();
+            } catch (error) {}
+        }
+
+        async function startNetworkPolling() {
+            clearInterval(networkPollTimer);
+            await syncNetworkState();
+            networkPollTimer = setInterval(syncNetworkState, 700);
+        }
+
+        async function startNetworkGame() {
+            try {
+                await apiPost('/api/start', { roomCode: networkRoomCode, playerId: networkPlayerId });
+                await syncNetworkState();
+            } catch (error) {
+                updateStage(currentLanguage === 'ar' ? 'تعذر بدء الجولة' : 'Could not start the game', error.message);
+            }
+        }
+
+        async function networkAction(type, targetId = null) {
+            try {
+                await apiPost('/api/action', { roomCode: networkRoomCode, playerId: networkPlayerId, type, targetId });
+                await syncNetworkState();
+            } catch (error) {
+                updateStage(currentLanguage === 'ar' ? 'تعذر تنفيذ الحركة' : 'Could not perform action', error.message);
+            }
+        }
+
+        async function copyRoomCode() {
+            if (!networkRoomCode) return;
+            try { await navigator.clipboard.writeText(networkRoomCode); }
+            catch (_) {}
+        }
+
+        function showNetworkLoseInfluence() {
+            const modal = document.getElementById('modal-lose-influence');
+            const container = document.getElementById('lose-influence-cards');
+            container.innerHTML = '';
+            state.players[0].cards.forEach((card, index) => {
+                if (card.revealed) return;
+                const cardEl = createCardElement(card.char, false, true);
+                cardEl.classList.add('cursor-pointer');
+                cardEl.onclick = async () => {
+                    await apiPost('/api/lose', { roomCode: networkRoomCode, playerId: networkPlayerId, cardIndex: index });
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    await syncNetworkState();
+                };
+                container.appendChild(cardEl);
+            });
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
         // setTimeout that is ignored if a new game was started in the meantime
         function later(fn, ms) {
             const id = gameId;
@@ -1103,8 +1226,11 @@
         function submitPlayerName(event) {
             event.preventDefault();
             const input = document.getElementById('player-name-input');
+            const codeInput = document.getElementById('room-code-input');
             const error = document.getElementById('name-error');
+            const roomError = document.getElementById('room-error');
             const name = input.value.trim();
+            const action = event.submitter?.value || 'create';
 
             if (!name) {
                 error.classList.remove('hidden');
@@ -1114,9 +1240,20 @@
 
             humanPlayerName = name.replace(/[<>]/g, '').slice(0, 20) || (currentLanguage === 'ar' ? 'القائد' : 'Leader');
             error.classList.add('hidden');
-            document.getElementById('modal-welcome').classList.add('hidden');
-            document.getElementById('modal-welcome').classList.remove('flex');
-            startLocalNewGame();
+            roomError.classList.add('hidden');
+            const request = action === 'join'
+                ? apiPost('/api/join', { roomCode: codeInput.value, name: humanPlayerName })
+                : apiPost('/api/create', { name: humanPlayerName });
+            request.then(result => {
+                networkRoomCode = result.roomCode;
+                networkPlayerId = result.playerId;
+                document.getElementById('modal-welcome').classList.add('hidden');
+                document.getElementById('modal-welcome').classList.remove('flex');
+                startNetworkPolling();
+            }).catch(requestError => {
+                roomError.textContent = requestError.message;
+                roomError.classList.remove('hidden');
+            });
         }
 
         /* ==========================================
@@ -1141,6 +1278,10 @@
         }
 
         function startLocalNewGame() {
+            if (networkRoomCode) {
+                startNetworkGame();
+                return;
+            }
             gameId++;
             clearTimeout(aiTimer);
             closeAllModals();
@@ -1251,7 +1392,20 @@
         /* ==========================================
            6. HUMAN ACTION INITIATION
            ========================================== */
+        function initiateAction(actionType) {
+            initiateLocalAction(actionType);
+        }
+
         function initiateLocalAction(actionType) {
+            if (networkRoomCode) {
+                const meta = ACTION_META[actionType];
+                if (meta.targetRequired) {
+                    openTargetModal(actionType);
+                } else {
+                    networkAction(actionType);
+                }
+                return;
+            }
             if (state.phase !== 'PLAYER_TURN') return;
             const human = state.players[0];
             const meta = ACTION_META[actionType];
@@ -1304,7 +1458,11 @@
                 `;
                 btn.onclick = () => {
                     closeTargetModal();
-                    declareLocalAction(0, actionType, p.id);
+                    if (networkRoomCode) {
+                        networkAction(actionType, p.serverId);
+                    } else {
+                        declareLocalAction(0, actionType, p.id);
+                    }
                 };
                 list.appendChild(btn);
             });

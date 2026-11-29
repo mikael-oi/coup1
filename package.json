@@ -1,0 +1,13 @@
+{
+  "name": "coup-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online multiplayer Coup game",
+  "main": "coup-server.js",
+  "scripts": {
+    "start": "node coup-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
