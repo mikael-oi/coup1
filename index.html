@@ -1,0 +1,1952 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ø§Ù†Ù‚Ù„Ø§Ø¨ (COUP) - Ø¹Ø§Ù„Ù… Ø§Ù„Ù…Ù‚Ø§ÙˆÙ…Ø©</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #b91c1c;
+            --crimson-glow: #ef4444;
+            --gold: #eab308;
+            --slate-dark: #0f172a;
+            --silver: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .font-sci {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Futuristic Dystopian Grid Background */
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Card Styles */
+        .coup-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
+        }
+
+        .coup-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 30px -10px rgba(239, 68, 68, 0.4);
+        }
+
+        .card-back {
+            background: repeating-linear-gradient(
+                45deg,
+                #1e293b,
+                #1e293b 10px,
+                #0f172a 10px,
+                #0f172a 20px
+            );
+            border: 2px solid #475569;
+        }
+
+        .card-revealed {
+            filter: grayscale(85%) brightness(0.6);
+            transform: rotate(-3deg);
+            border-color: #ef4444 !important;
+        }
+
+        /* Character Themes */
+        .theme-duke {
+            background: linear-gradient(145deg, #3b0764 0%, #581c87 60%, #1e1b4b 100%);
+            border: 2px solid #c084fc;
+        }
+        .theme-assassin {
+            background: linear-gradient(145deg, #18181b 0%, #27272a 60%, #450a0a 100%);
+            border: 2px solid #71717a;
+        }
+        .theme-captain {
+            background: linear-gradient(145deg, #0c4a6e 0%, #0369a1 60%, #0f172a 100%);
+            border: 2px solid #38bdf8;
+        }
+        .theme-ambassador {
+            background: linear-gradient(145deg, #064e3b 0%, #047857 60%, #022c22 100%);
+            border: 2px solid #34d399;
+        }
+        .theme-contessa {
+            background: linear-gradient(145deg, #7f1d1d 0%, #b91c1c 60%, #450a0a 100%);
+            border: 2px solid #fca5a5;
+        }
+
+        /* Speech Bubble */
+        .speech-bubble {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.7) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Active Player Glow */
+        .active-turn-glow {
+            box-shadow: 0 0 24px rgba(34, 197, 94, 0.82), 0 0 48px rgba(34, 197, 94, 0.28), inset 0 0 18px rgba(34, 197, 94, 0.22);
+            border-color: #22c55e !important;
+            animation: activeGreenPulse 1.35s ease-in-out infinite;
+        }
+
+        @keyframes activeGreenPulse {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(34, 197, 94, 0.65), 0 0 36px rgba(34, 197, 94, 0.18), inset 0 0 14px rgba(34, 197, 94, 0.18);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(74, 222, 128, 1), 0 0 58px rgba(34, 197, 94, 0.38), inset 0 0 22px rgba(74, 222, 128, 0.28);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+
+        /* Button Shine */
+        .btn-action {
+            transition: all 0.2s ease;
+        }
+        .btn-action:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.15);
+        }
+        .btn-action:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+        .btn-action:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .coin-display {
+            direction: ltr;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3px;
+        }
+
+        .coin-chip {
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid #fde68a;
+            background: radial-gradient(circle at 35% 30%, #fef08a 0 12%, #f59e0b 38%, #b45309 72%, #78350f 100%);
+            color: #451a03;
+            box-shadow: 0 3px 7px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(120, 53, 15, 0.28);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .coin-chip-count {
+            min-width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            border: 1px solid rgba(250, 204, 21, 0.65);
+            background: #451a03;
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 0 5px;
+        }
+
+        .influence-pips {
+            direction: rtl;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .influence-pip {
+            width: 11px;
+            height: 15px;
+            display: inline-block;
+            border-radius: 3px 3px 2px 2px;
+            border: 1px solid #94a3b8;
+            background: repeating-linear-gradient(45deg, #334155 0 3px, #1e293b 3px 6px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-table {
+            position: static;
+            isolation: auto;
+            height: auto;
+            overflow: visible;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            perspective: none;
+        }
+
+        .game-table::before {
+            content: none;
+        }
+
+        .game-table::after {
+            content: none;
+        }
+
+        #bots-container {
+            min-height: 260px;
+        }
+
+        #human-section {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 0.98));
+            border-radius: 22px;
+        }
+
+        .seat-avatar {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid #94a3b8;
+            background: radial-gradient(circle at 35% 28%, #334155, #0f172a 72%);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+            font-size: 25px;
+            position: relative;
+            z-index: 4;
+        }
+
+        .seat-avatar::after {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(226, 232, 240, 0.18);
+        }
+
+        .seat-occupied {
+            border-color: #64748b;
+        }
+
+        #seat-picker {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+            gap: 6px;
+            width: min(560px, 100%);
+            margin: 8px auto 0;
+        }
+
+        .seat-button {
+            min-height: 38px;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-weight: 900;
+        }
+
+        .seat-button:hover:not(:disabled) {
+            border-color: #38bdf8;
+            color: white;
+        }
+
+        .seat-button.selected {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.18);
+            color: #86efac;
+            box-shadow: 0 0 14px rgba(34, 197, 94, 0.3);
+        }
+
+        .seat-button:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        #center-arena {
+            min-height: 82px;
+            height: 82px;
+        }
+
+        #center-arena > div:last-child {
+            display: none;
+        }
+
+        #center-arena #stage-desc {
+            display: none;
+        }
+
+        #center-arena #stage-title {
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        @media (min-width: 1280px) {
+            #bots-container {
+                position: relative;
+                min-height: 0;
+                display: grid;
+                grid-template-columns: repeat(7, minmax(0, 1fr));
+            }
+
+            #bots-container .table-seat {
+                position: relative;
+                width: auto;
+                margin: 0;
+                z-index: 2;
+                background: rgba(15, 23, 42, 0.94);
+                border-radius: 16px;
+            }
+
+            #bots-container .table-seat[data-seat="0"],
+            #bots-container .table-seat[data-seat="1"],
+            #bots-container .table-seat[data-seat="2"],
+            #bots-container .table-seat[data-seat="3"],
+            #bots-container .table-seat[data-seat="4"],
+            #bots-container .table-seat[data-seat="5"],
+            #bots-container .table-seat[data-seat="6"],
+            #bots-container .table-seat[data-seat="7"] {
+                top: auto;
+                right: auto;
+                left: auto;
+                bottom: auto;
+                transform: none;
+            }
+
+            #bots-container .table-seat .seat-cards {
+                transform: scale(.82);
+                margin: -4px 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-grid flex flex-col justify-between min-h-screen">
+
+    <!-- Top Header -->
+    <header class="bg-slate-950/90 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center border border-red-400 shadow-lg shadow-red-900/50">
+                <span class="font-sci font-black text-xl text-white">C</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-xl md:text-2xl font-black tracking-wide text-white">Ø§Ù†Ù‚Ù„Ø§Ø¨ <span class="font-sci text-red-500 text-lg">COUP</span></h1>
+                    <span class="text-xs bg-red-950 text-red-300 border border-red-800 px-2 py-0.5 rounded-full hidden sm:inline-block">Ø¹Ø§Ù„Ù… Ø§Ù„Ù…Ù‚Ø§ÙˆÙ…Ø©</span>
+                </div>
+                <p class="text-xs text-slate-400">Ù‡ÙˆÙŠØ§Øª Ø³Ø±ÙŠØ© â€¢ Ø§Ø³ØªÙ†ØªØ§Ø¬ â€¢ Ø®Ø¯Ø§Ø¹</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Court Deck Indicator -->
+            <div class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-2 text-xs md:text-sm" title="Ø¹Ø¯Ø¯ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ù…ØªØ¨Ù‚ÙŠØ© ÙÙŠ Ø±Ø²Ù…Ø© Ø§Ù„Ø¨Ù„Ø§Ø·">
+                <span>ðŸƒ Ø§Ù„Ø¨Ù„Ø§Ø·:</span>
+                <span id="deck-count" class="font-bold text-amber-400">4</span>
+            </div>
+
+            <!-- Sound Toggle -->
+            <button id="btn-sound" onclick="toggleSound()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2 rounded-lg text-slate-200 transition" title="ØªØ´ØºÙŠÙ„/ÙƒØªÙ… Ø§Ù„ØµÙˆØª">
+                ðŸ”Š
+            </button>
+
+            <!-- Cheat Sheet Toggle -->
+            <button onclick="toggleModal('modal-guide')" class="bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/50 text-amber-300 px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold flex items-center gap-1.5 transition">
+                <span>ðŸ“œ</span>
+                <span>Ø¯Ù„ÙŠÙ„ Ø§Ù„Ù‚ÙˆØ§Ù†ÙŠÙ†</span>
+            </button>
+
+            <!-- Restart Button -->
+            <button onclick="startLocalNewGame()" class="bg-red-700 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold shadow transition">
+                Ù„Ø¹Ø¨Ø© Ø¬Ø¯ÙŠØ¯Ø©
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Game Arena -->
+    <main class="flex-1 max-w-[1500px] w-full mx-auto p-3 md:p-5 flex flex-col justify-between gap-4">
+
+        <!-- AI Opponents Table -->
+        <section class="game-table rounded-[2rem] p-3 md:p-5 border border-slate-700/70">
+        <div id="bots-container" class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-2 md:gap-3">
+            <!-- Bot cards will be injected here -->
+        </div>
+        </section>
+
+        <!-- Center Arena: Action Status & Log -->
+        <section id="center-arena" class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch my-1">
+            
+            <!-- Live Action & Reaction Stage -->
+            <div class="lg:col-span-2 bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 md:p-6 flex flex-col justify-center items-center text-center relative shadow-2xl min-h-[190px]">
+                <div class="absolute top-3 right-4 text-xs text-slate-400 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="turn-indicator">Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ø¶ÙŠØ±...</span>
+                </div>
+
+                <!-- Dynamic Center Display -->
+                <div id="stage-content" class="w-full flex flex-col items-center justify-center gap-3 my-2">
+                    <h2 id="stage-title" class="text-lg md:text-2xl font-bold text-white">Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙÙŠ Ù„Ø¹Ø¨Ø© Ø§Ù†Ù‚Ù„Ø§Ø¨!</h2>
+                    <p id="stage-desc" class="text-sm md:text-base text-slate-300 max-w-xl">Ø§Ø¬Ù…Ø¹ Ø§Ù„Ø¹Ù…Ù„Ø§ØªØŒ Ø§Ø®Ø¯Ø¹ Ø®ØµÙˆÙ…ÙƒØŒ ÙˆØ§Ù‚Ø¶Ù Ø¹Ù„Ù‰ Ù†ÙÙˆØ°Ù‡Ù… Ù„ØªÙƒÙˆÙ† Ø§Ù„Ù†Ø§Ø¬ÙŠ Ø§Ù„Ø£Ø®ÙŠØ±.</p>
+                </div>
+
+                <!-- Reaction Buttons Container (Challenge / Block / Pass) -->
+                <div id="reaction-controls" class="hidden flex-wrap items-center justify-center gap-3 mt-3 w-full">
+                    <!-- Injected dynamically during reaction phase -->
+                </div>
+            </div>
+
+            <!-- Event Log -->
+            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 flex flex-col h-[190px] lg:h-auto max-h-[230px]">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">ðŸ“¡ Ø³Ø¬Ù„ Ø§Ù„Ø£Ø­Ø¯Ø§Ø«</span>
+                    <span class="text-[11px] text-slate-500">Ù…Ø¨Ø§Ø´Ø±</span>
+                </div>
+                <div id="game-log" class="flex-1 overflow-y-auto space-y-1.5 text-xs md:text-sm pr-1">
+                    <!-- Logs injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Human Player Section -->
+        <section id="human-section" class="bg-slate-900/95 border-2 border-slate-700 rounded-2xl p-4 md:p-5 shadow-2xl transition-all">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                
+                <!-- Player Info & Cards -->
+                <div class="flex flex-col sm:flex-row items-center gap-5 w-full lg:w-auto justify-center">
+                    <!-- Player Profile & Coins -->
+                    <div class="flex flex-col items-center sm:items-start text-center sm:text-right min-w-[130px]">
+                        <div class="seat-avatar mb-2" aria-label="ØµÙˆØ±Ø© Ø§Ù„Ù„Ø§Ø¹Ø¨">ðŸ‘¤</div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">ðŸ‘‘</span>
+                            <h3 id="human-player-name" class="text-lg font-black text-white">Ø£Ù†Øª (Ø§Ù„Ù‚Ø§Ø¦Ø¯)</h3>
+                        </div>
+                        <div id="human-status-badge" class="text-xs text-emerald-400 font-semibold mt-0.5">ÙÙŠ Ø§Ù„Ù„Ø¹Ø¨Ø©</div>
+                        <div id="human-influence" class="mt-1"></div>
+                        
+                        <div class="mt-3 bg-slate-950 border border-amber-500/40 px-3 py-2 rounded-xl flex flex-col items-center gap-1 shadow-inner">
+                            <div class="text-[10px] text-slate-400">Ø§Ù„Ø±ØµÙŠØ¯</div>
+                            <div id="human-coins" class="coin-display"></div>
+                        </div>
+                    </div>
+
+                    <!-- Human Hand (2 Cards) -->
+                    <div id="human-cards" class="flex items-center justify-center gap-3 md:gap-4">
+                        <!-- Cards rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Action Control Panel -->
+                <div class="flex-1 w-full">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-400">âš¡ Ø§Ø®ØªØ± Ø­Ø±ÙƒØªÙƒ ÙÙŠ Ø¯ÙˆØ±Ùƒ:</span>
+                        <span id="mandatory-coup-warning" class="hidden text-xs font-bold text-red-400 animate-bounce">âš ï¸ Ù„Ø¯ÙŠÙƒ 10+ Ø¹Ù…Ù„Ø§Øª! Ø§Ù„Ø§Ù†Ù‚Ù„Ø§Ø¨ Ø¥Ø¬Ø¨Ø§Ø±ÙŠ!</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <!-- General Actions -->
+                        <button id="act-income" onclick="initiateAction('income')" class="btn-action bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2.5 rounded-xl text-right flex flex-col justify-between">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="font-bold text-sm text-white">Ø¯Ø®Ù„</span>
+                                <span class="text-xs font-bold text-amber-400">+1 ðŸª™</span>
+                            </div>
+                            <span class="text-[11px] text-slate-400 mt-1">Ø¢Ù…Ù† (Ù„Ø§ ÙŠÙØµØ¯ ÙˆÙ„Ø§ ÙŠÙØªØ­Ø¯Ù‰)</span>
+                        </button>
+
+                        <button id="act-foreign_aid" onclick="initiateAction('foreign_aid')" class="btn-action bg-slate-800 hover:bg-slate-700 border border-slate-600 p-2.5 rounded-xl text-right flex flex-col justify-between">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="font-bold text-sm text-white">Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ©</span>
+                                <span class="text-xs font-bold text-amber-400">+2 ðŸª™</span>
+                            </div>
+                            <span class="text-[11px] text-slate-400 mt-1">ÙŠØµØ¯Ù‡Ø§ Ø§Ù„Ø¯ÙˆÙ‚ ÙÙ‚Ø·</span>
+                        </button>
+
+                        <button id="act-coup" onclick="initiateAction('coup')" class="btn-action bg-gradient-to-br from-red-900 to-red-950 hover:from-red-800 hover:to-red-900 border border-red-500 p-2.5 rounded-xl text-right flex flex-col justify-between col-span-2 sm:col-span-2">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="font-black text-sm text-red-200">ðŸ’¥ Ø§Ù†Ù‚Ù„Ø§Ø¨ (COUP)</span>
+                                <span class="text-xs font-bold text-red-300">-7 ðŸª™</span>
+                            </div>
+                            <span class="text-[11px] text-red-300/80 mt-1">Ø¥Ø³Ù‚Ø§Ø· Ø¨Ø·Ø§Ù‚Ø© Ø®ØµÙ… ÙÙˆØ±Ø§Ù‹ (Ù„Ø§ ÙŠÙØµØ¯ ÙˆÙ„Ø§ ÙŠÙØªØ­Ø¯Ù‰)</span>
+                        </button>
+
+                        <!-- Character Actions -->
+                        <button id="act-tax" onclick="initiateAction('tax')" class="btn-action bg-purple-950/70 hover:bg-purple-900/70 border border-purple-500/60 p-2.5 rounded-xl text-right flex flex-col justify-between">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="font-bold text-sm text-purple-200">Ø¶Ø±ÙŠØ¨Ø© (Ø§Ù„Ø¯ÙˆÙ‚)</span>
+                                <span class="text-xs font-bold text-amber-400">+3 ðŸª™</span>
+                            </div>
+                            <span class="text-[11px] text-purple-300/70 mt-1">Ø§Ø¯Ù‘Ø¹Ù Ø£Ù†Ùƒ Ø§Ù„Ø¯ÙˆÙ‚</span>
+                        </button>
+
+                        <button id="act-assassinate" onclick="initiateAction('assassinate')" class="btn-action bg-zinc-900 hover:bg-zinc-800 border border-red-500/50 p-2.5 rounded-xl text-right flex flex-col justify-between">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="font-bold text-sm text-red-300">Ø§ØºØªÙŠØ§Ù„ (Ø§Ù„Ù‚Ø§ØªÙ„)</span>
+                                <span class="text-xs font-bold text-red-400">-3 ðŸª™</span>
+                            </div>
+                            <span class="text-[11px] text-zinc-400 mt-1">ØªØµØ¯Ù‡Ø§ Ø§Ù„ÙƒÙˆÙ†ØªÙŠØ³Ø©</span>
+                        </button>
+
+                        <button id="act-steal" onclick="initiateAction('steal')" class="btn-action bg-sky-950/70 hover:bg-sky-900/70 border border-sky-500/60 p-2.5 rounded-xl text-right flex flex-col justify-between">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="font-bold text-sm text-sky-200">Ø³Ø±Ù‚Ø© (Ø§Ù„Ù‚Ø¨Ø·Ø§Ù†)</span>
+                                <span class="text-xs font-bold text-amber-400">+2 ðŸª™</span>
+                            </div>
+                            <span class="text-[11px] text-sky-300/70 mt-1">ÙŠØµØ¯Ù‡Ø§ Ø§Ù„Ù‚Ø¨Ø·Ø§Ù†/Ø§Ù„Ø³ÙÙŠØ±</span>
+                        </button>
+
+                        <button id="act-exchange" onclick="initiateAction('exchange')" class="btn-action bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/60 p-2.5 rounded-xl text-right flex flex-col justify-between">
+                            <div class="flex items-center justify-between w-full">
+                                <span class="font-bold text-sm text-emerald-200">ØªØ¨Ø§Ø¯Ù„ (Ø§Ù„Ø³ÙÙŠØ±)</span>
+                                <span class="text-xs font-bold text-emerald-400">ðŸƒ ðŸ”„</span>
+                            </div>
+                            <span class="text-[11px] text-emerald-300/70 mt-1">Ø§Ø³Ø­Ø¨ Ø¨Ø·Ø§Ù‚ØªÙŠÙ† ÙˆØ¨Ø¯Ù‘Ù„</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL 1: Target Selection -->
+    <div id="modal-target" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-red-500/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <h3 id="target-modal-title" class="text-xl font-black text-white mb-2">Ø§Ø®ØªØ± Ø§Ù„Ù‡Ø¯Ù</h3>
+            <p id="target-modal-desc" class="text-sm text-slate-300 mb-4">Ø­Ø¯Ø¯ Ø§Ù„Ù„Ø§Ø¹Ø¨ Ø§Ù„Ø°ÙŠ ØªØ±ÙŠØ¯ ØªÙ†ÙÙŠØ° Ø§Ù„Ø­Ø±ÙƒØ© Ø¶Ø¯Ù‡:</p>
+            <div id="target-list" class="space-y-2.5 mb-5">
+                <!-- Targets injected here -->
+            </div>
+            <button onclick="closeTargetModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 py-2.5 rounded-xl font-bold transition">
+                Ø¥Ù„ØºØ§Ø¡
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Lose Influence -->
+    <div id="modal-lose-influence" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-red-600 rounded-2xl max-w-lg w-full p-6 text-center shadow-2xl">
+            <div class="text-4xl mb-2">ðŸ’€</div>
+            <h3 class="text-xl font-black text-red-400 mb-1">Ù„Ù‚Ø¯ Ø®Ø³Ø±Øª Ù†ÙÙˆØ°Ø§Ù‹!</h3>
+            <p id="lose-influence-reason" class="text-sm text-slate-300 mb-5">Ø§Ø®ØªØ± Ø¥Ø­Ø¯Ù‰ Ø¨Ø·Ø§Ù‚Ø§ØªÙƒ Ø§Ù„Ø³Ø±ÙŠØ© Ù„ÙƒØ´ÙÙ‡Ø§ ÙˆØ§Ù„ØªØ¶Ø­ÙŠØ© Ø¨Ù‡Ø§:</p>
+            <div id="lose-influence-cards" class="flex justify-center gap-4 mb-2">
+                <!-- Player's active cards injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Ambassador Exchange -->
+    <div id="modal-exchange" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-emerald-500 rounded-2xl max-w-2xl w-full p-6 text-center shadow-2xl">
+            <div class="text-3xl mb-1">ðŸ“œ Ø§Ù„Ø³ÙÙŠØ± - ØªØ¨Ø§Ø¯Ù„ Ø§Ù„Ø¨Ù„Ø§Ø·</div>
+            <p id="exchange-instruction" class="text-sm text-slate-300 mb-5">Ø§Ø®ØªØ± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„ØªÙŠ ØªØ±ÙŠØ¯ Ø§Ù„Ø§Ø­ØªÙØ§Ø¸ Ø¨Ù‡Ø§:</p>
+            <div id="exchange-cards-pool" class="flex flex-wrap justify-center gap-3 mb-6">
+                <!-- Pool cards injected here -->
+            </div>
+            <button id="btn-confirm-exchange" onclick="confirmExchange()" disabled class="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white px-8 py-3 rounded-xl font-black text-base shadow-lg transition">
+                ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø§Ø®ØªÙŠØ§Ø±
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Game Over -->
+    <div id="modal-gameover" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-md w-full p-8 text-center shadow-2xl">
+            <div id="gameover-icon" class="text-6xl mb-3">ðŸ†</div>
+            <h2 id="gameover-title" class="text-2xl font-black text-white mb-2">Ø§Ù†ØªÙ‡Øª Ø§Ù„Ù„Ø¹Ø¨Ø©!</h2>
+            <p id="gameover-desc" class="text-slate-300 mb-6">Ù„Ù‚Ø¯ Ø³ÙŠØ·Ø±Øª Ø¹Ù„Ù‰ Ø§Ù„Ø¨Ù„Ø§Ø· ÙˆØ£ØµØ¨Ø­Øª Ø§Ù„Ø­Ø§ÙƒÙ… Ø§Ù„Ù…Ø·Ù„Ù‚.</p>
+            <button onclick="startLocalNewGame()" class="w-full bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white py-3.5 rounded-xl font-black text-lg shadow-lg transition">
+                Ø§Ù„Ø¹Ø¨ Ù…Ø¬Ø¯Ø¯Ø§Ù‹ ðŸ”„
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 5: Player Name / Welcome -->
+    <div id="modal-welcome" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-red-500/60 rounded-2xl max-w-md w-full p-7 text-center shadow-2xl shadow-red-950/40">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-red-600 to-amber-600 flex items-center justify-center border border-red-300 shadow-lg">
+                <span class="font-sci font-black text-3xl text-white">C</span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-white mb-2">Ù…Ø±Ø­Ø¨Ø§Ù‹ Ø¨Ùƒ ÙÙŠ Ø§Ù†Ù‚Ù„Ø§Ø¨</h2>
+            <p class="text-sm text-slate-300 mb-6">Ø§ÙƒØªØ¨ Ø§Ø³Ù…Ùƒ Ù„Ù„Ø¯Ø®ÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ø¨Ù„Ø§Ø· ÙˆØ§Ù„Ø¨Ø¯Ø¡ ÙÙŠ Ø§Ù„Ù„Ø¹Ø¨.</p>
+            <form onsubmit="submitPlayerName(event)">
+                <label for="player-name-input" class="block text-right text-xs font-bold text-slate-400 mb-2">Ø§Ø³Ù… Ø§Ù„Ù„Ø§Ø¹Ø¨</label>
+                <input id="player-name-input" type="text" maxlength="20" autocomplete="name" placeholder="Ù…Ø«Ù„Ø§Ù‹: Ø¹Ù„ÙŠ"
+                    class="w-full bg-slate-950 border border-slate-600 focus:border-red-500 focus:ring-2 focus:ring-red-500/30 outline-none rounded-xl px-4 py-3 text-center text-lg font-bold text-white placeholder:text-slate-600 transition">
+                <div class="grid grid-cols-2 gap-2 mt-4">
+                    <button type="submit" class="col-span-2 bg-red-700 hover:bg-red-600 text-white py-3 rounded-xl font-black transition">
+                        Ø¯Ø®ÙˆÙ„ ÙˆØ¨Ø¯Ø¡ Ø§Ù„Ù„Ø¹Ø¨Ø©
+                    </button>
+                </div>
+                <p id="name-error" class="hidden text-xs text-red-400 mt-2 text-right">ÙŠØ±Ø¬Ù‰ ÙƒØªØ§Ø¨Ø© Ø§Ø³Ù…Ùƒ Ø£ÙˆÙ„Ø§Ù‹.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 6: Cheat Sheet / Reference Guide -->
+    <div id="modal-guide" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-600 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
+                <h3 class="text-xl font-black text-amber-400">ðŸ“œ Ø¯Ù„ÙŠÙ„ Ø§Ù„Ø´Ø®ØµÙŠØ§Øª ÙˆÙ‚ÙˆØ§Ù†ÙŠÙ† Ø§Ù†Ù‚Ù„Ø§Ø¨ (Coup)</h3>
+                <button onclick="toggleModal('modal-guide')" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-200">
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <h4 class="font-bold text-red-400 mb-1">ðŸŽ¯ ÙÙƒØ±Ø© Ø§Ù„Ù„Ø¹Ø¨Ø© ÙˆØ§Ù„Ù‡Ø¯Ù:</h4>
+                    <p class="text-slate-300 leading-relaxed">ÙŠØ¨Ø¯Ø£ ÙƒÙ„ Ù„Ø§Ø¹Ø¨ Ø¨Ù€ <strong>Ø¹Ù…Ù„ØªÙŠÙ†</strong> Ùˆ<strong>Ø¨Ø·Ø§Ù‚ØªÙŠ Ù†ÙÙˆØ° Ø³Ø±ÙŠØªÙŠÙ†</strong>. ÙŠÙ…ÙƒÙ†Ùƒ ØªÙ†ÙÙŠØ° Ø­Ø±ÙƒØ§Øª Ø§Ù„Ø´Ø®ØµÙŠØ§Øª Ø­ØªÙ‰ Ù„Ùˆ Ù„Ù… ØªÙƒÙ† ØªÙ…Ù„Ùƒ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© (<strong>Ø§Ù„Ø®Ø¯Ø§Ø¹</strong>)ØŒ Ù„ÙƒÙ† Ø¥Ø°Ø§ <strong>ØªØ­Ø¯Ù‘Ø§Ùƒ</strong> Ø£Ø­Ø¯ Ø§Ù„Ù„Ø§Ø¹Ø¨ÙŠÙ† ÙˆÙƒØ´Ù ÙƒØ°Ø¨Ùƒ Ø³ØªØ®Ø³Ø± Ø¨Ø·Ø§Ù‚Ø©! Ø£Ù…Ø§ Ø¥Ø°Ø§ ÙƒÙ†Øª ØµØ§Ø¯Ù‚Ø§Ù‹ ÙØ³ÙŠØ®Ø³Ø± Ø§Ù„Ù…ØªØ­Ø¯ÙŠ Ø¨Ø·Ø§Ù‚Ø©. Ø¢Ø®Ø± Ù„Ø§Ø¹Ø¨ ÙŠÙ…Ù„Ùƒ Ø¨Ø·Ø§Ù‚Ø© Ù†ÙÙˆØ° ÙŠÙÙˆØ².</p>
+                </div>
+
+                <!-- Reference Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800 text-amber-300 text-xs">
+                                <th class="p-2.5 rounded-tr-lg">Ø§Ù„Ø´Ø®ØµÙŠØ©</th>
+                                <th class="p-2.5">Ø§Ù„Ù‚Ø¯Ø±Ø© (Ø§Ù„Ø­Ø±ÙƒØ©)</th>
+                                <th class="p-2.5 rounded-tl-lg">Ø§Ù„ØµØ¯ (Ø§Ù„Ø¯ÙØ§Ø¹)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-xs md:text-sm">
+                            <tr class="bg-purple-950/30">
+                                <td class="p-2.5 font-bold text-purple-300">ðŸ‘‘ Ø§Ù„Ø¯ÙˆÙ‚ (Duke)</td>
+                                <td class="p-2.5"><strong>Ø¶Ø±ÙŠØ¨Ø©:</strong> Ø®Ø° 3 Ø¹Ù…Ù„Ø§Øª Ù…Ù† Ø§Ù„Ø®Ø²ÙŠÙ†Ø©.</td>
+                                <td class="p-2.5">ÙŠØµØ¯ <strong>Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯Ø© Ø§Ù„Ø®Ø§Ø±Ø¬ÙŠØ©</strong>.</td>
+                            </tr>
+                            <tr class="bg-zinc-900/60">
+                                <td class="p-2.5 font-bold text-red-400">ðŸ—¡ï¸ Ø§Ù„Ù‚Ø§ØªÙ„ (Assassin)</td>
+                                <td class="p-2.5"><strong>Ø§ØºØªÙŠØ§Ù„:</strong> Ø§Ø¯ÙØ¹ 3 Ø¹Ù…Ù„Ø§Øª Ù„Ø¥Ø³Ù‚Ø§Ø· Ø¨Ø·Ø§Ù‚Ø© Ø®ØµÙ….</td>
+                                <td class="p-2.5 text-slate-500">Ù„Ø§ ÙŠÙˆØ¬Ø¯</td>
+                            </tr>
+                            <tr class="bg-sky-950/30">
+                                <td class="p-2.5 font-bold text-sky-300">âš“ Ø§Ù„Ù‚Ø¨Ø·Ø§Ù† (Captain)</td>
+                                <td class="p-2.5"><strong>Ø³Ø±Ù‚Ø©:</strong> Ø§Ø³Ø±Ù‚ Ø¹Ù…Ù„ØªÙŠÙ† Ù…Ù† Ù„Ø§Ø¹Ø¨ Ø¢Ø®Ø±.</td>
+                                <td class="p-2.5">ÙŠØµØ¯ <strong>Ø§Ù„Ø³Ø±Ù‚Ø©</strong>.</td>
+                            </tr>
+                            <tr class="bg-emerald-950/30">
+                                <td class="p-2.5 font-bold text-emerald-300">ðŸ“œ Ø§Ù„Ø³ÙÙŠØ± (Ambassador)</td>
+                                <td class="p-2.5"><strong>ØªØ¨Ø§Ø¯Ù„:</strong> Ø§Ø³Ø­Ø¨ Ø¨Ø·Ø§Ù‚ØªÙŠÙ† Ù…Ù† Ø§Ù„Ø¨Ù„Ø§Ø· ÙˆØ¨Ø¯Ù‘Ù„ Ø£ÙˆØ±Ø§Ù‚Ùƒ.</td>
+                                <td class="p-2.5">ÙŠØµØ¯ <strong>Ø§Ù„Ø³Ø±Ù‚Ø©</strong>.</td>
+                            </tr>
+                            <tr class="bg-red-950/40">
+                                <td class="p-2.5 font-bold text-rose-300">ðŸŒ¹ Ø§Ù„ÙƒÙˆÙ†ØªÙŠØ³Ø© (Contessa)</td>
+                                <td class="p-2.5 text-slate-500">Ù„Ø§ ÙŠÙˆØ¬Ø¯</td>
+                                <td class="p-2.5">ØªØµØ¯ <strong>Ø§Ù„Ø§ØºØªÙŠØ§Ù„</strong>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                    <div class="bg-slate-800/70 p-3 rounded-xl">
+                        <span class="font-bold text-white block mb-1">ðŸª™ Ø§Ù„Ø¯Ø®Ù„ (Income):</span>
+                        Ø®Ø° Ø¹Ù…Ù„Ø© ÙˆØ§Ø­Ø¯Ø©. Ù„Ø§ ÙŠÙ…ÙƒÙ† Ù„Ø£Ø­Ø¯ ØµØ¯Ù‘Ù‡Ø§ Ø£Ùˆ ØªØ­Ø¯Ù‘ÙŠÙ‡Ø§.
+                    </div>
+                    <div class="bg-slate-800/70 p-3 rounded-xl">
+                        <span class="font-bold text-white block mb-1">ðŸ¤ Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ©:</span>
+                        Ø®Ø° Ø¹Ù…Ù„ØªÙŠÙ†. ÙŠÙ…ÙƒÙ† Ù„Ø£ÙŠ Ù„Ø§Ø¹Ø¨ ÙŠØ¯Ù‘Ø¹ÙŠ <strong>Ø§Ù„Ø¯ÙˆÙ‚</strong> ØµØ¯Ù‘Ù‡Ø§.
+                    </div>
+                    <div class="bg-red-950/50 border border-red-800/50 p-3 rounded-xl">
+                        <span class="font-bold text-red-300 block mb-1">ðŸ’¥ Ø§Ù„Ø§Ù†Ù‚Ù„Ø§Ø¨ (Coup):</span>
+                        Ø§Ø¯ÙØ¹ 7 Ø¹Ù…Ù„Ø§Øª Ù„Ø¥Ø³Ù‚Ø§Ø· Ø¨Ø·Ø§Ù‚Ø© Ø®ØµÙ…. Ø¥Ø¬Ø¨Ø§Ø±ÙŠ Ø¹Ù†Ø¯ Ø§Ù…ØªÙ„Ø§Ùƒ 10 Ø¹Ù…Ù„Ø§Øª Ø£Ùˆ Ø£ÙƒØ«Ø±.
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="toggleModal('modal-guide')" class="mt-6 w-full bg-amber-600 hover:bg-amber-500 text-slate-950 font-black py-2.5 rounded-xl transition">
+                ÙÙ‡Ù…ØªØŒ Ù„Ù†Ø¨Ø¯Ø£ Ø§Ù„Ù„Ø¹Ø¨!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================
+           1. AUDIO ENGINE (Web Audio API - No External Files)
+           ========================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                try {
+                    const C = window.AudioContext || window.webkitAudioContext;
+                    if (C) audioCtx = new C();
+                } catch (e) {}
+            }
+            return audioCtx;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btn-sound').textContent = soundEnabled ? 'ðŸ”Š' : 'ðŸ”‡';
+        }
+
+        function playTone(freq, type, duration, vol = 0.1) {
+            if (!soundEnabled) return;
+            try {
+                const audioCtx = getAudioCtx();
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        const SFX = {
+            coin: () => { playTone(987, 'sine', 0.12, 0.08); setTimeout(() => playTone(1318, 'sine', 0.2, 0.08), 80); },
+            card: () => { playTone(320, 'triangle', 0.12, 0.1); },
+            challenge: () => { playTone(220, 'sawtooth', 0.25, 0.12); setTimeout(() => playTone(180, 'sawtooth', 0.35, 0.12), 120); },
+            block: () => { playTone(440, 'square', 0.15, 0.08); setTimeout(() => playTone(550, 'square', 0.2, 0.08), 100); },
+            coup: () => { playTone(140, 'sawtooth', 0.45, 0.18); setTimeout(() => playTone(90, 'sawtooth', 0.5, 0.18), 150); },
+            win: () => { [523, 659, 783, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'triangle', 0.3, 0.1), i * 120)); }
+        };
+
+        /* ==========================================
+           2. GAME CONSTANTS & CHARACTER DEFINITIONS
+           ========================================== */
+        const CHARACTERS = {
+            duke: {
+                id: 'duke',
+                name: 'Ø§Ù„Ø¯ÙˆÙ‚',
+                en: 'DUKE',
+                theme: 'theme-duke',
+                badgeColor: 'text-purple-300',
+                actionText: 'Ø¶Ø±ÙŠØ¨Ø© (+3 Ø¹Ù…Ù„Ø§Øª)',
+                blockText: 'ÙŠØµØ¯ Ø§Ù„Ù…Ø³Ø§Ø¹Ø¯Ø© Ø§Ù„Ø®Ø§Ø±Ø¬ÙŠØ©',
+                svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
+                        <defs>
+                            <radialGradient id="duke-bg"><stop stop-color="#e9d5ff"/><stop offset="1" stop-color="#581c87"/></radialGradient>
+                        </defs>
+                        <circle cx="48" cy="48" r="42" fill="url(#duke-bg)" stroke="#d8b4fe" stroke-width="2"/>
+                        <path d="M31 42c2-17 30-17 34 0l-4 13H35z" fill="#f1f5f9"/>
+                        <path d="M34 36l14-12 14 12-4 7H38z" fill="#a855f7"/>
+                        <circle cx="48" cy="52" r="13" fill="#d97706"/>
+                        <path d="M35 52c3-11 23-11 26 0-4-3-8-4-13-4s-9 1-13 4z" fill="#f8fafc"/>
+                        <path d="M37 66c7-5 15-5 22 0l8 17H29z" fill="#3b0764"/>
+                        <path d="M21 31l9 9m45-9-9 9" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="48" cy="20" r="5" fill="#facc15"/>
+                        <circle cx="48" cy="52" r="3" fill="#111827"/>
+                      </svg>`
+            },
+            assassin: {
+                id: 'assassin',
+                name: 'Ø§Ù„Ù‚Ø§ØªÙ„',
+                en: 'ASSASSIN',
+                theme: 'theme-assassin',
+                badgeColor: 'text-red-400',
+                actionText: 'Ø§ØºØªÙŠØ§Ù„ (-3 Ø¹Ù…Ù„Ø§Øª)',
+                blockText: 'Ù„Ø§ ÙŠÙ…Ù„Ùƒ Ù‚Ø¯Ø±Ø© ØµØ¯',
+                svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
+                        <circle cx="48" cy="48" r="42" fill="#18181b" stroke="#71717a" stroke-width="2"/>
+                        <path d="M27 70V42c0-15 9-24 21-24s21 9 21 24v28H27z" fill="#27272a"/>
+                        <path d="M30 43c8-12 28-12 36 0v20H30z" fill="#09090b"/>
+                        <path d="M38 43l10 8 10-8-10 17z" fill="#fafafa" fill-opacity=".12"/>
+                        <circle cx="39" cy="49" r="3" fill="#ef4444"/>
+                        <circle cx="57" cy="49" r="3" fill="#ef4444"/>
+                        <path d="M35 72l13-10 13 10 9 12H26z" fill="#450a0a"/>
+                        <path d="M61 23l11 11-28 28-8-8z" fill="#e2e8f0"/>
+                        <path d="M35 56l8 8-12 12z" fill="#94a3b8"/>
+                      </svg>`
+            },
+            captain: {
+                id: 'captain',
+                name: 'Ø§Ù„Ù‚Ø¨Ø·Ø§Ù†',
+                en: 'CAPTAIN',
+                theme: 'theme-captain',
+                badgeColor: 'text-sky-300',
+                actionText: 'Ø³Ø±Ù‚Ø© (+2 Ø¹Ù…Ù„Ø©)',
+                blockText: 'ÙŠØµØ¯ Ø§Ù„Ø³Ø±Ù‚Ø©',
+                svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
+                        <circle cx="48" cy="48" r="42" fill="#075985" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M25 44c3-17 15-26 23-26s20 9 23 26l-9 4H34z" fill="#0ea5e9"/>
+                        <path d="M29 40h38l-5-7H34z" fill="#f8fafc" fill-opacity=".9"/>
+                        <circle cx="48" cy="49" r="10" fill="#f59e0b"/>
+                        <circle cx="48" cy="49" r="5" fill="#0c4a6e"/>
+                        <path d="M30 60c10 8 26 8 36 0l10 24H20z" fill="#0c4a6e"/>
+                        <path d="M48 59v25" stroke="#38bdf8" stroke-width="4"/>
+                        <path d="M18 72h60" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                      </svg>`
+            },
+            ambassador: {
+                id: 'ambassador',
+                name: 'Ø§Ù„Ø³ÙÙŠØ±',
+                en: 'AMBASSADOR',
+                theme: 'theme-ambassador',
+                badgeColor: 'text-emerald-300',
+                actionText: 'ØªØ¨Ø§Ø¯Ù„ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª',
+                blockText: 'ÙŠØµØ¯ Ø§Ù„Ø³Ø±Ù‚Ø©',
+                svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
+                        <circle cx="48" cy="48" r="42" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+                        <path d="M32 70V43c0-14 7-23 16-23s16 9 16 23v27z" fill="#047857"/>
+                        <path d="M35 39c2-10 24-10 26 0l-5 11H40z" fill="#d1fae5"/>
+                        <circle cx="48" cy="47" r="12" fill="#fbbf24"/>
+                        <path d="M41 43c4-5 10-5 14 0-3-1-5-1-7-1s-4 0-7 1z" fill="#78350f"/>
+                        <path d="M30 70l18-8 18 8 8 14H22z" fill="#065f46"/>
+                        <path d="M20 31l15 7m41-7L61 38" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="48" cy="82" r="4" fill="#facc15"/>
+                      </svg>`
+            },
+            contessa: {
+                id: 'contessa',
+                name: 'Ø§Ù„ÙƒÙˆÙ†ØªÙŠØ³Ø©',
+                en: 'CONTESSA',
+                theme: 'theme-contessa',
+                badgeColor: 'text-rose-300',
+                actionText: 'Ø­Ù…Ø§ÙŠØ© Ù…Ù„ÙƒÙŠØ©',
+                blockText: 'ØªØµØ¯ Ø§Ù„Ø§ØºØªÙŠØ§Ù„',
+                svg: `<svg viewBox="0 0 96 96" class="w-14 h-14 sm:w-16 sm:h-16 mx-auto drop-shadow-[0_8px_10px_rgba(0,0,0,.55)]">
+                        <circle cx="48" cy="48" r="42" fill="#7f1d1d" stroke="#fca5a5" stroke-width="2"/>
+                        <path d="M29 70V44c0-15 8-25 19-25s19 10 19 25v26z" fill="#b91c1c"/>
+                        <path d="M32 40c5-13 27-13 32 0l-6 12H38z" fill="#450a0a"/>
+                        <circle cx="48" cy="48" r="12" fill="#fecaca"/>
+                        <path d="M40 44c5-4 11-4 16 0-5-1-11-1-16 0z" fill="#7f1d1d"/>
+                        <path d="M38 54c6 5 14 5 20 0" fill="none" stroke="#7f1d1d" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M27 70l21-9 21 9 9 15H18z" fill="#991b1b"/>
+                        <path d="M25 24l8 9m38-9-8 9" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+                      </svg>`
+            }
+        };
+
+        const ACTION_META = {
+            income: { name: 'Ø¯Ø®Ù„', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: [] },
+            foreign_aid: { name: 'Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ©', cost: 0, char: null, targetRequired: false, challengeable: false, blockableBy: ['duke'] },
+            coup: { name: 'Ø§Ù†Ù‚Ù„Ø§Ø¨', cost: 7, char: null, targetRequired: true, challengeable: false, blockableBy: [] },
+            tax: { name: 'Ø¶Ø±ÙŠØ¨Ø© (Ø§Ù„Ø¯ÙˆÙ‚)', cost: 0, char: 'duke', targetRequired: false, challengeable: true, blockableBy: [] },
+            assassinate: { name: 'Ø§ØºØªÙŠØ§Ù„ (Ø§Ù„Ù‚Ø§ØªÙ„)', cost: 3, char: 'assassin', targetRequired: true, challengeable: true, blockableBy: ['contessa'] },
+            steal: { name: 'Ø³Ø±Ù‚Ø© (Ø§Ù„Ù‚Ø¨Ø·Ø§Ù†)', cost: 0, char: 'captain', targetRequired: true, challengeable: true, blockableBy: ['captain', 'ambassador'] },
+            exchange: { name: 'ØªØ¨Ø§Ø¯Ù„ (Ø§Ù„Ø³ÙÙŠØ±)', cost: 0, char: 'ambassador', targetRequired: false, challengeable: true, blockableBy: [] }
+        };
+
+        /* ==========================================
+           3. GAME STATE
+           ========================================== */
+        let state = {
+            deck: [],
+            players: [],
+            turnIndex: 0,
+            phase: 'IDLE', // IDLE, PLAYER_TURN, BOT_THINKING, REACTION_ACTION, REACTION_BLOCK, LOSE_INFLUENCE, EXCHANGE, GAME_OVER
+            pendingAction: null, // { type, actorId, targetId, claimedChar }
+            pendingBlock: null,  // { blockerId, claimedChar }
+            pendingInfluenceLoss: null, // { playerId, reason, callback }
+            exchangeState: null, // { pool: [], keepCount: 0, selectedIndices: [] }
+            selectedActionForTarget: null
+        };
+
+        let aiTimer = null;
+        let gameId = 0;
+        let humanPlayerName = 'Ø§Ù„Ù‚Ø§Ø¦Ø¯';
+        // setTimeout that is ignored if a new game was started in the meantime
+        function later(fn, ms) {
+            const id = gameId;
+            return setTimeout(() => { if (id === gameId) fn(); }, ms);
+        }
+
+        function submitPlayerName(event) {
+            event.preventDefault();
+            const input = document.getElementById('player-name-input');
+            const error = document.getElementById('name-error');
+            const name = input.value.trim();
+
+            if (!name) {
+                error.classList.remove('hidden');
+                input.focus();
+                return;
+            }
+
+            humanPlayerName = name.replace(/[<>]/g, '').slice(0, 20) || 'Ø§Ù„Ù‚Ø§Ø¦Ø¯';
+            error.classList.add('hidden');
+            document.getElementById('modal-welcome').classList.add('hidden');
+            document.getElementById('modal-welcome').classList.remove('flex');
+            startLocalNewGame();
+        }
+
+        /* ==========================================
+           4. INITIALIZATION & DECK MANAGEMENT
+           ========================================== */
+        function createDeck() {
+            const types = ['duke', 'assassin', 'captain', 'ambassador', 'contessa'];
+            let deck = [];
+            types.forEach(t => {
+                for (let i = 0; i < 4; i++) deck.push(t);
+            });
+            return shuffle(deck);
+        }
+
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startLocalNewGame() {
+            gameId++;
+            clearTimeout(aiTimer);
+            closeAllModals();
+
+            state.deck = createDeck();
+            state.players = [
+                { id: 0, name: humanPlayerName, isHuman: true, coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 1, name: 'Ø§Ù„Ø¬Ù†Ø±Ø§Ù„ ÙÙƒØªÙˆØ±', isHuman: false, avatar: 'ðŸ¦¾', personality: 'aggressive', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 2, name: 'Ø§Ù„Ø¨Ø§Ø±ÙˆÙ†Ø© Ø³ÙŠÙ„ÙŠÙ†', isHuman: false, avatar: 'ðŸŽ­', personality: 'deceptive', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 3, name: 'Ø§Ù„Ù…Ø³ØªØ´Ø§Ø± Ø£ÙˆØ±ÙŠÙ†', isHuman: false, avatar: 'ðŸ§ ', personality: 'cautious', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 4, name: 'Ø§Ù„Ù…Ù„Ùƒ Ø±Ø§ÙƒØ§Ù†', isHuman: false, avatar: 'â™›', personality: 'aggressive', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 5, name: 'Ù„ÙŠÙ„ÙŠØ§Ù†', isHuman: false, avatar: 'ðŸ¦Š', personality: 'deceptive', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 6, name: 'Ø§Ù„Ø£Ø³Ø¯ Ø³Ø§Ù…Ø±', isHuman: false, avatar: 'ðŸ¦', personality: 'cautious', coins: 2, cards: [], eliminated: false, speech: '' },
+                { id: 7, name: 'Ù†Ø§Ø¯ÙŠØ© Ø§Ù„Ø¸Ù„', isHuman: false, avatar: 'ðŸŒ™', personality: 'deceptive', coins: 2, cards: [], eliminated: false, speech: '' }
+            ];
+
+            // Deal 2 cards to each player
+            state.players.forEach(p => {
+                p.cards = [
+                    { char: state.deck.pop(), revealed: false },
+                    { char: state.deck.pop(), revealed: false }
+                ];
+            });
+
+            state.turnIndex = Math.floor(Math.random() * state.players.length);
+            state.pendingAction = null;
+            state.pendingBlock = null;
+            state.pendingInfluenceLoss = null;
+
+            document.getElementById('game-log').innerHTML = '';
+            addLog('ðŸŽ¬ Ø¨Ø¯Ø£Øª Ø¬ÙˆÙ„Ø© Ø¬Ø¯ÙŠØ¯Ø© ÙÙŠ Ø¨Ù„Ø§Ø· Ø§Ù„Ù…Ù‚Ø§ÙˆÙ…Ø©!', 'text-amber-400 font-bold');
+            
+            renderAll();
+            startTurn();
+        }
+
+        /* ==========================================
+           5. TURN MANAGEMENT
+           ========================================== */
+        function startTurn() {
+            if (checkWinCondition()) return;
+
+            // Clear old speech bubbles
+            state.players.forEach(p => p.speech = '');
+
+            let currentPlayer = state.players[state.turnIndex];
+            while (currentPlayer.eliminated) {
+                state.turnIndex = (state.turnIndex + 1) % state.players.length;
+                currentPlayer = state.players[state.turnIndex];
+            }
+
+            renderAll();
+
+            if (currentPlayer.isHuman) {
+                state.phase = 'PLAYER_TURN';
+                updateStage(`Ø¯ÙˆØ±Ùƒ Ø§Ù„Ø¢Ù† ÙŠØ§ Ù‚Ø§Ø¦Ø¯!`, currentPlayer.coins >= 10 ? 'Ù„Ø¯ÙŠÙƒ 10 Ø¹Ù…Ù„Ø§Øª Ø£Ùˆ Ø£ÙƒØ«Ø±: ÙŠØ¬Ø¨ Ø¹Ù„ÙŠÙƒ ØªÙ†ÙÙŠØ° Ø§Ù„Ø§Ù†Ù‚Ù„Ø§Ø¨ ÙÙˆØ±Ø§Ù‹!' : 'Ø§Ø®ØªØ± Ø­Ø±ÙƒØªÙƒ Ù…Ù† Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ… Ø¨Ø§Ù„Ø£Ø³ÙÙ„.');
+                renderAll();
+            } else {
+                state.phase = 'BOT_THINKING';
+                updateStage(`Ø¯ÙˆØ± ${currentPlayer.name}...`, 'ÙŠÙÙƒØ± ÙÙŠ Ø®Ø·ÙˆØªÙ‡ Ø§Ù„Ù‚Ø§Ø¯Ù…Ø© Ø¯Ø§Ø®Ù„ Ø£Ø±ÙˆÙ‚Ø© Ø§Ù„Ø¨Ù„Ø§Ø·.');
+                renderAll();
+                aiTimer = later(() => executeBotTurn(currentPlayer), 1300);
+            }
+        }
+
+        function nextTurn() {
+            if (checkWinCondition()) return;
+            state.pendingAction = null;
+            state.pendingBlock = null;
+            state.turnIndex = (state.turnIndex + 1) % state.players.length;
+            startTurn();
+        }
+
+        function checkWinCondition() {
+            const alive = state.players.filter(p => !p.eliminated);
+            if (alive.length === 1) {
+                state.phase = 'GAME_OVER';
+                const winner = alive[0];
+                SFX.win();
+                addLog(`ðŸ† Ø§Ù†ØªÙ‡Øª Ø§Ù„Ù„Ø¹Ø¨Ø©! Ø§Ù„ÙØ§Ø¦Ø² Ù‡Ùˆ ${winner.name}!`, 'text-amber-400 font-black');
+                
+                const modal = document.getElementById('modal-gameover');
+                document.getElementById('gameover-icon').textContent = winner.isHuman ? 'ðŸ‘‘' : 'ðŸ’€';
+                document.getElementById('gameover-title').textContent = winner.isHuman ? 'Ø§Ù†ØªØµØ§Ø± Ø³Ø§Ø­Ù‚!' : `ÙØ§Ø² ${winner.name}`;
+                document.getElementById('gameover-desc').textContent = winner.isHuman 
+                    ? 'Ø¨Ø°ÙƒØ§Ø¦Ùƒ ÙˆØ®Ø¯Ø§Ø¹Ùƒ Ø£ØµØ¨Ø­Øª Ø§Ù„Ø­Ø§ÙƒÙ… Ø§Ù„Ù…Ø·Ù„Ù‚ Ù„Ù„Ø¨Ù„Ø§Ø·!' 
+                    : 'Ù„Ù‚Ø¯ ØªÙ… Ø§Ù„Ù‚Ø¶Ø§Ø¡ Ø¹Ù„Ù‰ Ø¬Ù…ÙŠØ¹ Ø£ÙˆØ±Ø§Ù‚ Ù†ÙÙˆØ°Ùƒ. Ø­Ø§ÙˆÙ„ Ù…Ø¬Ø¯Ø¯Ø§Ù‹!';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                renderAll();
+                return true;
+            }
+            return false;
+        }
+
+        /* ==========================================
+           6. HUMAN ACTION INITIATION
+           ========================================== */
+        function initiateLocalAction(actionType) {
+            if (state.phase !== 'PLAYER_TURN') return;
+            const human = state.players[0];
+            const meta = ACTION_META[actionType];
+
+            if (human.coins >= 10 && actionType !== 'coup') {
+                addLog('âš ï¸ Ù„Ø¯ÙŠÙƒ 10+ Ø¹Ù…Ù„Ø§Øª! Ø§Ù„Ø§Ù†Ù‚Ù„Ø§Ø¨ Ø¥Ø¬Ø¨Ø§Ø±ÙŠ.', 'text-red-400');
+                return;
+            }
+
+            if (human.coins < meta.cost) return;
+
+            if (meta.targetRequired) {
+                state.selectedActionForTarget = actionType;
+                openTargetModal(actionType);
+            } else {
+                declareLocalAction(0, actionType, null);
+            }
+        }
+
+        function openTargetModal(actionType) {
+            const meta = ACTION_META[actionType];
+            document.getElementById('target-modal-title').textContent = `Ø§Ø®ØªØ± Ù‡Ø¯Ù Ø­Ø±ÙƒØ©: ${meta.name}`;
+            document.getElementById('target-modal-desc').textContent = actionType === 'steal' 
+                ? 'Ø§Ø®ØªØ± Ù„Ø§Ø¹Ø¨Ø§Ù‹ Ù„Ø³Ø±Ù‚Ø© Ù…Ø§ ÙŠØµÙ„ Ø¥Ù„Ù‰ Ø¹Ù…Ù„ØªÙŠÙ† Ù…Ù†Ù‡:' 
+                : 'Ø§Ø®ØªØ± Ù„Ø§Ø¹Ø¨Ø§Ù‹ Ù„Ø¥Ø³Ù‚Ø§Ø· Ø¥Ø­Ø¯Ù‰ Ø¨Ø·Ø§Ù‚Ø§Øª Ù†ÙÙˆØ°Ù‡:';
+
+            const list = document.getElementById('target-list');
+            list.innerHTML = '';
+
+            state.players.forEach(p => {
+                if (p.id === 0 || p.eliminated) return;
+                const activeCardsCount = p.cards.filter(c => !c.revealed).length;
+                const btn = document.createElement('button');
+                btn.className = 'w-full bg-slate-800 hover:bg-red-950/60 border border-slate-600 hover:border-red-500 p-3.5 rounded-xl flex items-center justify-between transition';
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">${p.avatar}</span>
+                        <div class="text-right">
+                            <div class="font-bold text-white">${p.name}</div>
+                            <div class="text-xs text-slate-400">Ø§Ù„Ù†ÙÙˆØ° Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ: ${activeCardsCount} Ø¨Ø·Ø§Ù‚Ø©</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 px-3 py-1 rounded-lg border border-amber-500/30 text-amber-400 font-bold text-sm">
+                        ${p.coins} ðŸª™
+                    </div>
+                `;
+                btn.onclick = () => {
+                    closeTargetModal();
+                    declareLocalAction(0, actionType, p.id);
+                };
+                list.appendChild(btn);
+            });
+
+            const modal = document.getElementById('modal-target');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTargetModal() {
+            const modal = document.getElementById('modal-target');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ==========================================
+           7. ACTION DECLARATION & REACTION PIPELINE
+           ========================================== */
+        function declareLocalAction(actorId, actionType, targetId) {
+            const actor = state.players[actorId];
+            const target = targetId !== null ? state.players[targetId] : null;
+            const meta = ACTION_META[actionType];
+            state.phase = 'RESOLVING';
+            hideReactionControls();
+
+            // Pay upfront costs (Coup = 7, Assassinate = 3)
+            if (meta.cost > 0) {
+                actor.coins -= meta.cost;
+                SFX.coin();
+            }
+
+            state.pendingAction = {
+                type: actionType,
+                actorId: actorId,
+                targetId: targetId,
+                claimedChar: meta.char
+            };
+
+            const targetText = target ? ` Ø¶Ø¯ <strong>${target.name}</strong>` : '';
+            const claimText = meta.char ? ` (ÙŠØ¯Ù‘Ø¹ÙŠ <strong>${CHARACTERS[meta.char].name}</strong>)` : '';
+            
+            actor.speech = getActionSpeech(actionType, target);
+            addLog(`âš¡ <strong>${actor.name}</strong> ÙŠØ¹Ù„Ù†: <strong>${meta.name}</strong>${targetText}${claimText}`, 'text-sky-300');
+            
+            if (actionType === 'coup') SFX.coup();
+            renderAll();
+
+            // Check if action can be challenged or blocked
+            if (!meta.challengeable && meta.blockableBy.length === 0) {
+                // Unblockable & unchallengeable (Income or Coup)
+                later(() => resolvePendingAction(), 900);
+            } else {
+                enterActionReactionPhase();
+            }
+        }
+
+        function enterActionReactionPhase() {
+            state.phase = 'REACTION_ACTION';
+            const act = state.pendingAction;
+            const actor = state.players[act.actorId];
+            const target = act.targetId !== null ? state.players[act.targetId] : null;
+            const meta = ACTION_META[act.type];
+
+            const title = `${actor.name} ÙŠÙ†ÙØ°: ${meta.name}${target ? ` Ø¹Ù„Ù‰ ${target.name}` : ''}`;
+            let desc;
+            if (meta.char) {
+                desc = `ÙŠØ¯Ù‘Ø¹ÙŠ Ø£Ù†Ù‡ ÙŠÙ…Ù„Ùƒ Ø¨Ø·Ø§Ù‚Ø© (${CHARACTERS[meta.char].name}). Ù‡Ù„ ØªØµØ¯Ù‚Ù‡ Ø£Ù… ØªØªØ­Ø¯Ø§Ù‡ØŸ`;
+                if (meta.blockableBy.length > 0) desc += ` ÙˆÙŠÙ…ÙƒÙ† Ø£ÙŠØ¶Ø§Ù‹ ØµØ¯Ù‘Ù‡Ø§ Ø¨ÙˆØ§Ø³Ø·Ø© (${meta.blockableBy.map(c => CHARACTERS[c].name).join(' Ø£Ùˆ ')}).`;
+            } else {
+                desc = `Ù‡Ø°Ù‡ Ø§Ù„Ø­Ø±ÙƒØ© ÙŠÙ…ÙƒÙ† ØµØ¯Ù‘Ù‡Ø§ Ø¨ÙˆØ§Ø³Ø·Ø© (${meta.blockableBy.map(c => CHARACTERS[c].name).join(' Ø£Ùˆ ')}).`;
+            }
+            
+            updateStage(title, desc);
+
+            // If actor is NOT human, human can react!
+            if (act.actorId !== 0 && !state.players[0].eliminated) {
+                showHumanReactionButtonsForAction();
+            } else {
+                // Actor IS human -> Bots decide whether to challenge or block
+                updateStage(title, 'Ø¨Ø§Ù†ØªØ¸Ø§Ø± Ø±Ø¯Ø© ÙØ¹Ù„ Ø§Ù„Ø®ØµÙˆÙ… (ØªØ­Ø¯ÙŠ Ø£Ùˆ ØµØ¯)...');
+                aiTimer = later(() => evaluateBotsReactionToAction(), 1400);
+            }
+            renderAll();
+        }
+
+        function showHumanReactionButtonsForAction() {
+            const container = document.getElementById('reaction-controls');
+            container.innerHTML = '';
+            container.classList.remove('hidden');
+            container.classList.add('flex');
+
+            const act = state.pendingAction;
+            const meta = ACTION_META[act.type];
+
+            // 1. Challenge button (if action claims a character)
+            if (meta.challengeable) {
+                const btnChallenge = document.createElement('button');
+                btnChallenge.className = 'bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl font-black text-sm shadow-lg transition';
+                btnChallenge.innerHTML = `ðŸ”¥ ØªØ­Ø¯Ù‘ÙŠ! (ÙƒØ´Ù Ø§Ù„ÙƒØ°Ø¨)`;
+                btnChallenge.onclick = () => {
+                    hideReactionControls();
+                    handleChallenge(0, act.actorId, act.claimedChar, 'ACTION');
+                };
+                container.appendChild(btnChallenge);
+            }
+
+            // 2. Block buttons (if human is eligible to block)
+            // Foreign aid can be blocked by ANYONE; Assassinate/Steal only by TARGET
+            const canHumanBlock = meta.blockableBy.length > 0 && (act.type === 'foreign_aid' || act.targetId === 0);
+            if (canHumanBlock) {
+                meta.blockableBy.forEach(charKey => {
+                    const btnBlock = document.createElement('button');
+                    btnBlock.className = 'bg-amber-600 hover:bg-amber-500 text-slate-950 px-5 py-2.5 rounded-xl font-black text-sm shadow-lg transition';
+                    btnBlock.innerHTML = `ðŸ›¡ï¸ ØµØ¯ Ø¨Ù€ (${CHARACTERS[charKey].name})`;
+                    btnBlock.onclick = () => {
+                        hideReactionControls();
+                        declareBlock(0, charKey);
+                    };
+                    container.appendChild(btnBlock);
+                });
+            }
+
+            // 3. Pass / Allow button
+            const btnPass = document.createElement('button');
+            btnPass.className = 'bg-slate-700 hover:bg-slate-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition';
+            btnPass.innerHTML = `âœ… Ø³Ù…Ø§Ø­ (ØªÙ…Ø±ÙŠØ±)`;
+            btnPass.onclick = () => {
+                hideReactionControls();
+                // Human passed, now check if bots want to challenge or block (e.g., Foreign Aid or another bot)
+                evaluateBotsReactionToAction();
+            };
+            container.appendChild(btnPass);
+        }
+
+        function hideReactionControls() {
+            const container = document.getElementById('reaction-controls');
+            container.classList.add('hidden');
+            container.classList.remove('flex');
+            container.innerHTML = '';
+        }
+
+        /* ==========================================
+           8. BLOCKING & BLOCK REACTION PIPELINE
+           ========================================== */
+        function declareBlock(blockerId, claimedChar) {
+            const blocker = state.players[blockerId];
+            state.pendingBlock = {
+                blockerId: blockerId,
+                claimedChar: claimedChar
+            };
+
+            blocker.speech = `Ø£ØµØ¯Ù‘ Ø§Ù„Ø­Ø±ÙƒØ© Ø¨ØµÙØªÙŠ ${CHARACTERS[claimedChar].name}!`;
+            SFX.block();
+            addLog(`ðŸ›¡ï¸ <strong>${blocker.name}</strong> ÙŠØµØ¯Ù‘ Ø§Ù„Ø­Ø±ÙƒØ© Ù…Ø¯Ù‘Ø¹ÙŠØ§Ù‹ Ø¨Ø·Ø§Ù‚Ø© <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-amber-300');
+            renderAll();
+
+            state.phase = 'REACTION_BLOCK';
+            const title = `${blocker.name} ÙŠØµØ¯ Ø§Ù„Ø­Ø±ÙƒØ© Ø¨Ù€ (${CHARACTERS[claimedChar].name})!`;
+            
+            if (blockerId !== 0 && !state.players[0].eliminated) {
+                // Human can challenge the bot's block
+                updateStage(title, 'Ù‡Ù„ ØªØµØ¯Ù‚ Ø£Ù†Ù‡ ÙŠÙ…Ù„Ùƒ Ù‡Ø°Ù‡ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© Ø£Ù… ØªØªØ­Ø¯Ù‰ Ø§Ù„ØµØ¯ØŸ');
+                const container = document.getElementById('reaction-controls');
+                container.innerHTML = '';
+                container.classList.remove('hidden');
+                container.classList.add('flex');
+
+                const btnChallenge = document.createElement('button');
+                btnChallenge.className = 'bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl font-black text-sm shadow-lg transition';
+                btnChallenge.innerHTML = `ðŸ”¥ ØªØ­Ø¯Ù‘ÙŠ Ø§Ù„ØµØ¯!`;
+                btnChallenge.onclick = () => {
+                    hideReactionControls();
+                    handleChallenge(0, blockerId, claimedChar, 'BLOCK');
+                };
+
+                const btnPass = document.createElement('button');
+                btnPass.className = 'bg-slate-700 hover:bg-slate-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition';
+                btnPass.innerHTML = `âœ… Ù‚Ø¨ÙˆÙ„ Ø§Ù„ØµØ¯`;
+                btnPass.onclick = () => {
+                    hideReactionControls();
+                    evaluateBotsReactionToBlock();
+                };
+
+                container.appendChild(btnChallenge);
+                container.appendChild(btnPass);
+            } else {
+                // Human blocked -> Bots decide if they challenge the human's block
+                updateStage(title, 'Ø¨Ø§Ù†ØªØ¸Ø§Ø± Ø±Ø¯ Ø§Ù„Ø®ØµÙˆÙ… Ø¹Ù„Ù‰ Ø§Ù„ØµØ¯...');
+                aiTimer = later(() => evaluateBotsReactionToBlock(), 1300);
+            }
+        }
+
+        /* ==========================================
+           9. CHALLENGE RESOLUTION SYSTEM
+           ========================================== */
+        function handleChallenge(challengerId, claimantId, claimedChar, context) {
+            const challenger = state.players[challengerId];
+            const claimant = state.players[claimantId];
+
+            challenger.speech = 'Ø£ØªØ­Ø¯Ø§Ùƒ! Ø§ÙƒØ´Ù Ø£ÙˆØ±Ø§Ù‚Ùƒ!';
+            SFX.challenge();
+            addLog(`ðŸ”¥ <strong>${challenger.name}</strong> ÙŠØªØ­Ø¯Ù‰ Ø§Ø¯Ø¹Ø§Ø¡ <strong>${claimant.name}</strong> (${CHARACTERS[claimedChar].name})!`, 'text-red-400 font-bold');
+            renderAll();
+
+            // Check if claimant actually holds an unrevealed copy of claimedChar
+            const matchingCardIndex = claimant.cards.findIndex(c => !c.revealed && c.char === claimedChar);
+
+            later(() => {
+                if (matchingCardIndex !== -1) {
+                    // CLAIMANT WAS TRUTHFUL!
+                    claimant.speech = `Ù‡Ø§ Ù‡ÙŠ Ø¨Ø·Ø§Ù‚Ø© ${CHARACTERS[claimedChar].name}!`;
+                    addLog(`âœ… <strong>${claimant.name}</strong> ÙƒØ§Ù† ØµØ§Ø¯Ù‚Ø§Ù‹ ÙˆÙƒØ´Ù <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-emerald-400');
+
+                    // Claimant shuffles revealed card back into deck and draws a new one
+                    state.deck.push(claimant.cards[matchingCardIndex].char);
+                    state.deck = shuffle(state.deck);
+                    claimant.cards[matchingCardIndex].char = state.deck.pop();
+                    SFX.card();
+                    addLog(`ðŸ”„ Ù‚Ø§Ù… <strong>${claimant.name}</strong> Ø¨Ø®Ù„Ø· Ø¨Ø·Ø§Ù‚ØªÙ‡ ÙˆØ³Ø­Ø¨ Ø¨Ø¯ÙŠÙ„Ø© Ù…Ù† Ø§Ù„Ø¨Ù„Ø§Ø·.`, 'text-slate-400');
+                    renderAll();
+
+                    // Challenger loses 1 influence, THEN the original action/block succeeds!
+                    promptLoseInfluence(challengerId, `Ø®Ø³Ø±Øª Ø§Ù„ØªØ­Ø¯ÙŠ Ø¶Ø¯ ${claimant.name}!`, () => {
+                        if (context === 'ACTION') {
+                            resolvePendingAction();
+                        } else if (context === 'BLOCK') {
+                            addLog(`ðŸ›¡ï¸ Ù†Ø¬Ø­ ØµØ¯ <strong>${claimant.name}</strong> ÙˆØªÙ… Ø¥Ø­Ø¨Ø§Ø· Ø§Ù„Ø­Ø±ÙƒØ©!`, 'text-amber-300');
+                            nextTurn();
+                        }
+                    });
+
+                } else {
+                    // CLAIMANT WAS BLUFFING (CAUGHT LYING)!
+                    claimant.speech = 'ØªØ¨Ù‘Ø§Ù‹... Ù„Ù‚Ø¯ ÙƒÙØ´ÙØª!';
+                    addLog(`âŒ <strong>${claimant.name}</strong> ÙƒØ§Ù† ÙŠØ®Ø¯Ø¹ ÙˆÙ„Ø§ ÙŠÙ…Ù„Ùƒ <strong>${CHARACTERS[claimedChar].name}</strong>!`, 'text-red-400 font-bold');
+                    renderAll();
+
+                    // Claimant loses 1 influence, AND their action/block FAILS!
+                    promptLoseInfluence(claimantId, `ØªÙ… ÙƒØ´Ù Ø®Ø¯Ø§Ø¹Ùƒ! Ù„Ø§ ØªÙ…Ù„Ùƒ Ø¨Ø·Ø§Ù‚Ø© ${CHARACTERS[claimedChar].name}.`, () => {
+                        if (context === 'ACTION') {
+                            addLog(`ðŸš« ÙØ´Ù„Øª Ø­Ø±ÙƒØ© <strong>${claimant.name}</strong>.`, 'text-slate-400');
+                            if (state.pendingAction && state.pendingAction.type === 'assassinate') {
+                                claimant.coins += ACTION_META.assassinate.cost;
+                                addLog(`ðŸª™ Ø£ÙØ¹ÙŠØ¯Øª ${ACTION_META.assassinate.cost} Ø¹Ù…Ù„Ø§Øª Ø¥Ù„Ù‰ <strong>${claimant.name}</strong> Ù„Ø£Ù† Ø­Ø±ÙƒØªÙ‡ Ø£ÙØ¨Ø·Ù„Øª Ø¨Ø§Ù„ØªØ­Ø¯ÙŠ.`, 'text-slate-400');
+                            }
+                            nextTurn();
+                        } else if (context === 'BLOCK') {
+                            addLog(`ðŸ’¥ ÙØ´Ù„ Ø§Ù„ØµØ¯! ØªØ³ØªÙ…Ø± Ø§Ù„Ø­Ø±ÙƒØ© Ø§Ù„Ø£ØµÙ„ÙŠØ©.`, 'text-sky-300');
+                            resolvePendingAction();
+                        }
+                    });
+                }
+            }, 1100);
+        }
+
+        /* ==========================================
+           10. RESOLVING ACTIONS & LOSING INFLUENCE
+           ========================================== */
+        function resolvePendingAction() {
+            const act = state.pendingAction;
+            if (!act) return nextTurn();
+
+            const actor = state.players[act.actorId];
+            const target = act.targetId !== null ? state.players[act.targetId] : null;
+
+            // If actor was eliminated during challenge resolution, abort
+            if (actor.eliminated) return nextTurn();
+
+            switch (act.type) {
+                case 'income':
+                    actor.coins += 1;
+                    SFX.coin();
+                    addLog(`ðŸª™ Ø­ØµÙ„ <strong>${actor.name}</strong> Ø¹Ù„Ù‰ Ø¹Ù…Ù„Ø© ÙˆØ§Ø­Ø¯Ø© (Ø§Ù„Ø¯Ø®Ù„).`, 'text-slate-200');
+                    renderAll();
+                    later(nextTurn, 700);
+                    break;
+
+                case 'foreign_aid':
+                    actor.coins += 2;
+                    SFX.coin();
+                    addLog(`ðŸª™ Ø­ØµÙ„ <strong>${actor.name}</strong> Ø¹Ù„Ù‰ Ø¹Ù…Ù„ØªÙŠÙ† (Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ©).`, 'text-slate-200');
+                    renderAll();
+                    later(nextTurn, 700);
+                    break;
+
+                case 'tax':
+                    actor.coins += 3;
+                    SFX.coin();
+                    addLog(`ðŸ‘‘ Ø­ØµÙ„ <strong>${actor.name}</strong> Ø¹Ù„Ù‰ 3 Ø¹Ù…Ù„Ø§Øª (Ø¶Ø±ÙŠØ¨Ø© Ø§Ù„Ø¯ÙˆÙ‚).`, 'text-purple-300');
+                    renderAll();
+                    later(nextTurn, 700);
+                    break;
+
+                case 'steal':
+                    if (target && !target.eliminated) {
+                        const stolen = Math.min(2, target.coins);
+                        target.coins -= stolen;
+                        actor.coins += stolen;
+                        SFX.coin();
+                        addLog(`âš“ Ø³Ø±Ù‚ <strong>${actor.name}</strong> ${stolen} Ø¹Ù…Ù„Ø© Ù…Ù† <strong>${target.name}</strong>!`, 'text-sky-300');
+                    }
+                    renderAll();
+                    later(nextTurn, 700);
+                    break;
+
+                case 'coup':
+                    if (target && !target.eliminated) {
+                        addLog(`ðŸ’¥ Ù†ÙÙ‘Ø° <strong>${actor.name}</strong> Ø§Ù†Ù‚Ù„Ø§Ø¨Ø§Ù‹ Ø³Ø§Ø­Ù‚Ø§Ù‹ Ø¶Ø¯ <strong>${target.name}</strong>!`, 'text-red-400 font-bold');
+                        promptLoseInfluence(target.id, `Ù†ÙÙ‘Ø° ${actor.name} Ø§Ù†Ù‚Ù„Ø§Ø¨Ø§Ù‹ Ø¶Ø¯Ùƒ!`, () => nextTurn());
+                    } else {
+                        nextTurn();
+                    }
+                    break;
+
+                case 'assassinate':
+                    if (target && !target.eliminated) {
+                        addLog(`ðŸ—¡ï¸ Ù†Ø¬Ø­ Ø§ØºØªÙŠØ§Ù„ <strong>${actor.name}</strong> Ø¶Ø¯ <strong>${target.name}</strong>!`, 'text-red-400 font-bold');
+                        promptLoseInfluence(target.id, `ØªÙ… Ø§ØºØªÙŠØ§Ù„Ùƒ Ø¨ÙˆØ§Ø³Ø·Ø© ${actor.name}!`, () => nextTurn());
+                    } else {
+                        nextTurn();
+                    }
+                    break;
+
+                case 'exchange':
+                    executeAmbassadorExchange(actor);
+                    break;
+            }
+        }
+
+        function promptLoseInfluence(playerId, reason, callback) {
+            const player = state.players[playerId];
+            const unrevealedIndices = player.cards
+                .map((c, idx) => (!c.revealed ? idx : -1))
+                .filter(idx => idx !== -1);
+
+            if (unrevealedIndices.length === 0) {
+                player.eliminated = true;
+                callback();
+                return;
+            }
+
+            // If player only has 1 unrevealed card left, auto-reveal it and eliminate them
+            if (unrevealedIndices.length === 1) {
+                revealCardAndEliminateCheck(playerId, unrevealedIndices[0], callback);
+                return;
+            }
+
+            if (player.isHuman) {
+                state.phase = 'LOSE_INFLUENCE';
+                state.pendingInfluenceLoss = { playerId, reason, callback };
+
+                document.getElementById('lose-influence-reason').textContent = reason;
+                const container = document.getElementById('lose-influence-cards');
+                container.innerHTML = '';
+
+                unrevealedIndices.forEach(idx => {
+                    const cardObj = player.cards[idx];
+                    const cardEl = createCardElement(cardObj.char, false, true);
+                    cardEl.classList.add('cursor-pointer', 'ring-2', 'ring-red-500');
+                    cardEl.onclick = () => {
+                        const modal = document.getElementById('modal-lose-influence');
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                        revealCardAndEliminateCheck(0, idx, callback);
+                    };
+                    container.appendChild(cardEl);
+                });
+
+                const modal = document.getElementById('modal-lose-influence');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                // Bot loses the less valuable card
+                const priority = { contessa: 1, ambassador: 2, assassin: 3, captain: 4, duke: 5 };
+                unrevealedIndices.sort((a, b) => priority[player.cards[a].char] - priority[player.cards[b].char]);
+                later(() => {
+                    revealCardAndEliminateCheck(playerId, unrevealedIndices[0], callback);
+                }, 700);
+            }
+        }
+
+        function revealCardAndEliminateCheck(playerId, cardIndex, callback) {
+            const player = state.players[playerId];
+            const card = player.cards[cardIndex];
+            card.revealed = true;
+            SFX.card();
+
+            addLog(`ðŸ’€ ÙƒØ´Ù <strong>${player.name}</strong> Ø¨Ø·Ø§Ù‚Ø© <strong>${CHARACTERS[card.char].name}</strong> ÙˆØ®Ø³Ø±Ù‡Ø§!`, 'text-red-400');
+
+            const remaining = player.cards.filter(c => !c.revealed).length;
+            if (remaining === 0) {
+                player.eliminated = true;
+                addLog(`â˜ ï¸ ØªÙ… Ø¥Ù‚ØµØ§Ø¡ <strong>${player.name}</strong> Ù…Ù† Ø§Ù„Ù„Ø¹Ø¨Ø© Ù†Ù‡Ø§Ø¦ÙŠØ§Ù‹!`, 'text-red-500 font-black');
+            }
+
+            renderAll();
+            if (!checkWinCondition()) {
+                later(callback, 600);
+            }
+        }
+
+        /* ==========================================
+           11. AMBASSADOR EXCHANGE SYSTEM
+           ========================================== */
+        function executeAmbassadorExchange(actor) {
+            const unrevealedIndices = actor.cards
+                .map((c, idx) => (!c.revealed ? idx : -1))
+                .filter(idx => idx !== -1);
+
+            const keepCount = unrevealedIndices.length;
+            const drawn = [state.deck.pop(), state.deck.pop()];
+            const pool = [...unrevealedIndices.map(i => actor.cards[i].char), ...drawn];
+
+            SFX.card();
+            addLog(`ðŸ“œ Ø³Ø­Ø¨ <strong>${actor.name}</strong> Ø¨Ø·Ø§Ù‚ØªÙŠÙ† Ù…Ù† Ø§Ù„Ø¨Ù„Ø§Ø· Ù„Ù„ØªØ¨Ø§Ø¯Ù„.`, 'text-emerald-300');
+
+            if (actor.isHuman) {
+                state.phase = 'EXCHANGE';
+                state.exchangeState = {
+                    pool: pool,
+                    keepCount: keepCount,
+                    unrevealedIndices: unrevealedIndices,
+                    selectedIndices: []
+                };
+
+                document.getElementById('exchange-instruction').textContent = `Ø§Ø®ØªØ± (${keepCount}) Ø¨Ø·Ø§Ù‚Ø© Ù„Ù„Ø§Ø­ØªÙØ§Ø¸ Ø¨Ù‡Ø§ØŒ ÙˆØ³ÙŠÙØ¹Ø§Ø¯ Ø§Ù„Ø¨Ø§Ù‚ÙŠ Ø¥Ù„Ù‰ Ø±Ø²Ù…Ø© Ø§Ù„Ø¨Ù„Ø§Ø·:`;
+                renderExchangePool();
+
+                const modal = document.getElementById('modal-exchange');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                // Bot picks the best cards based on priority
+                const priority = { duke: 5, captain: 4, assassin: 3, contessa: 2, ambassador: 1 };
+                pool.sort((a, b) => priority[b] - priority[a]);
+                const kept = pool.slice(0, keepCount);
+                const returned = pool.slice(keepCount);
+
+                unrevealedIndices.forEach((cardIdx, i) => {
+                    actor.cards[cardIdx].char = kept[i];
+                });
+                state.deck.push(...returned);
+                state.deck = shuffle(state.deck);
+
+                renderAll();
+                later(nextTurn, 900);
+            }
+        }
+
+        function renderExchangePool() {
+            const container = document.getElementById('exchange-cards-pool');
+            container.innerHTML = '';
+            const ex = state.exchangeState;
+
+            ex.pool.forEach((charKey, idx) => {
+                const isSelected = ex.selectedIndices.includes(idx);
+                const cardEl = createCardElement(charKey, false, true);
+                cardEl.classList.add('cursor-pointer');
+                if (isSelected) {
+                    cardEl.classList.add('ring-4', 'ring-emerald-400', '-translate-y-2');
+                } else {
+                    cardEl.classList.add('opacity-75');
+                }
+
+                cardEl.onclick = () => {
+                    if (isSelected) {
+                        ex.selectedIndices = ex.selectedIndices.filter(i => i !== idx);
+                    } else if (ex.selectedIndices.length < ex.keepCount) {
+                        ex.selectedIndices.push(idx);
+                    }
+                    renderExchangePool();
+                };
+                container.appendChild(cardEl);
+            });
+
+            const btn = document.getElementById('btn-confirm-exchange');
+            btn.disabled = ex.selectedIndices.length !== ex.keepCount;
+        }
+
+        function confirmExchange() {
+            const ex = state.exchangeState;
+            if (!ex || ex.selectedIndices.length !== ex.keepCount) return;
+
+            const actor = state.players[0];
+            const kept = [];
+            const returned = [];
+
+            ex.pool.forEach((charKey, idx) => {
+                if (ex.selectedIndices.includes(idx)) kept.push(charKey);
+                else returned.push(charKey);
+            });
+
+            ex.unrevealedIndices.forEach((cardIdx, i) => {
+                actor.cards[cardIdx].char = kept[i];
+            });
+
+            state.deck.push(...returned);
+            state.deck = shuffle(state.deck);
+            SFX.card();
+
+            const modal = document.getElementById('modal-exchange');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            renderAll();
+            later(nextTurn, 600);
+        }
+
+        /* ==========================================
+           12. SMART AI LOGIC (Bluffing, Challenging, Blocking)
+           ========================================== */
+        function botHasCard(bot, charKey) {
+            return bot.cards.some(c => !c.revealed && c.char === charKey);
+        }
+
+        // copies of a character the bot can be sure about: its own hidden cards + all revealed cards
+        function countKnownCopies(bot, charKey) {
+            let n = bot.cards.filter(c => !c.revealed && c.char === charKey).length;
+            state.players.forEach(p => {
+                p.cards.forEach(c => {
+                    if (c.revealed && c.char === charKey) n++;
+                });
+            });
+            return n;
+        }
+
+        function executeBotTurn(bot) {
+            if (bot.eliminated) return nextTurn();
+
+            const targets = state.players.filter(p => p.id !== bot.id && !p.eliminated);
+            // Pick strongest target (most cards, then most coins)
+            targets.sort((a, b) => {
+                const aCards = a.cards.filter(c => !c.revealed).length;
+                const bCards = b.cards.filter(c => !c.revealed).length;
+                if (bCards !== aCards) return bCards - aCards;
+                return b.coins - a.coins;
+            });
+            const primaryTarget = targets[0];
+
+            // 1. Mandatory Coup at 10+ coins, or voluntary Coup at 7+ coins
+            if (bot.coins >= 10 || (bot.coins >= 7 && Math.random() < 0.8)) {
+                declareLocalAction(bot.id, 'coup', primaryTarget.id);
+                return;
+            }
+
+            // 2. Assassinate if bot has Assassin (or bluffs it) and has 3+ coins
+            if (bot.coins >= 3) {
+                const hasAssassin = botHasCard(bot, 'assassin');
+                const bluffChance = bot.personality === 'deceptive' ? 0.35 : 0.15;
+                if ((hasAssassin && Math.random() < 0.75) || (!hasAssassin && Math.random() < bluffChance)) {
+                    declareLocalAction(bot.id, 'assassinate', primaryTarget.id);
+                    return;
+                }
+            }
+
+            // 3. Steal if someone has 2+ coins
+            const richTargets = targets.filter(t => t.coins >= 2);
+            if (richTargets.length > 0) {
+                const hasCaptain = botHasCard(bot, 'captain');
+                const bluffChance = bot.personality === 'aggressive' ? 0.35 : 0.18;
+                if ((hasCaptain && Math.random() < 0.7) || (!hasCaptain && Math.random() < bluffChance)) {
+                    declareLocalAction(bot.id, 'steal', richTargets[0].id);
+                    return;
+                }
+            }
+
+            // 4. Tax (Duke)
+            const hasDuke = botHasCard(bot, 'duke');
+            const dukeBluffChance = bot.personality === 'deceptive' ? 0.45 : 0.25;
+            if ((hasDuke && Math.random() < 0.8) || (!hasDuke && Math.random() < dukeBluffChance)) {
+                declareLocalAction(bot.id, 'tax', null);
+                return;
+            }
+
+            // 5. Exchange (Ambassador) if bot has weak cards
+            if (botHasCard(bot, 'ambassador') && Math.random() < 0.5) {
+                declareLocalAction(bot.id, 'exchange', null);
+                return;
+            }
+
+            // 6. Foreign Aid or Income
+            if (Math.random() < 0.55) {
+                declareLocalAction(bot.id, 'foreign_aid', null);
+            } else {
+                declareLocalAction(bot.id, 'income', null);
+            }
+        }
+
+        function evaluateBotsReactionToAction() {
+            const act = state.pendingAction;
+            if (!act) return;
+            const meta = ACTION_META[act.type];
+            const activeBots = state.players.filter(p => !p.isHuman && !p.eliminated && p.id !== act.actorId);
+
+            // Step A: Check if any bot wants to CHALLENGE the action
+            if (meta.challengeable) {
+                for (let bot of activeBots) {
+                    const isTarget = act.targetId === bot.id;
+                    // Count how many copies of claimedChar bot already holds/sees
+                    const knownCopies = countKnownCopies(bot, act.claimedChar);
+
+                    // Certain bluff if all 3 copies are accounted for!
+                    let challengeProb = knownCopies >= 3 ? 0.95 : (isTarget ? 0.28 : 0.14);
+                    if (bot.personality === 'aggressive') challengeProb += 0.08;
+                    if (bot.personality === 'cautious') challengeProb -= 0.06;
+
+                    // If bot is targeted by assassination and only has 1 card left and no Contessa, desperate challenge!
+                    const botAliveCards = bot.cards.filter(c => !c.revealed).length;
+                    if (act.type === 'assassinate' && isTarget && botAliveCards === 1 && !botHasCard(bot, 'contessa')) {
+                        challengeProb = 0.75;
+                    }
+
+                    if (Math.random() < challengeProb) {
+                        handleChallenge(bot.id, act.actorId, act.claimedChar, 'ACTION');
+                        return;
+                    }
+                }
+            }
+
+            // Step B: Check if any eligible bot wants to BLOCK the action
+            if (meta.blockableBy.length > 0) {
+                for (let bot of activeBots) {
+                    const eligibleToBlock = act.type === 'foreign_aid' || act.targetId === bot.id;
+                    if (!eligibleToBlock) continue;
+
+                    // Check if bot actually owns one of the blocking characters
+                    const ownedBlocker = meta.blockableBy.find(c => botHasCard(bot, c));
+                    if (ownedBlocker) {
+                        if (Math.random() < 0.85) {
+                            declareBlock(bot.id, ownedBlocker);
+                            return;
+                        }
+                    } else {
+                        // Bluff block? (e.g. Contessa against Assassinate, or Duke against Foreign Aid)
+                        let bluffBlockProb = act.type === 'assassinate' ? 0.35 : 0.16;
+                        if (bot.personality === 'deceptive') bluffBlockProb += 0.12;
+                        if (Math.random() < bluffBlockProb) {
+                            const randomBlocker = meta.blockableBy[Math.floor(Math.random() * meta.blockableBy.length)];
+                            declareBlock(bot.id, randomBlocker);
+                            return;
+                        }
+                    }
+                }
+            }
+
+            // Nobody challenged or blocked -> Action succeeds!
+            resolvePendingAction();
+        }
+
+        function evaluateBotsReactionToBlock() {
+            const blk = state.pendingBlock;
+            if (!blk) return;
+            const activeBots = state.players.filter(p => !p.isHuman && !p.eliminated && p.id !== blk.blockerId);
+
+            for (let bot of activeBots) {
+                const isOriginalActor = state.pendingAction && state.pendingAction.actorId === bot.id;
+                const knownCopies = countKnownCopies(bot, blk.claimedChar);
+
+                let challengeProb = knownCopies >= 3 ? 0.95 : (isOriginalActor ? 0.26 : 0.12);
+                if (Math.random() < challengeProb) {
+                    handleChallenge(bot.id, blk.blockerId, blk.claimedChar, 'BLOCK');
+                    return;
+                }
+            }
+
+            // Block stands unchallenged!
+            addLog(`ðŸ›¡ï¸ Ù†Ø¬Ø­ Ø§Ù„ØµØ¯! ØªÙ… Ø¥ÙŠÙ‚Ø§Ù Ø§Ù„Ø­Ø±ÙƒØ©.`, 'text-amber-300');
+            nextTurn();
+        }
+
+        function getActionSpeech(type, target) {
+            const tName = target ? target.name : '';
+            switch (type) {
+                case 'income': return 'Ø³Ø¢Ø®Ø° Ø¹Ù…Ù„Ø© Ø¨Ù‡Ø¯ÙˆØ¡.';
+                case 'foreign_aid': return 'Ø£Ø·Ù„Ø¨ Ù…Ø³Ø§Ø¹Ø¯Ø© Ø®Ø§Ø±Ø¬ÙŠØ© (+2).';
+                case 'coup': return `Ø§Ù†ØªÙ‡Ù‰ Ø£Ù…Ø±Ùƒ ÙŠØ§ ${tName}! Ø§Ù†Ù‚Ù„Ø§Ø¨!`;
+                case 'tax': return 'Ø¨ØµÙØªÙŠ Ø§Ù„Ø¯ÙˆÙ‚ØŒ Ø£Ø¬Ù…Ø¹ Ø§Ù„Ø¶Ø±Ø§Ø¦Ø¨ (+3).';
+                case 'assassinate': return `Ø§Ù„Ù‚Ø§ØªÙ„ ÙÙŠ Ø·Ø±ÙŠÙ‚Ù‡ Ø¥Ù„ÙŠÙƒ ÙŠØ§ ${tName}...`;
+                case 'steal': return `Ø¹Ù…Ù„Ø§ØªÙƒ Ù„ÙŠ Ø§Ù„Ø¢Ù† ÙŠØ§ ${tName}!`;
+                case 'exchange': return 'Ø³Ø£Ø¹ÙŠØ¯ ØªØ±ØªÙŠØ¨ Ø£ÙˆØ±Ø§Ù‚ÙŠ Ø§Ù„Ø¯Ø¨Ù„ÙˆÙ…Ø§Ø³ÙŠØ©.';
+                default: return '';
+            }
+        }
+
+        /* ==========================================
+           13. UI RENDERING & HELPERS
+           ========================================== */
+        function createCardElement(charKey, isRevealed, showFace = true) {
+            const div = document.createElement('div');
+            if (!showFace && !isRevealed) {
+                div.className = 'coup-card card-back w-24 h-36 sm:w-28 sm:h-40 rounded-xl flex flex-col items-center justify-center p-2 text-center';
+                div.innerHTML = `
+                    <div class="w-10 h-10 rounded-full border border-slate-600 flex items-center justify-center text-slate-500 font-sci font-bold text-sm">C</div>
+                    <span class="text-[10px] text-slate-500 mt-1.5 font-semibold">Ù‡ÙˆÙŠØ© Ø³Ø±ÙŠØ©</span>
+                `;
+                return div;
+            }
+
+            const info = CHARACTERS[charKey];
+            div.className = `coup-card ${info.theme} ${isRevealed ? 'card-revealed' : ''} w-28 h-40 sm:w-32 sm:h-44 rounded-xl p-2.5 flex flex-col justify-between text-center select-none`;
+            div.innerHTML = `
+                <div class="flex items-center justify-between text-[10px] font-sci tracking-wider text-white/70">
+                    <span>${info.en}</span>
+                    ${isRevealed ? '<span class="bg-red-600 text-white px-1.5 rounded font-sans font-bold">Ù…ÙƒØ´ÙˆÙØ©</span>' : '<span>â˜…</span>'}
+                </div>
+                <div class="my-1">${info.svg}</div>
+                <div>
+                    <div class="font-black text-sm sm:text-base text-white leading-tight">${info.name}</div>
+                    <div class="text-[10px] text-white/85 mt-0.5 leading-tight">${info.actionText}</div>
+                </div>
+            `;
+            return div;
+        }
+
+        function createCoinDisplay(count, compact = false) {
+            const safeCount = Math.max(0, Number(count) || 0);
+            const visibleCount = compact ? Math.min(safeCount, 4) : Math.min(safeCount, 6);
+            let html = '<span class="coin-display" aria-label="' + safeCount + ' Ø¹Ù…Ù„Ø©">';
+            for (let i = 0; i < visibleCount; i++) {
+                html += '<span class="coin-chip" aria-hidden="true">C</span>';
+            }
+            if (safeCount > visibleCount) {
+                html += '<span class="coin-chip-count">+' + (safeCount - visibleCount) + '</span>';
+            }
+            html += '<span class="font-black text-amber-300 text-sm ml-1">' + safeCount + '</span>';
+            html += '</span>';
+            return html;
+        }
+
+        function createInfluencePips(player) {
+            const active = player.cards.filter(card => !card.revealed).length;
+            const total = player.cards.length;
+            let html = '<span class="influence-pips" aria-label="' + active + ' Ù†ÙÙˆØ°">';
+            for (let i = 0; i < active; i++) {
+                html += '<span class="influence-pip" title="Ø¨Ø·Ø§Ù‚Ø© Ù†ÙÙˆØ° Ù†Ø´Ø·Ø©"></span>';
+            }
+            html += '<span class="text-[10px] text-slate-300 font-bold">' + active + '/' + total + '</span>';
+            html += '</span>';
+            return html;
+        }
+
+        function renderAll() {
+            // Update Deck Count
+            document.getElementById('deck-count').textContent = state.deck.length;
+
+            // Update Turn Indicator
+            const activePlayer = state.players[state.turnIndex];
+            if (activePlayer) {
+                document.getElementById('turn-indicator').textContent = `Ø§Ù„Ø¯ÙˆØ± Ø§Ù„Ø­Ø§Ù„ÙŠ: ${activePlayer.name}`;
+            }
+
+            // Render Bots
+            const botsContainer = document.getElementById('bots-container');
+            botsContainer.innerHTML = '';
+
+            state.players.slice(1).forEach((bot, botIndex) => {
+                const isTurn = state.turnIndex === bot.id && !bot.eliminated;
+                const botDiv = document.createElement('div');
+                botDiv.className = `table-seat bg-slate-900/90 border-2 ${isTurn ? 'active-turn-glow' : 'border-slate-800'} ${bot.eliminated ? 'opacity-45 grayscale' : ''} rounded-2xl p-3 relative transition-all shadow-lg`;
+                botDiv.dataset.seat = String(bot.seat ? bot.seat - 1 : botIndex);
+
+                // Speech Bubble
+                const speechHtml = bot.speech && !bot.eliminated
+                    ? `<div class="speech-bubble absolute -bottom-3 left-4 right-4 bg-slate-800 border border-amber-400/70 text-amber-200 text-xs font-bold py-1.5 px-3 rounded-xl shadow-xl z-20 text-center">
+                        ðŸ’¬ "${bot.speech}"
+                       </div>`
+                    : '';
+
+                botDiv.innerHTML = `
+                    <div class="seat-avatar">${bot.avatar || 'ðŸ‘¤'}</div>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl">
+                                ${bot.avatar}
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm text-white flex items-center gap-1.5">
+                                    <span>${bot.name}</span>
+                                    ${bot.eliminated ? '<span class="text-[10px] bg-red-900 text-red-200 px-1.5 py-0.5 rounded">Ù…ÙÙ‚ØµÙ‰</span>' : ''}
+                                </div>
+                                <div class="text-[11px] text-slate-400">
+                                    ${bot.eliminated ? 'Ø®Ø§Ø±Ø¬ Ø§Ù„Ù„Ø¹Ø¨Ø©' : (isTurn ? 'âš¡ ÙŠÙÙƒØ± Ø§Ù„Ø¢Ù†...' : 'ÙÙŠ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-slate-950 border border-amber-500/30 px-2 py-1 rounded-xl flex flex-col items-center gap-1">
+                            ${createCoinDisplay(bot.coins, true)}
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between px-1 mb-1">
+                        <span class="text-[10px] text-slate-400">Ø§Ù„Ù†ÙÙˆØ° Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ</span>
+                        ${createInfluencePips(bot)}
+                    </div>
+                    <div class="seat-cards flex justify-center gap-2.5 pb-1" id="bot-cards-${bot.id}"></div>
+                    ${speechHtml}
+                `;
+
+                botsContainer.appendChild(botDiv);
+                const cardsSlot = document.getElementById(`bot-cards-${bot.id}`);
+                bot.cards.forEach(c => {
+                    const cardEl = createCardElement(c.char, c.revealed, c.revealed);
+                    // Slightly smaller cards for bots
+                    cardEl.classList.remove('w-28', 'h-40', 'sm:w-32', 'sm:h-44');
+                    cardEl.classList.add('w-20', 'h-28', 'sm:w-24', 'sm:h-32');
+                    cardsSlot.appendChild(cardEl);
+                });
+            });
+
+            // Render Human Section
+            const human = state.players[0];
+            const humanSection = document.getElementById('human-section');
+            if (state.turnIndex === 0 && !human.eliminated) {
+                humanSection.classList.add('active-turn-glow');
+            } else {
+                humanSection.classList.remove('active-turn-glow');
+            }
+
+            document.getElementById('human-coins').innerHTML = createCoinDisplay(human.coins);
+            document.getElementById('human-player-name').textContent = human.name;
+            const statusBadge = document.getElementById('human-status-badge');
+            statusBadge.textContent = human.eliminated ? 'â˜ ï¸ ØªÙ… Ø¥Ù‚ØµØ§Ø¤Ùƒ' : (state.phase === 'PLAYER_TURN' ? 'âš¡ Ø¯ÙˆØ±Ùƒ Ø§Ù„Ø¢Ù†!' : 'ÙÙŠ Ø§Ù„Ù„Ø¹Ø¨Ø©');
+            statusBadge.className = `text-xs font-bold mt-0.5 ${human.eliminated ? 'text-red-500' : 'text-emerald-400'}`;
+            document.getElementById('human-influence').innerHTML = createInfluencePips(human);
+
+            const humanCardsContainer = document.getElementById('human-cards');
+            humanCardsContainer.innerHTML = '';
+            human.cards.forEach(c => {
+                humanCardsContainer.appendChild(createCardElement(c.char, c.revealed, true));
+            });
+
+            // Enable/Disable Action Buttons
+            const isMyTurn = state.phase === 'PLAYER_TURN' && !human.eliminated;
+            const mustCoup = human.coins >= 10;
+
+            document.getElementById('mandatory-coup-warning').classList.toggle('hidden', !(isMyTurn && mustCoup));
+
+            document.getElementById('act-income').disabled = !isMyTurn || mustCoup;
+            document.getElementById('act-foreign_aid').disabled = !isMyTurn || mustCoup;
+            document.getElementById('act-coup').disabled = !isMyTurn || human.coins < 7;
+            document.getElementById('act-tax').disabled = !isMyTurn || mustCoup;
+            document.getElementById('act-assassinate').disabled = !isMyTurn || mustCoup || human.coins < 3;
+            document.getElementById('act-steal').disabled = !isMyTurn || mustCoup;
+            document.getElementById('act-exchange').disabled = !isMyTurn || mustCoup;
+        }
+
+        function updateStage(title, desc) {
+            document.getElementById('stage-title').textContent = title;
+            document.getElementById('stage-desc').textContent = desc;
+        }
+
+        function addLog(htmlMsg, extraClass = 'text-slate-300') {
+            const log = document.getElementById('game-log');
+            const entry = document.createElement('div');
+            entry.className = `border-r-2 border-slate-700 pr-2 py-0.5 leading-snug ${extraClass}`;
+            entry.innerHTML = htmlMsg;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function closeAllModals() {
+            ['modal-target', 'modal-lose-influence', 'modal-exchange', 'modal-gameover', 'modal-guide'].forEach(id => {
+                const m = document.getElementById(id);
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            });
+            hideReactionControls();
+        }
+
+        window.onload = () => {
+            const welcome = document.getElementById('modal-welcome');
+            welcome.classList.remove('hidden');
+            welcome.classList.add('flex');
+            document.getElementById('player-name-input').focus();
+        };
+    </script>
+</body>
+</html>
